@@ -442,5 +442,5 @@ public static class CatalogoTweaks
             Colmeia.MaquinaLocal, @"SYSTEM\CurrentControlSet\Control\Power\PowerThrottling", "PowerThrottlingOff", 1, "Médio — mais consumo e calor; em notebook, menos bateria; meça A/B", true),
         new Tweak("apps-segundo-plano-off", "Desligar apps da Microsoft Store em segundo plano", "GlobalUserDisabled=1: apps da Microsoft Store deixam de rodar e atualizar sozinhos em segundo plano. Programas comuns (.exe) não são afetados.", "Desempenho",
             Colmeia.UsuarioAtual, @"Software\Microsoft\Windows\CurrentVersion\BackgroundAccessApplications", "GlobalUserDisabled", 1, "Baixo — apps da Store não atualizam nem notificam em segundo plano", false),
-    };
+    }.Concat(TweaksHonest.Todos).ToArray();
 }

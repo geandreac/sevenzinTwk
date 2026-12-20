@@ -186,3 +186,24 @@ até 100,0% é: **executar P0** (fecha ①) + **assinatura do dono** (fecha ②)
 > A paridade literal byte-a-byte **não é o alvo nem é alcançável**: parte do original está cifrada no `#US`
 > (listas de serviços/tarefas, URLs/hashes de instaladores) e outra parte é insegura (KMS, prioridade Realtime
 > do IFEO). 100,0% **contábil** é alcançável e é a meta registrada neste documento.
+
+
+## 12. Build `honest.exe` (02/12/2026) — catálogo ampliado (20/12/2026)
+
+O binário de referência mais recente é `honest.exe` (SHA-256 `39B5D1CC…ADAA`, 57.481.728 bytes), analisado
+por engenharia reversa estática completa em [`engenharia-reversa/08_honest_build_dez2026.md`](engenharia-reversa/08_honest_build_dez2026.md):
+descompilado com cleaner próprio (14.528 strings decriptadas), comparado ao `geandre_v4`.
+
+- **205 otimizações novas** do honest foram adicionadas ao catálogo (`TweaksHonest.cs`): +172 literais dos
+  3 métodos de aplicar do original (excluídos `HKEY_USERS`/IFEO), +17 extras limpos, +22 autologgers WMI.
+  `CatalogoTweaks.Todos` passou de 84 para **289** itens (categorias novas: Áudio, Kernel, Energia,
+  Armazenamento, Sistema, Diagnóstico).
+- **Nenhum item foi removido** do SevenzinTwk: os itens que o honest removeu (uninstall do Copilot,
+  reg adds de VBS/HVCI/DeviceGuard, HideRecommendedSection, ASPM/DIPM/HIPM) não existiam no catálogo.
+- **Status de validação:** os 205 novos itens estão **implementados e testados em código** (parte ① do
+  ledger) — **aplicação/relitura real em máquina controlada permanece pendente** (roteiro P0, grupos
+  específicos a acrescentar).
+- Itens do honest **não implementados** (documentados): `HKEY_USERS\.DEFAULT` Beep/ExtendedSounds,
+  IFEO PerfOptions (Discord=2, lsass=4 Realtime), `DpcWatchdog*=0`, valores dinâmicos; conflito
+  `GlobalTimerResolutionRequests` 1×0.
+- **Testes:** `dotnet build` 0/0 · `dotnet test` **379/379**.

@@ -5,7 +5,8 @@ Inventário técnico do programa original (de autoria do próprio autor do proje
 executado**; toda afirmação é marcada como `[CONFIRMADO]` (lido do arquivo/recurso), `[INFERIDO]`
 (deduzido com evidência citada) ou `[LACUNA]` (indeterminado pelo método estático).
 
-- **Alvo:** `geandre.exe` — `Honest Tech 2.5.1.0` / `ProductName=Fps` (.NET Framework 4.8, WinForms + Guna.UI2).
+- **Build atual de referência:** `honest.exe` de 02/12/2026 (SHA-256 `39B5D1CC…ADAA`) — ver `08_honest_build_dez2026.md`. O inventário das 7 fases abaixo foi feito sobre o build anterior `geandre.exe` (SHA-256 `70DC5163…`).
+- **Alvo original (7 fases):** `geandre.exe` — `Honest Tech 2.5.1.0` / `ProductName=Fps` (.NET Framework 4.8, WinForms + Guna.UI2).
 - **SHA-256:** `70DC5163CF1343D22484D0B2702AFDA125D37A38904D74EE9F90FAA489AFCB72` · 68.518.400 bytes.
 - **Método:** leitura de PE/CLR, recursos gerenciados, strings (`#Strings`), scripts PowerShell embutidos e
   manifesto. IL não descompilável (metadados ofuscados por Eazfuscator + `#US` cifrado); a lógica interna
@@ -23,6 +24,7 @@ executado**; toda afirmação é marcada como `[CONFIRMADO]` (lido do arquivo/re
 | [`05_metricas_instaladores_jogos.md`](05_metricas_instaladores_jogos.md) | Métricas, instaladores, jogos, mídia |
 | [`06_fluxos.md`](06_fluxos.md) | 14 fluxos (F1–F14) |
 | [`metricas.json`](metricas.json) | Catálogo de 38 métricas (13 confirmadas / 13 inferidas / 12 lacunas) |
+| [`08_honest_build_dez2026.md`](08_honest_build_dez2026.md) | Build `honest.exe` de 02/12/2026 (SHA-256 `39B5D1CC…ADAA`): triagem, cleaner, descompilação, diff × v4 e +205 otimizações implementadas |
 
 Contagem total das fases 01–06: **729 CONFIRMADO · 108 INFERIDO · 107 LACUNA**.
 

@@ -706,3 +706,30 @@ Evidência: render `v6_admin` (scrollbar escura, sem barra branca).
 - GPU sob carga real; suavidade das animações e modo "reduzir movimento"; aplicação/desfazer real dos 8 tweaks (admin).
 - Verificação visual fina do Admin contra os frames ADM e a scrollbar contra o Figma: **bloqueada pelo limite do Figma MCP** (Starter) — refazer quando resetar.
 - Ícone de bandeja e instalador: não existem no projeto ainda.
+
+
+## §20. Build honest.exe (02/12/2026) — RE completa e +205 tweaks (20/12/2026)
+
+- **Novo binário de referência:** `Z:\Computador\Downloads\honest (1)\honest.exe` — SHA-256
+  `39B5D1CC…ADAA`, 57.481.728 bytes, build 2026-12-02 (mais novo que o `geandre_v4` de 17/11).
+  Mesmo app Honest Tech 2.5.1.0; 113 dos 115 recursos idênticos ao v4.
+- **Método (estático, sem executar):** triagem (`C:\re\honest\triagem.py`) → cleaner próprio
+  (`clean.py` da v3 adaptado; decoder RID 331): AssemblyRef 1.000.013→13, metadados 29 MB→1,5 MB,
+  14.528 strings decriptadas (7.203 únicas) → ILSpy 8.2 → `src_ilspy\---.cs` (14,5 MB).
+- **Diff honest × v4:** +2 tipos, +5 campos, +95 métodos; strings +133 novas / −49 removidas
+  (removidos: uninstall do Copilot, reg adds de VBS/HVCI/DeviceGuard, HideRecommendedSection,
+  ASPM/DIPM/HIPM, Start_TrackDocs etc. — nenhum existia no SevenzinTwk).
+- **Otimizações novas implementadas:** `src/Sevenzin.Diagnostics/TweaksHonest.cs` — **205 tweaks**
+  literais (172 dos 3 métodos de "aplicar" do honest + 17 extras + 22 autologgers WMI), concatenados em
+  `CatalogoTweaks.Todos` (84 → **289**). Novas categorias: Áudio (21), Kernel (10), Energia (27),
+  Armazenamento (3), Sistema (5), Diagnóstico (1). 6 em Segurança (ALTO + confirmação). Inclui
+  `DirectXUserGlobalSettings` (REG_SZ) e `MouseSensitivity="10"`.
+- **Documentado como não implementado:** `HKEY_USERS\.DEFAULT` (Beep/ExtendedSounds), IFEO PerfOptions
+  (Discord=2 / lsass=4 Realtime), DpcWatchdog*=0, valores dinâmicos; conflito
+  `GlobalTimerResolutionRequests` 1 (apply-all) × 0 (grupo novo) — SevenzinTwk mantém `timer-global-1ms`.
+- **Relatório completo:** `docs/engenharia-reversa/08_honest_build_dez2026.md`.
+- **Pendência honesta:** os 205 itens novos ainda **não foram aplicados/relidos em máquina real** (P0
+  por grupo); a validação real continua sendo o próximo passo.
+
+**Testes:** `dotnet build` 0/0 · `dotnet test` **379/379** (+4 `TweaksHonestTests`; `GuiasENotificacoesTests`
+atualizado para 5 itens de Mouse).
