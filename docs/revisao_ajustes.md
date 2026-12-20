@@ -708,7 +708,7 @@ Evidência: render `v6_admin` (scrollbar escura, sem barra branca).
 - Ícone de bandeja e instalador: não existem no projeto ainda.
 
 
-## §20. Build honest.exe (02/12/2026) — RE completa e +205 tweaks (20/12/2026)
+## §20. Build honest.exe (02/12/2026) — RE completa e +218 tweaks (20/12/2026)
 
 - **Novo binário de referência:** `Z:\Computador\Downloads\honest (1)\honest.exe` — SHA-256
   `39B5D1CC…ADAA`, 57.481.728 bytes, build 2026-12-02 (mais novo que o `geandre_v4` de 17/11).
@@ -719,17 +719,19 @@ Evidência: render `v6_admin` (scrollbar escura, sem barra branca).
 - **Diff honest × v4:** +2 tipos, +5 campos, +95 métodos; strings +133 novas / −49 removidas
   (removidos: uninstall do Copilot, reg adds de VBS/HVCI/DeviceGuard, HideRecommendedSection,
   ASPM/DIPM/HIPM, Start_TrackDocs etc. — nenhum existia no SevenzinTwk).
-- **Otimizações novas implementadas:** `src/Sevenzin.Diagnostics/TweaksHonest.cs` — **205 tweaks**
-  literais (172 dos 3 métodos de "aplicar" do honest + 17 extras + 22 autologgers WMI), concatenados em
-  `CatalogoTweaks.Todos` (84 → **289**). Novas categorias: Áudio (21), Kernel (10), Energia (27),
+- **Otimizações novas implementadas:** `src/Sevenzin.Diagnostics/TweaksHonest.cs` — **218 tweaks**
+  literais (172 dos 3 métodos de "aplicar" do honest + 17 extras + 22 autologgers WMI + 13 Internet/Steam/Teclado), concatenados em
+  `CatalogoTweaks.Todos` (84 → **302**). Novas categorias: Áudio (21), Kernel (10), Energia (27),
   Armazenamento (3), Sistema (5), Diagnóstico (1). 6 em Segurança (ALTO + confirmação). Inclui
   `DirectXUserGlobalSettings` (REG_SZ) e `MouseSensitivity="10"`.
 - **Documentado como não implementado:** `HKEY_USERS\.DEFAULT` (Beep/ExtendedSounds), IFEO PerfOptions
   (Discord=2 / lsass=4 Realtime), DpcWatchdog*=0, valores dinâmicos; conflito
   `GlobalTimerResolutionRequests` 1 (apply-all) × 0 (grupo novo) — SevenzinTwk mantém `timer-global-1ms`.
 - **Relatório completo:** `docs/engenharia-reversa/08_honest_build_dez2026.md`.
-- **Pendência honesta:** os 205 itens novos ainda **não foram aplicados/relidos em máquina real** (P0
+- **Arquivos ORIGINAIS no repositório:** original/honest/ — 115 recursos byte-idênticos + código descompilado ILSpy (verbatim) + dados literais (otimizacoes/: 464 SetValue, 348 comandos, strings decriptadas) + manifest.json (tamanho+SHA-256). Executável original (57 MB) não versionado.
+- **Fidelidade:** `RedeGlobal` aplica `timestamps=disabled` e restaura `timestamps=default` (comandos literais do honest); `wu-drivers-off` corrigido para `SOFTWARE\Microsoft\WindowsUpdate\UX\Settings`.
+- **Pendência honesta:** os 218 itens novos ainda **não foram aplicados/relidos em máquina real** (P0
   por grupo); a validação real continua sendo o próximo passo.
 
-**Testes:** `dotnet build` 0/0 · `dotnet test` **379/379** (+4 `TweaksHonestTests`; `GuiasENotificacoesTests`
+**Testes:** `dotnet build` 0/0 · `dotnet test` **380/380** (+4 `TweaksHonestTests`; `GuiasENotificacoesTests`
 atualizado para 5 itens de Mouse).

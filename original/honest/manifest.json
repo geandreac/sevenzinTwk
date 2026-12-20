@@ -1,0 +1,745 @@
+{
+ "arquivo_origem": "honest.exe",
+ "sha256_origem": "39B5D1CCD2A0395DB0266AB8B62BD5C11ABEBEF9A1B8056101D827588EB9ADAA",
+ "tamanho_origem": 57481728,
+ "recursos": [
+  {
+   "nome_original": "\u0002  .resources",
+   "arquivo": "recursos/obfuscado_01_d8dad335f34b8ee9.resources",
+   "tamanho": 21835,
+   "sha256": "D8DAD335F34B8EE9A1E2BD4586E0F6C72D10703496F82AA6CFE0DE6091D3873E"
+  },
+  {
+   "nome_original": "\u000e  .resources",
+   "arquivo": "recursos/obfuscado_02_eb4c11b90fa89ac1.resources",
+   "tamanho": 37376,
+   "sha256": "EB4C11B90FA89AC10C15152F36242CCB75D636D516DF9CA8D344B2F6CE35612F"
+  },
+  {
+   "nome_original": "\b  .resources",
+   "arquivo": "recursos/obfuscado_03_e13ed2c59366d0ee.resources",
+   "tamanho": 180,
+   "sha256": "E13ED2C59366D0EEA74863FD71A81F0CB977CCE1EDFDE304FC538690A4F6AC89"
+  },
+  {
+   "nome_original": "Honest.Properties.Resources.resources",
+   "arquivo": "recursos/Honest.Properties.Resources.resources",
+   "tamanho": 4042147,
+   "sha256": "3A40F85615DCE1760054B74DF79E622DB5E0D4F03781127D5D42D4BB72754B81"
+  },
+  {
+   "nome_original": "\u0006  .resources",
+   "arquivo": "recursos/obfuscado_05_e13ed2c59366d0ee.resources",
+   "tamanho": 180,
+   "sha256": "E13ED2C59366D0EEA74863FD71A81F0CB977CCE1EDFDE304FC538690A4F6AC89"
+  },
+  {
+   "nome_original": "\u0003 ​.resources",
+   "arquivo": "recursos/obfuscado_06_eb4c11b90fa89ac1.resources",
+   "tamanho": 37376,
+   "sha256": "EB4C11B90FA89AC10C15152F36242CCB75D636D516DF9CA8D344B2F6CE35612F"
+  },
+  {
+   "nome_original": "\u0003  .resources",
+   "arquivo": "recursos/obfuscado_07_c52a59fc2748f691.resources",
+   "tamanho": 67433,
+   "sha256": "C52A59FC2748F691553DDA9F850E1155596DF482DDCBE2B114F8DA22BAA39183"
+  },
+  {
+   "nome_original": "\b  .resources",
+   "arquivo": "recursos/obfuscado_08_ae01d479590efeb4.resources",
+   "tamanho": 28586,
+   "sha256": "AE01D479590EFEB4802B57B1D14008C511EE4D6282EA22CD80D151D3E1E5B364"
+  },
+  {
+   "nome_original": "\u000e  .resources",
+   "arquivo": "recursos/obfuscado_09_a41d3d7f76efb27a.resources",
+   "tamanho": 333789,
+   "sha256": "A41D3D7F76EFB27AC6BD04846BE135A00E4CBFD85A54A968F855CD717D16472B"
+  },
+  {
+   "nome_original": "\u000f  .resources",
+   "arquivo": "recursos/obfuscado_10_e13ed2c59366d0ee.resources",
+   "tamanho": 180,
+   "sha256": "E13ED2C59366D0EEA74863FD71A81F0CB977CCE1EDFDE304FC538690A4F6AC89"
+  },
+  {
+   "nome_original": "\u0002  .resources",
+   "arquivo": "recursos/obfuscado_11_01a6abe7e1737283.resources",
+   "tamanho": 66438,
+   "sha256": "01A6ABE7E1737283F8F3A5095909D84D80A6E030192EA3DBF0D2C2FE0944CAFC"
+  },
+  {
+   "nome_original": "\u0005\u0016.resources",
+   "arquivo": "recursos/obfuscado_12_e13ed2c59366d0ee.resources",
+   "tamanho": 180,
+   "sha256": "E13ED2C59366D0EEA74863FD71A81F0CB977CCE1EDFDE304FC538690A4F6AC89"
+  },
+  {
+   "nome_original": "\u000e  .resources",
+   "arquivo": "recursos/obfuscado_13_7ee0a9448f894a2f.resources",
+   "tamanho": 154359,
+   "sha256": "7EE0A9448F894A2FB400E6D0CE351521CF28A4D3132EB1BCC9999F17F4EC0E01"
+  },
+  {
+   "nome_original": "\u000f  .resources",
+   "arquivo": "recursos/obfuscado_14_af9fbc7d1659265b.resources",
+   "tamanho": 167436,
+   "sha256": "AF9FBC7D1659265B94BB60A1D29AB2FC046BE5CBDA91A288D0391D815153EAFC"
+  },
+  {
+   "nome_original": "\u0006  .resources",
+   "arquivo": "recursos/obfuscado_15_f38af444ee7bcc1f.resources",
+   "tamanho": 62298,
+   "sha256": "F38AF444EE7BCC1F87AC8F6A693EFA4E5780090DDB2414CEB3DE292A5FBBBAA4"
+  },
+  {
+   "nome_original": "\u0003  .resources",
+   "arquivo": "recursos/obfuscado_16_e13ed2c59366d0ee.resources",
+   "tamanho": 180,
+   "sha256": "E13ED2C59366D0EEA74863FD71A81F0CB977CCE1EDFDE304FC538690A4F6AC89"
+  },
+  {
+   "nome_original": "Honest.Resources.Fonts.Geist-Regular.ttf",
+   "arquivo": "recursos/Honest.Resources.Fonts.Geist-Regular.ttf",
+   "tamanho": 126048,
+   "sha256": "5C8968EAFB98A4C4F47033DAF29E38E284A6F2A82EB017D171AB040FE7C4B615"
+  },
+  {
+   "nome_original": "Honest.Native.Fonts.Inter.ttf",
+   "arquivo": "recursos/Honest.Native.Fonts.Inter.ttf",
+   "tamanho": 874708,
+   "sha256": "0BE2399EA925F1F83FF974764761DA9860EC50742ED29A5D4C1FFD0C5C7AC3A8"
+  },
+  {
+   "nome_original": "Honest.Resources.Fonts.Geist-Medium.ttf",
+   "arquivo": "recursos/Honest.Resources.Fonts.Geist-Medium.ttf",
+   "tamanho": 127660,
+   "sha256": "0090E004725F6F64B841715B4167920580F883FCF9B67FC6D744089103FEC101"
+  },
+  {
+   "nome_original": "Honest.Resources.Fonts.Geist-SemiBold.ttf",
+   "arquivo": "recursos/Honest.Resources.Fonts.Geist-SemiBold.ttf",
+   "tamanho": 127872,
+   "sha256": "612EC98DF33935354F39E81E54101656961AB6E5549F64B63EB57868BA7BAB8D"
+  },
+  {
+   "nome_original": "Honest.Resources.Fonts.Geist-Bold.ttf",
+   "arquivo": "recursos/Honest.Resources.Fonts.Geist-Bold.ttf",
+   "tamanho": 128824,
+   "sha256": "E866B423B755233CAE8BCE6A37519F6FE630BE9772FA08FC3114BFF15BC8580F"
+  },
+  {
+   "nome_original": "Honest.Resources.Fonts.GeistMono-Regular.ttf",
+   "arquivo": "recursos/Honest.Resources.Fonts.GeistMono-Regular.ttf",
+   "tamanho": 148516,
+   "sha256": "42D8AD2E610238E64E8ABFCDE3037C63F7850A73928742B7AB7229D897BCB155"
+  },
+  {
+   "nome_original": "Honest.Resources.Fonts.GeistMono-Medium.ttf",
+   "arquivo": "recursos/Honest.Resources.Fonts.GeistMono-Medium.ttf",
+   "tamanho": 149328,
+   "sha256": "90B15711DC3779B2E64E8AFF5228154DD019A90BCE4947549C4A8A8A43F2AC25"
+  },
+  {
+   "nome_original": "Honest.native.clrjit_host.dll",
+   "arquivo": "recursos/Honest.native.clrjit_host.dll",
+   "tamanho": 6744576,
+   "sha256": "2C2183D79F63767082F3FC87FF3C1DD7ADBA20941EC9B1662636EB616ACE19DE"
+  },
+  {
+   "nome_original": "Honest.native.auth_native.dll",
+   "arquivo": "recursos/Honest.native.auth_native.dll",
+   "tamanho": 3472384,
+   "sha256": "4926DCFFD65CFA1115F2D12819BC43607A15E131CF66157E29D2C2FE6F2D7209"
+  },
+  {
+   "nome_original": "Fps.HomePhotos.driver.jpg",
+   "arquivo": "recursos/Fps.HomePhotos.driver.jpg",
+   "tamanho": 26799,
+   "sha256": "D81BB617DBF86D9D69C2A01D9A2BB2064D8F60767D3DFBBDEE742FA47239439C"
+  },
+  {
+   "nome_original": "Fps.HomePhotos.ai.jpg",
+   "arquivo": "recursos/Fps.HomePhotos.ai.jpg",
+   "tamanho": 73543,
+   "sha256": "D7F2659B002C772000D424760C295032514426D8B78FB6C84047B8BC786E421C"
+  },
+  {
+   "nome_original": "Fps.HomePhotos.games.jpg",
+   "arquivo": "recursos/Fps.HomePhotos.games.jpg",
+   "tamanho": 40570,
+   "sha256": "1A1F9EEA1567C3F7904975F822E0B6CC026599503459689FE031BFB6119752B6"
+  },
+  {
+   "nome_original": "Honest.Resources.assistant_avatar.png",
+   "arquivo": "recursos/Honest.Resources.assistant_avatar.png",
+   "tamanho": 1363,
+   "sha256": "2BB252C3A7D0EABB61E5738DE6853B37EEDFDE0875797CD036BECEEB7D27736B"
+  },
+  {
+   "nome_original": "Honest.Resources.assistant_send.png",
+   "arquivo": "recursos/Honest.Resources.assistant_send.png",
+   "tamanho": 2363,
+   "sha256": "B35682646FE2CE5E090DA42B7194D607C43EB705DC8617F4B3750542781EB4B6"
+  },
+  {
+   "nome_original": "Honest.Resources.honest_dot_logo.png",
+   "arquivo": "recursos/Honest.Resources.honest_dot_logo.png",
+   "tamanho": 259556,
+   "sha256": "0ED049F94E432394AEBFF04A35FD734C6AB88FE1C6ED1B26D56811608640E9F6"
+  },
+  {
+   "nome_original": "Honest.Resources.honest_login_ascii.png",
+   "arquivo": "recursos/Honest.Resources.honest_login_ascii.png",
+   "tamanho": 504568,
+   "sha256": "0D740CA16BAF474BBCE098F42ED8E550CCBE6451216EEF2D37B032D9D38D87A0"
+  },
+  {
+   "nome_original": "Honest.Resources.sem_fundo.png",
+   "arquivo": "recursos/Honest.Resources.sem_fundo.png",
+   "tamanho": 259556,
+   "sha256": "0ED049F94E432394AEBFF04A35FD734C6AB88FE1C6ED1B26D56811608640E9F6"
+  },
+  {
+   "nome_original": "Honest.UI.Icons.settings.png",
+   "arquivo": "recursos/Honest.UI.Icons.settings.png",
+   "tamanho": 3457,
+   "sha256": "036912328E3E5F7C19F7B8456F552B111B6D888E9B96DA453FE9E8C494C79CB5"
+  },
+  {
+   "nome_original": "Honest.UI.Icons.brush-cleaning.png",
+   "arquivo": "recursos/Honest.UI.Icons.brush-cleaning.png",
+   "tamanho": 2967,
+   "sha256": "790E42C942FB6EFFB4776B8D55458E0CB7EFDC8F91D66E6117FD542630391657"
+  },
+  {
+   "nome_original": "Honest.UI.Icons.camera.png",
+   "arquivo": "recursos/Honest.UI.Icons.camera.png",
+   "tamanho": 2090,
+   "sha256": "EC0C84A1A25CF1A070DB28E301AB3C77D913EC4A33029886FF0AD04DDB30B9E6"
+  },
+  {
+   "nome_original": "Honest.UI.Icons.usb.png",
+   "arquivo": "recursos/Honest.UI.Icons.usb.png",
+   "tamanho": 1312,
+   "sha256": "84E4205687230E1A87AD6214F9DA8BD65876A72BAC87FAC1F729F02798283742"
+  },
+  {
+   "nome_original": "Honest.UI.Icons.user.png",
+   "arquivo": "recursos/Honest.UI.Icons.user.png",
+   "tamanho": 2427,
+   "sha256": "7967FB774702CC4D9D0733451733320F0F372BE8B5B3382A3BA407475742A249"
+  },
+  {
+   "nome_original": "Honest.UI.Icons.capture-region.png",
+   "arquivo": "recursos/Honest.UI.Icons.capture-region.png",
+   "tamanho": 1142,
+   "sha256": "004BB4539E53591584545B9CBF90BE5EB6862CB3F7AF4B47ED931B2692A1639C"
+  },
+  {
+   "nome_original": "Honest.UI.Icons.window.png",
+   "arquivo": "recursos/Honest.UI.Icons.window.png",
+   "tamanho": 1146,
+   "sha256": "21B635A10BA14AD80D431CA16A1E63621AD169B7C6B5CB763130123AFA76E7F9"
+  },
+  {
+   "nome_original": "Honest.UI.Icons.monitor.png",
+   "arquivo": "recursos/Honest.UI.Icons.monitor.png",
+   "tamanho": 1121,
+   "sha256": "683B6002632DCC5F51035D6EADA93A36B3C69856A131471AED560E38B5BC5D1C"
+  },
+  {
+   "nome_original": "Honest.UI.Icons.pencil.png",
+   "arquivo": "recursos/Honest.UI.Icons.pencil.png",
+   "tamanho": 1637,
+   "sha256": "B1A43CCD975357008DDC9B7AA2D816D1E0D6881B2C29FAF1163546DBE892A04B"
+  },
+  {
+   "nome_original": "Honest.UI.Icons.rectangle.png",
+   "arquivo": "recursos/Honest.UI.Icons.rectangle.png",
+   "tamanho": 904,
+   "sha256": "156B47F4733B5EF7AFD0A6AF0EEC243B747F58DF6CB54F824EBCDC45A766AAFA"
+  },
+  {
+   "nome_original": "Honest.UI.Icons.annotation-arrow.png",
+   "arquivo": "recursos/Honest.UI.Icons.annotation-arrow.png",
+   "tamanho": 599,
+   "sha256": "AC529920BCF6362AC275A8BD2C20AEAEB25C7CA558E1A14F0F6CB660BC5C30CF"
+  },
+  {
+   "nome_original": "Honest.UI.Icons.text.png",
+   "arquivo": "recursos/Honest.UI.Icons.text.png",
+   "tamanho": 806,
+   "sha256": "58E2F4CC14B6255F50A3CABCEF06B24614F428EB677DDFC6AB857CC16944D5A0"
+  },
+  {
+   "nome_original": "Honest.UI.Icons.undo.png",
+   "arquivo": "recursos/Honest.UI.Icons.undo.png",
+   "tamanho": 1380,
+   "sha256": "7513D953C1E774B2D20E0DE7F3701D4305C68679039603B3F7F0060D58B1F30B"
+  },
+  {
+   "nome_original": "Honest.UI.Icons.save.png",
+   "arquivo": "recursos/Honest.UI.Icons.save.png",
+   "tamanho": 1461,
+   "sha256": "52EA09D4AED08305E1A93F678DE055BD5CBDB7AED0E547DEF0F6AA0C0B4438BF"
+  },
+  {
+   "nome_original": "Honest.UI.Icons.copy.png",
+   "arquivo": "recursos/Honest.UI.Icons.copy.png",
+   "tamanho": 1451,
+   "sha256": "18CC6D4D792EEFEE67BB55ABCE48A99A4143D652FE6E36564EBA3C6BC677B8FF"
+  },
+  {
+   "nome_original": "Honest.UI.Icons.check.png",
+   "arquivo": "recursos/Honest.UI.Icons.check.png",
+   "tamanho": 545,
+   "sha256": "8E04C5D5FBFFCD47C86CFAF03FBD6315885EFBD2D4CA807767AC75FED490EB12"
+  },
+  {
+   "nome_original": "Honest.UI.Icons.close.png",
+   "arquivo": "recursos/Honest.UI.Icons.close.png",
+   "tamanho": 569,
+   "sha256": "989F69BE4B518CA881E8F15FEEDB4584040BC6986EA676752712DCD9A871883A"
+  },
+  {
+   "nome_original": "Honest.UI.Icons.star.png",
+   "arquivo": "recursos/Honest.UI.Icons.star.png",
+   "tamanho": 2793,
+   "sha256": "6D09EF16147AF295E1B0C0F48FD49CDF77286BC740DD2AC6CEE48610CD99C391"
+  },
+  {
+   "nome_original": "Honest.UI.Icons.back.png",
+   "arquivo": "recursos/Honest.UI.Icons.back.png",
+   "tamanho": 431,
+   "sha256": "DC8D321ACCFD0A2DFEAEF284359C2ACB394186B6EBBB61041596A96E071067D5"
+  },
+  {
+   "nome_original": "Honest.UI.Icons.send.png",
+   "arquivo": "recursos/Honest.UI.Icons.send.png",
+   "tamanho": 2363,
+   "sha256": "B35682646FE2CE5E090DA42B7194D607C43EB705DC8617F4B3750542781EB4B6"
+  },
+  {
+   "nome_original": "Honest.UI.Icons.link.png",
+   "arquivo": "recursos/Honest.UI.Icons.link.png",
+   "tamanho": 2605,
+   "sha256": "A34F0CA5CBC5BFC277EC91DCDFD38E94C2DEFD94A768B4428C7880FDCE9DBB14"
+  },
+  {
+   "nome_original": "Honest.UI.Icons.image.png",
+   "arquivo": "recursos/Honest.UI.Icons.image.png",
+   "tamanho": 1736,
+   "sha256": "5EED3AEF3EF96EB462C8E926B92DDF958C29602EB3FE9CD5151A693A2FF72896"
+  },
+  {
+   "nome_original": "Honest.UI.Icons.plus.png",
+   "arquivo": "recursos/Honest.UI.Icons.plus.png",
+   "tamanho": 530,
+   "sha256": "7B86D70E62CBA15CE504074D28898EB2FA7FC6254945F0268BDA0BEC42DC8842"
+  },
+  {
+   "nome_original": "Honest.UI.Icons.gamepad.png",
+   "arquivo": "recursos/Honest.UI.Icons.gamepad.png",
+   "tamanho": 2466,
+   "sha256": "D26991AD4056071DD03E321300C9795664EF7CB27FD0D10DBEF6C1AF7BB400E6"
+  },
+  {
+   "nome_original": "Honest.UI.Icons.chat.png",
+   "arquivo": "recursos/Honest.UI.Icons.chat.png",
+   "tamanho": 1100,
+   "sha256": "7C466ACACC06787383C2F47C6552C5417F41C497AF2B93D4B481AF8BF5B0A621"
+  },
+  {
+   "nome_original": "Honest.UI.Icons.power.png",
+   "arquivo": "recursos/Honest.UI.Icons.power.png",
+   "tamanho": 2371,
+   "sha256": "012D4369D93CBD0CCBFC84C1D4BE14DB014D005BD14191DD8B200BE4B8F5C3C7"
+  },
+  {
+   "nome_original": "Honest.UI.Icons.menu.png",
+   "arquivo": "recursos/Honest.UI.Icons.menu.png",
+   "tamanho": 502,
+   "sha256": "534AD22578BC149B95A08980D1334839BB2E94602735D154F85049915843495F"
+  },
+  {
+   "nome_original": "Honest.UI.Icons.next.png",
+   "arquivo": "recursos/Honest.UI.Icons.next.png",
+   "tamanho": 433,
+   "sha256": "1AA4885B68CE4E8D1B603C9EF1D4E68DE4393C86113246C8C2A24AB389498F56"
+  },
+  {
+   "nome_original": "Honest.UI.Icons.expand.png",
+   "arquivo": "recursos/Honest.UI.Icons.expand.png",
+   "tamanho": 429,
+   "sha256": "E4CCDBF90F12D26571BAA4326BF46A819E7DFAE02118D30312892819A3004C94"
+  },
+  {
+   "nome_original": "Honest.UI.Icons.collapse.png",
+   "arquivo": "recursos/Honest.UI.Icons.collapse.png",
+   "tamanho": 401,
+   "sha256": "BB7540AE48B9689F709C3797335BEFE66F89533A94E3E3C35EB347F43A619EE3"
+  },
+  {
+   "nome_original": "Honest.UI.Icons.minimize.png",
+   "arquivo": "recursos/Honest.UI.Icons.minimize.png",
+   "tamanho": 279,
+   "sha256": "014F68D759D6131811D3048AE85739A954AC5162C66F079802A319E2E9B87FBB"
+  },
+  {
+   "nome_original": "Honest.UI.Icons.maximize.png",
+   "arquivo": "recursos/Honest.UI.Icons.maximize.png",
+   "tamanho": 993,
+   "sha256": "69AFF4B95A75BC7D6023EFC90FB10F51C5E484D93EDCC145CF9F95D5A34699E7"
+  },
+  {
+   "nome_original": "Honest.UI.Icons.restore.png",
+   "arquivo": "recursos/Honest.UI.Icons.restore.png",
+   "tamanho": 1451,
+   "sha256": "18CC6D4D792EEFEE67BB55ABCE48A99A4143D652FE6E36564EBA3C6BC677B8FF"
+  },
+  {
+   "nome_original": "Honest.UI.Icons.steam.png",
+   "arquivo": "recursos/Honest.UI.Icons.steam.png",
+   "tamanho": 3553,
+   "sha256": "AE1FFAF5E1C57CEE4D548E17F6F8F796EC5ACDC34F6D027707A9F5EFC206FF53"
+  },
+  {
+   "nome_original": "Honest.UI.Icons.windows.png",
+   "arquivo": "recursos/Honest.UI.Icons.windows.png",
+   "tamanho": 435,
+   "sha256": "B3F37F1783E6ADC20678B3FFAC26EDEE9247E23CE8AB45E1597CD343B8BA482E"
+  },
+  {
+   "nome_original": "Honest.UI.Icons.home.png",
+   "arquivo": "recursos/Honest.UI.Icons.home.png",
+   "tamanho": 1533,
+   "sha256": "BBD207AACFA0805CA916EA430D1BF4A5090B95202C6514BA9A6CF8F0DDEB98AB"
+  },
+  {
+   "nome_original": "Honest.UI.Icons.tweaks.png",
+   "arquivo": "recursos/Honest.UI.Icons.tweaks.png",
+   "tamanho": 1119,
+   "sha256": "69B8F0DC8582A77961331C621377787C941B18D96D3EB952B9BFAD06D7CC3292"
+  },
+  {
+   "nome_original": "Honest.UI.Icons.gpu.png",
+   "arquivo": "recursos/Honest.UI.Icons.gpu.png",
+   "tamanho": 2077,
+   "sha256": "2574F68ECC76595BE6D91CEF97A0D643B0C0D9EA4D2FE89AF2E5FFE070A8AF67"
+  },
+  {
+   "nome_original": "Honest.UI.Icons.guides.png",
+   "arquivo": "recursos/Honest.UI.Icons.guides.png",
+   "tamanho": 1664,
+   "sha256": "519CA6D995C67D41C44643205569F7ACD79648BD6781549A4740ACA15A9D099B"
+  },
+  {
+   "nome_original": "Honest.UI.Icons.bios.png",
+   "arquivo": "recursos/Honest.UI.Icons.bios.png",
+   "tamanho": 2010,
+   "sha256": "7F684B2DA3758E57D5FEE63030A6CE5DFA2130E29F2562E94E3BDF5CCD4C7A9D"
+  },
+  {
+   "nome_original": "Honest.UI.Icons.assistant.png",
+   "arquivo": "recursos/Honest.UI.Icons.assistant.png",
+   "tamanho": 1363,
+   "sha256": "2BB252C3A7D0EABB61E5738DE6853B37EEDFDE0875797CD036BECEEB7D27736B"
+  },
+  {
+   "nome_original": "Honest.UI.Icons.cpu.png",
+   "arquivo": "recursos/Honest.UI.Icons.cpu.png",
+   "tamanho": 1932,
+   "sha256": "30083E9F8D69A4065564A4A972774BDC88C0F18956DE21FEF8FF309C6568E000"
+  },
+  {
+   "nome_original": "Honest.UI.Icons.download.png",
+   "arquivo": "recursos/Honest.UI.Icons.download.png",
+   "tamanho": 1152,
+   "sha256": "CC49C985774B66B7BCB692C4425D91236B475BD4E7300CB7C8E5BCB8389D9441"
+  },
+  {
+   "nome_original": "Honest.UI.Icons.fingerprint.png",
+   "arquivo": "recursos/Honest.UI.Icons.fingerprint.png",
+   "tamanho": 3684,
+   "sha256": "770DBDB30E634C5B52D97E5AAC1C47E44B94929DF09A47AACB1A8DFCAD807E81"
+  },
+  {
+   "nome_original": "Honest.UI.Icons.hdd.png",
+   "arquivo": "recursos/Honest.UI.Icons.hdd.png",
+   "tamanho": 1489,
+   "sha256": "3BC0B0D281F7DB264BEBF98226B59BB3A586F4793027D2E14E39740977EC4A3F"
+  },
+  {
+   "nome_original": "Honest.UI.Icons.location.png",
+   "arquivo": "recursos/Honest.UI.Icons.location.png",
+   "tamanho": 3112,
+   "sha256": "F8B7CF65E55787B43C9D8B2D2C684822AAF3DC0046FBAC20F5BF8CA4EDE0D7C1"
+  },
+  {
+   "nome_original": "Honest.UI.Icons.mouse.png",
+   "arquivo": "recursos/Honest.UI.Icons.mouse.png",
+   "tamanho": 2262,
+   "sha256": "40EDE00A6E157A59554EAAEF4967188279E9BBA12D5F11C2BDF1E17874717F88"
+  },
+  {
+   "nome_original": "Honest.UI.Icons.notifications.png",
+   "arquivo": "recursos/Honest.UI.Icons.notifications.png",
+   "tamanho": 2243,
+   "sha256": "B123DDF7269799EF5940B922ADD171299A2EBA30814486A3E25CAED28C33C61F"
+  },
+  {
+   "nome_original": "Honest.UI.Icons.scheduled-tasks.png",
+   "arquivo": "recursos/Honest.UI.Icons.scheduled-tasks.png",
+   "tamanho": 1176,
+   "sha256": "B69320C86EAAE6B58A7FB4C8F4C75E9DAA4CACDFCED58887976192703A5078CD"
+  },
+  {
+   "nome_original": "Honest.UI.Icons.play.png",
+   "arquivo": "recursos/Honest.UI.Icons.play.png",
+   "tamanho": 1470,
+   "sha256": "4AB37173E125923FE66AFC6E0CDF384D73D315BFF0237A4CE66139DE34BDA554"
+  },
+  {
+   "nome_original": "Honest.UI.Icons.protection.png",
+   "arquivo": "recursos/Honest.UI.Icons.protection.png",
+   "tamanho": 2533,
+   "sha256": "E58DB9DD41CE3FEBDDDCECD686ABC1EB15427D2676523E89A14907DDA4115265"
+  },
+  {
+   "nome_original": "Honest.UI.Icons.arrow-right.png",
+   "arquivo": "recursos/Honest.UI.Icons.arrow-right.png",
+   "tamanho": 599,
+   "sha256": "C5A9ACC0D3D70D244C5FD4351EF29A88F1BE5D40A154126FB97EDD55FB882257"
+  },
+  {
+   "nome_original": "Honest.UI.Icons.arrow-up.png",
+   "arquivo": "recursos/Honest.UI.Icons.arrow-up.png",
+   "tamanho": 796,
+   "sha256": "1073569A286F113895AE7A7DFC032187922877F8DBB08CF7201F977B06975A07"
+  },
+  {
+   "nome_original": "Honest.ApplicationIcon",
+   "arquivo": "recursos/Honest.ApplicationIcon",
+   "tamanho": 122965,
+   "sha256": "EEF90B4ADC13C2CD9018B77DF24F756DA93AB2F8FF74186261BEA7DB198BA056"
+  },
+  {
+   "nome_original": "Honest.Nvidia.PciIds",
+   "arquivo": "recursos/Honest.Nvidia.PciIds",
+   "tamanho": 112599,
+   "sha256": "E104ACA5ABCF4962D1DFD688BD12FDF44230344D2602F3898545C9E36EAB00F4"
+  },
+  {
+   "nome_original": "Honest.Tweaks.EdgeBrowserUninstall.ps1",
+   "arquivo": "recursos/Honest.Tweaks.EdgeBrowserUninstall.ps1",
+   "tamanho": 4636,
+   "sha256": "5FF38917F10D17E64F53249B03CFE72C024025CC351007F16F576B680C87FB26"
+  },
+  {
+   "nome_original": "Honest.Tweaks.OneDriveUninstall.ps1",
+   "arquivo": "recursos/Honest.Tweaks.OneDriveUninstall.ps1",
+   "tamanho": 3623,
+   "sha256": "4AC474570C66BB1729C900C5056606EE70166E511C59B2FA67403DF9F49AF00C"
+  },
+  {
+   "nome_original": "Honest.UI.Icons.manifest.json",
+   "arquivo": "recursos/Honest.UI.Icons.manifest.json",
+   "tamanho": 20171,
+   "sha256": "A8F91DB258A0BCFB13F421A62527433C38514214DB99A1445EB2216F06C2576F"
+  },
+  {
+   "nome_original": "costura.costura.dll.compressed",
+   "arquivo": "recursos/costura.costura.dll.compressed",
+   "tamanho": 2273,
+   "sha256": "DA5C166B48C9D42A1308ADE1E0CD0C70C96CB7F0CCD43BF3E2F9AA5699CED5A9"
+  },
+  {
+   "nome_original": "costura.microsoft.bcl.asyncinterfaces.dll.compressed",
+   "arquivo": "recursos/costura.microsoft.bcl.asyncinterfaces.dll.compressed",
+   "tamanho": 15540,
+   "sha256": "9ADF0C92C9D6254E52FC3F6264CCD7F4D83ED22734260B44A86B0E9676A6744C"
+  },
+  {
+   "nome_original": "costura.microsoft.bcl.hashcode.dll.compressed",
+   "arquivo": "recursos/costura.microsoft.bcl.hashcode.dll.compressed",
+   "tamanho": 12120,
+   "sha256": "E2D3982E9651A3987061AEA7879E9B421D781575877BDA1FAEA920E444A3CD99"
+  },
+  {
+   "nome_original": "costura.newtonsoft.json.dll.compressed",
+   "arquivo": "recursos/costura.newtonsoft.json.dll.compressed",
+   "tamanho": 272899,
+   "sha256": "CA8FBDBB9FE0F9A3D01D07873811FF6B1AD858118420872D2D8476A2E193BAB6"
+  },
+  {
+   "nome_original": "costura.system.buffers.dll.compressed",
+   "arquivo": "recursos/costura.system.buffers.dll.compressed",
+   "tamanho": 13544,
+   "sha256": "03134D77754E7831808EFA6DF85379B406E1D7BBD866DDADD2042AB77031EC2C"
+  },
+  {
+   "nome_original": "costura.system.collections.immutable.dll.compressed",
+   "arquivo": "recursos/costura.system.collections.immutable.dll.compressed",
+   "tamanho": 107619,
+   "sha256": "4B54933F0EC0F01586AD5ECB8E36F9AC1F28F812745D8F92393F6A25B4C6E37A"
+  },
+  {
+   "nome_original": "costura.system.diagnostics.eventlog.dll.compressed",
+   "arquivo": "recursos/costura.system.diagnostics.eventlog.dll.compressed",
+   "tamanho": 18454,
+   "sha256": "95380221F73E92D0CD47997EAF096608B169C973E19C1540FCB952F8E86669E9"
+  },
+  {
+   "nome_original": "costura.system.formats.nrbf.dll.compressed",
+   "arquivo": "recursos/costura.system.formats.nrbf.dll.compressed",
+   "tamanho": 34682,
+   "sha256": "7B699F7FCF130744E7C2ACDB36D2CD9A9B729C342F23BC4727EA560747390ABE"
+  },
+  {
+   "nome_original": "costura.system.io.pipelines.dll.compressed",
+   "arquivo": "recursos/costura.system.io.pipelines.dll.compressed",
+   "tamanho": 40483,
+   "sha256": "841A5DDF1F1C92B6D0BA44473D2ECA96A0FF18700E639EEA6165A5502256111B"
+  },
+  {
+   "nome_original": "costura.system.memory.dll.compressed",
+   "arquivo": "recursos/costura.system.memory.dll.compressed",
+   "tamanho": 60896,
+   "sha256": "4B8CBBCDF90259C46D6BFA7399027EC511DC0C13FD13D796C1A8C17AF88C9A28"
+  },
+  {
+   "nome_original": "costura.system.numerics.vectors.dll.compressed",
+   "arquivo": "recursos/costura.system.numerics.vectors.dll.compressed",
+   "tamanho": 30550,
+   "sha256": "1A40FE131D01AC3B544102DB027280F4045D2011FCAD45AB84FE55567D2D310E"
+  },
+  {
+   "nome_original": "costura.system.reflection.metadata.dll.compressed",
+   "arquivo": "recursos/costura.system.reflection.metadata.dll.compressed",
+   "tamanho": 202085,
+   "sha256": "0A7D15E0ACC7327D0E2BEBBCEE4B313B5599829448BB3C58F15C1A0FCE4A6FEE"
+  },
+  {
+   "nome_original": "costura.system.resources.extensions.dll.compressed",
+   "arquivo": "recursos/costura.system.resources.extensions.dll.compressed",
+   "tamanho": 24543,
+   "sha256": "C563419F3F73019A03EA372EF2C6BDFD948103469C46A8E80273A1CED671FEB7"
+  },
+  {
+   "nome_original": "costura.system.runtime.compilerservices.unsafe.dll.compressed",
+   "arquivo": "recursos/costura.system.runtime.compilerservices.unsafe.dll.compressed",
+   "tamanho": 10810,
+   "sha256": "4411A6F9A3180837ECD4F2D06796048B70C01FE4005D117494B60C36AD017C7A"
+  },
+  {
+   "nome_original": "costura.system.security.principal.windows.dll.compressed",
+   "arquivo": "recursos/costura.system.security.principal.windows.dll.compressed",
+   "tamanho": 9600,
+   "sha256": "66CA193F63A4499F361ACA94E42AAEDCC06CEA79000B8FB427ED372417555682"
+  },
+  {
+   "nome_original": "costura.system.serviceprocess.servicecontroller.dll.compressed",
+   "arquivo": "recursos/costura.system.serviceprocess.servicecontroller.dll.compressed",
+   "tamanho": 12643,
+   "sha256": "2EA1A47C87FF25C1A70078DB3A352689F72EE89DB916109D3417D6C6F4C2784B"
+  },
+  {
+   "nome_original": "costura.system.text.encodings.web.dll.compressed",
+   "arquivo": "recursos/costura.system.text.encodings.web.dll.compressed",
+   "tamanho": 38337,
+   "sha256": "5549E04D35279ADE875809E1849F58E90B5A6803603975EADA75EF183A03CE9C"
+  },
+  {
+   "nome_original": "costura.system.text.json.dll.compressed",
+   "arquivo": "recursos/costura.system.text.json.dll.compressed",
+   "tamanho": 273056,
+   "sha256": "1EB6B798F8C33AC51F479155F3ED4063494D3D230549537900B0885FDBF26DB4"
+  },
+  {
+   "nome_original": "costura.system.threading.tasks.extensions.dll.compressed",
+   "arquivo": "recursos/costura.system.threading.tasks.extensions.dll.compressed",
+   "tamanho": 15205,
+   "sha256": "960C3DF1C2B07130B67C9AB287AAB50A55D73ACF2725B6B0FC3683529462580E"
+  },
+  {
+   "nome_original": "costura.guna.ui2.dll.compressed",
+   "arquivo": "recursos/costura.guna.ui2.dll.compressed",
+   "tamanho": 816639,
+   "sha256": "F9BA4C3456CF89F15AF0481CCE9AC3AADDCC8C41633A3C86D2921E29D2A06D61"
+  },
+  {
+   "nome_original": "costura.metadata",
+   "arquivo": "recursos/costura.metadata",
+   "tamanho": 4464,
+   "sha256": "21EAD183C5C85DEEFA898FCDEE0E16E3CCA8605CDB39B8D9D8CA53F05F7DC0DB"
+  },
+  {
+   "nome_original": "Eazfuscator.NET.Runtime.Licensing.WindowsForms.Error.png",
+   "arquivo": "recursos/Eazfuscator.NET.Runtime.Licensing.WindowsForms.Error.png",
+   "tamanho": 2935,
+   "sha256": "292E5FE609989F4CA5064E13A02B6293045AF5D2C23C2FB211FD4CCA16404105"
+  },
+  {
+   "nome_original": "            ",
+   "arquivo": "recursos/obfuscado_114_895911d3e9e13d07.bin",
+   "tamanho": 5475,
+   "sha256": "895911D3E9E13D07C440D29B395399549CBC20FACDA037609E91B815BB403BFF"
+  },
+  {
+   "nome_original": "46075970dd634d24da7c0000cbab2529",
+   "arquivo": "recursos/46075970dd634d24da7c0000cbab2529",
+   "tamanho": 140548,
+   "sha256": "9804E8935E350747B5810F78F5EBB5312F958C3EBD79293AB9834D46981CDD3C"
+  }
+ ],
+ "descompilado": [
+  {
+   "arquivo": "descompilado/---.cs",
+   "tamanho": 14516974,
+   "sha256": "0C18AA844A6577B5D84F4D7BA7186C5C2F8E1C22DF05AC73D2B4C1E6E0D7CAB6"
+  },
+  {
+   "arquivo": "descompilado/--.cs",
+   "tamanho": 663988,
+   "sha256": "1947545BC5795571C633D2D90840D4E0CC94FCCC23BD3E6EFEE6C57C89C16D1B"
+  },
+  {
+   "arquivo": "descompilado/-.cs",
+   "tamanho": 13957,
+   "sha256": "1479CDD23400E39CAAD1FE427E31228B52DF88A478FA160E67001E42CFFCAB20"
+  },
+  {
+   "arquivo": "descompilado/D.cs",
+   "tamanho": 8288,
+   "sha256": "B8012ED2DD0F3C56932DFD746557E76C443C662EFF964F665D1087B9B0EDCDD1"
+  },
+  {
+   "arquivo": "descompilado/Honest.Properties.Settings.cs",
+   "tamanho": 489,
+   "sha256": "3B2738A83DE9EC4B3EE9D6E5CCA86617FB43F3DB2D1732AE47C75C51F1B8E533"
+  },
+  {
+   "arquivo": "descompilado/Properties.AssemblyInfo.cs",
+   "tamanho": 860,
+   "sha256": "74EC1C338F4E48894DF1A572F20ADD8A414EA9C1DB0710DA8403A3E9A94DFE48"
+  }
+ ],
+ "outros": [
+  {
+   "arquivo": "otimizacoes/strings_decriptadas.json",
+   "tamanho": 639761,
+   "sha256": "DB38CC01DD66FEA8557C5C9DFF78BABD6AB91B57C038D47DA82E4515601510CD"
+  },
+  {
+   "arquivo": "otimizacoes/registro_setvalues.json",
+   "tamanho": 87504,
+   "sha256": "2463C9D64BBFE3D426C9C88D3B478DF46B396CFE71EBB04469658A4A64BA2553"
+  },
+  {
+   "arquivo": "otimizacoes/comandos_originais.json",
+   "tamanho": 114514
+  }
+ ]
+}

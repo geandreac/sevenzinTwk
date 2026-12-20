@@ -1,0 +1,3714 @@
+[
+ {
+  "line": 6065,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Services\\Tcpip\\Parameters\\Interfaces\\",
+  "name": "TCPNoDelay",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 6066,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Services\\Tcpip\\Parameters\\Interfaces\\",
+  "name": "TcpAckFrequency",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 6067,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Services\\Tcpip\\Parameters\\Interfaces\\",
+  "name": "TcpDelAckTicks",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 6118,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Services\\NetBT\\Parameters\\Interfaces\\",
+  "name": "NetbiosOptions",
+  "value": "2",
+  "kind": "DWord"
+ },
+ {
+  "line": 6122,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Services\\NetBT\\Parameters",
+  "name": "EnableLMHOSTS",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 7012,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Services\\NetBT\\Parameters\\Interfaces",
+  "name": "IoPriority",
+  "value": "num",
+  "kind": "DWord"
+ },
+ {
+  "line": 7013,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Services\\NetBT\\Parameters\\Interfaces",
+  "name": "CpuPriorityClass",
+  "value": "num2",
+  "kind": "DWord"
+ },
+ {
+  "line": 9600,
+  "hive": "CurrentUser",
+  "key": "Software\\HonestTech",
+  "name": "License",
+  "value": "value",
+  "kind": "String"
+ },
+ {
+  "line": 12958,
+  "hive": "CurrentUser",
+  "key": "Software\\HonestTech",
+  "name": "AnalysisHistory",
+  "value": "list.ToArray()",
+  "kind": "MultiString"
+ },
+ {
+  "line": 19935,
+  "hive": "CurrentUser",
+  "key": "Control Panel\\Desktop",
+  "name": "DragFullWindows",
+  "value": "\"0\"",
+  "kind": "String"
+ },
+ {
+  "line": 19936,
+  "hive": "CurrentUser",
+  "key": "Control Panel\\Desktop",
+  "name": "FontSmoothing",
+  "value": "\"0\"",
+  "kind": "String"
+ },
+ {
+  "line": 19937,
+  "hive": "CurrentUser",
+  "key": "Control Panel\\Desktop",
+  "name": "MenuShowDelay",
+  "value": "\"0\"",
+  "kind": "String"
+ },
+ {
+  "line": 19938,
+  "hive": "CurrentUser",
+  "key": "Control Panel\\Desktop",
+  "name": "UserPreferencesMask",
+  "value": "new byte[8] { 144, 18, 3, 128, 16, 0, 0, 0 }",
+  "kind": "Binary"
+ },
+ {
+  "line": 19939,
+  "hive": "CurrentUser",
+  "key": "Control Panel\\Desktop\\WindowMetrics",
+  "name": "MinAnimate",
+  "value": "\"0\"",
+  "kind": "DWord"
+ },
+ {
+  "line": 19940,
+  "hive": "CurrentUser",
+  "key": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\VisualEffects",
+  "name": "VisualFXSetting",
+  "value": "\"2\"",
+  "kind": "DWord"
+ },
+ {
+  "line": 19941,
+  "hive": "CurrentUser",
+  "key": "SOFTWARE\\tool",
+  "name": "VisualFX",
+  "value": "\"1\"",
+  "kind": "DWord"
+ },
+ {
+  "line": 19947,
+  "hive": "CurrentUser",
+  "key": "Control Panel\\Desktop",
+  "name": "DragFullWindows",
+  "value": "\"1\"",
+  "kind": "String"
+ },
+ {
+  "line": 19948,
+  "hive": "CurrentUser",
+  "key": "Control Panel\\Desktop",
+  "name": "FontSmoothing",
+  "value": "\"2\"",
+  "kind": "String"
+ },
+ {
+  "line": 19949,
+  "hive": "CurrentUser",
+  "key": "Control Panel\\Desktop",
+  "name": "MenuShowDelay",
+  "value": "\"0\"",
+  "kind": "String"
+ },
+ {
+  "line": 19950,
+  "hive": "CurrentUser",
+  "key": "Control Panel\\Desktop",
+  "name": "UserPreferencesMask",
+  "value": "new byte[8] { 158, 30, 7, 128, 18, 0, 0, 0 }",
+  "kind": "Binary"
+ },
+ {
+  "line": 19951,
+  "hive": "CurrentUser",
+  "key": "Control Panel\\Desktop\\WindowMetrics",
+  "name": "MinAnimate",
+  "value": "\"0\"",
+  "kind": "DWord"
+ },
+ {
+  "line": 24252,
+  "hive": "CurrentUser",
+  "key": "Software\\7-Zip\\Options",
+  "name": "ElimDupExtract",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 24253,
+  "hive": "CurrentUser",
+  "key": "Software\\7-Zip\\Options",
+  "name": "ContextMenu",
+  "value": "4100",
+  "kind": "DWord"
+ },
+ {
+  "line": 24346,
+  "hive": "CurrentUser",
+  "key": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Wallpapers",
+  "name": "BackgroundType",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 24352,
+  "hive": "CurrentUser",
+  "key": "Control Panel\\Desktop",
+  "name": "Wallpaper",
+  "value": "text",
+  "kind": "String"
+ },
+ {
+  "line": 24353,
+  "hive": "CurrentUser",
+  "key": "Control Panel\\Desktop",
+  "name": "WallpaperStyle",
+  "value": "\"10\"",
+  "kind": "String"
+ },
+ {
+  "line": 24354,
+  "hive": "CurrentUser",
+  "key": "Control Panel\\Desktop",
+  "name": "TileWallpaper",
+  "value": "\"0\"",
+  "kind": "String"
+ },
+ {
+  "line": 31159,
+  "hive": "CurrentUser",
+  "key": "Software\\HonestTech",
+  "name": "License",
+  "value": "obj._000E_2006.Text",
+  "kind": "String"
+ },
+ {
+  "line": 32783,
+  "hive": "CurrentUser",
+  "key": "Software\\HonestTech",
+  "name": "License",
+  "value": "_000E_2006.Text",
+  "kind": "String"
+ },
+ {
+  "line": 37114,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\honestTweaks",
+  "name": "OptActive",
+  "value": "_0008",
+  "kind": "DWord"
+ },
+ {
+  "line": 37115,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\honestTweaks",
+  "name": "OptTotal",
+  "value": "_000E",
+  "kind": "DWord"
+ },
+ {
+  "line": 40822,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Services\\kbdclass\\Parameters",
+  "name": "KeyboardDataQueueSize",
+  "value": "32",
+  "kind": "DWord"
+ },
+ {
+  "line": 40857,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\Microsoft\\Windows Photo Viewer\\Capabilities\\FileAssociations",
+  "name": ".bmp",
+  "value": "\"PhotoViewer.FileAssoc.Tiff\"",
+  "kind": "String"
+ },
+ {
+  "line": 40858,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\Microsoft\\Windows Photo Viewer\\Capabilities\\FileAssociations",
+  "name": ".dib",
+  "value": "\"PhotoViewer.FileAssoc.Tiff\"",
+  "kind": "String"
+ },
+ {
+  "line": 40859,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\Microsoft\\Windows Photo Viewer\\Capabilities\\FileAssociations",
+  "name": ".gif",
+  "value": "\"PhotoViewer.FileAssoc.Tiff\"",
+  "kind": "String"
+ },
+ {
+  "line": 40860,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\Microsoft\\Windows Photo Viewer\\Capabilities\\FileAssociations",
+  "name": ".jpe",
+  "value": "\"PhotoViewer.FileAssoc.Tiff\"",
+  "kind": "String"
+ },
+ {
+  "line": 40861,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\Microsoft\\Windows Photo Viewer\\Capabilities\\FileAssociations",
+  "name": ".jpg",
+  "value": "\"PhotoViewer.FileAssoc.Tiff\"",
+  "kind": "String"
+ },
+ {
+  "line": 40862,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\Microsoft\\Windows Photo Viewer\\Capabilities\\FileAssociations",
+  "name": ".jxr",
+  "value": "\"PhotoViewer.FileAssoc.Tiff\"",
+  "kind": "String"
+ },
+ {
+  "line": 40863,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\Microsoft\\Windows Photo Viewer\\Capabilities\\FileAssociations",
+  "name": ".png",
+  "value": "\"PhotoViewer.FileAssoc.Tiff\"",
+  "kind": "String"
+ },
+ {
+  "line": 40864,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\Microsoft\\Windows Photo Viewer\\Capabilities\\FileAssociations",
+  "name": ".tif",
+  "value": "\"PhotoViewer.FileAssoc.Tiff\"",
+  "kind": "String"
+ },
+ {
+  "line": 40865,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\Microsoft\\Windows Photo Viewer\\Capabilities\\FileAssociations",
+  "name": ".jpeg",
+  "value": "\"PhotoViewer.FileAssoc.Tiff\"",
+  "kind": "String"
+ },
+ {
+  "line": 40866,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\Microsoft\\Windows Photo Viewer\\Capabilities\\FileAssociations",
+  "name": ".jfif",
+  "value": "\"PhotoViewer.FileAssoc.Tiff\"",
+  "kind": "String"
+ },
+ {
+  "line": 40867,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\Microsoft\\Windows Photo Viewer\\Capabilities\\FileAssociations",
+  "name": ".tiff",
+  "value": "\"PhotoViewer.FileAssoc.Tiff\"",
+  "kind": "String"
+ },
+ {
+  "line": 41367,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\\\CurrentControlSet\\\\Services\\\\WSAIFabricSvc",
+  "name": "Start",
+  "value": "4",
+  "kind": "DWord"
+ },
+ {
+  "line": 41388,
+  "hive": "LocalMachine",
+  "key": "Software\\Policies\\Microsoft\\Windows\\Windows Error Reporting",
+  "name": "Disabled",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 41389,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\Microsoft\\Windows\\Windows Error Reporting",
+  "name": "Disabled",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 41390,
+  "hive": "LocalMachine",
+  "key": "Software\\Microsoft\\Windows\\Windows Error Reporting\\Consent",
+  "name": "DefaultConsent",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 41391,
+  "hive": "LocalMachine",
+  "key": "Software\\Microsoft\\Windows\\Windows Error Reporting\\Consent",
+  "name": "DefaultOverrideBehavior",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 41392,
+  "hive": "LocalMachine",
+  "key": "Software\\Microsoft\\Windows\\Windows Error Reporting",
+  "name": "DontSendAdditionalData",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 41393,
+  "hive": "LocalMachine",
+  "key": "Software\\Microsoft\\Windows\\Windows Error Reporting",
+  "name": "LoggingDisabled",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 41394,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Image File Execution Options\\Discord.exe\\PerfOptions",
+  "name": "CpuPriorityClass",
+  "value": "2",
+  "kind": "DWord"
+ },
+ {
+  "line": 41395,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Services\\kbdclass\\Parameters",
+  "name": "ThreadPriority",
+  "value": "31",
+  "kind": "DWord"
+ },
+ {
+  "line": 41397,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\Policies\\Microsoft\\Windows\\Maps",
+  "name": "AllowUntriggeredNetworkTrafficOnSettingsPage",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 41398,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\Policies\\Microsoft\\Windows\\Maps",
+  "name": "AutoDownloadAndUpdateMapData",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 41399,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers",
+  "name": "HwSchMode",
+  "value": "2",
+  "kind": "DWord"
+ },
+ {
+  "line": 41400,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Power",
+  "name": "HiberbootEnabled",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 41401,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\Power",
+  "name": "HibernateEnabled",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 41402,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\Power",
+  "name": "HibernateEnabledDefault",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 41403,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\FlyoutMenuSettings",
+  "name": "ShowHibernateOption",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 41404,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\FlyoutMenuSettings",
+  "name": "ShowLockOption",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 41405,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\FlyoutMenuSettings",
+  "name": "ShowSleepOption",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 41406,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\ControlSet001\\Control\\Session Manager\\Power",
+  "name": "SleepStudyDisabled",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 41407,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\ControlSet001\\Control\\Session Manager\\Power",
+  "name": "HibernateEnabled",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 41408,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\ControlSet001\\Control\\Session Manager\\Power",
+  "name": "HiberbootEnabled",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 41410,
+  "hive": "Users",
+  "key": ".DEFAULT\\Control Panel\\Mouse",
+  "name": "Beep",
+  "value": "\"No\"",
+  "kind": "String"
+ },
+ {
+  "line": 41411,
+  "hive": "Users",
+  "key": ".DEFAULT\\Control Panel\\Mouse",
+  "name": "ExtendedSounds",
+  "value": "\"No\"",
+  "kind": "String"
+ },
+ {
+  "line": 41412,
+  "hive": "Users",
+  "key": ".DEFAULT\\Control Panel\\Sound",
+  "name": "Beep",
+  "value": "\"no\"",
+  "kind": "String"
+ },
+ {
+  "line": 41413,
+  "hive": "Users",
+  "key": ".DEFAULT\\Control Panel\\Sound",
+  "name": "ExtendedSounds",
+  "value": "\"no\"",
+  "kind": "String"
+ },
+ {
+  "line": 41414,
+  "hive": "CurrentUser",
+  "key": "Control Panel\\Desktop",
+  "name": "MenuShowDelay",
+  "value": "\"0\"",
+  "kind": "String"
+ },
+ {
+  "line": 41415,
+  "hive": "LocalMachine",
+  "key": "Software\\Microsoft\\Windows\\CurrentVersion\\Authentication\\LogonUI\\BootAnimation",
+  "name": "DisableStartupSound",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 41416,
+  "hive": "LocalMachine",
+  "key": "Software\\Microsoft\\Windows\\CurrentVersion\\Authentication\\LogonUI\\Background",
+  "name": "OEMBackground",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 41417,
+  "hive": "LocalMachine",
+  "key": "Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\System",
+  "name": "EnableVirtualization",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 41418,
+  "hive": "LocalMachine",
+  "key": "Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\System",
+  "name": "EnableInstallerDetection",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 41419,
+  "hive": "LocalMachine",
+  "key": "Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\System",
+  "name": "PromptOnSecureDesktop",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 41420,
+  "hive": "LocalMachine",
+  "key": "Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\System",
+  "name": "EnableLUA",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 41421,
+  "hive": "LocalMachine",
+  "key": "Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\System",
+  "name": "EnableSecureUIAPaths",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 41422,
+  "hive": "LocalMachine",
+  "key": "Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\System",
+  "name": "ConsentPromptBehaviorAdmin",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 41423,
+  "hive": "LocalMachine",
+  "key": "Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\System",
+  "name": "ValidateAdminCodeSignatures",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 41424,
+  "hive": "LocalMachine",
+  "key": "Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\System",
+  "name": "EnableUIADesktopToggle",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 41425,
+  "hive": "LocalMachine",
+  "key": "Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\System",
+  "name": "ConsentPromptBehaviorUser",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 41426,
+  "hive": "LocalMachine",
+  "key": "Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\System",
+  "name": "FilterAdministratorToken",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 41427,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\kernel",
+  "name": "SplitLargeCaches",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 41429,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Image File Execution Options\\lsass.exe\\PerfOptions",
+  "name": "CpuPriorityClass",
+  "value": "4",
+  "kind": "DWord"
+ },
+ {
+  "line": 41445,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Image File Execution Options\\lsass.exe\\PerfOptions",
+  "name": "DevicePolicy",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 41446,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Image File Execution Options\\lsass.exe\\PerfOptions",
+  "name": "AssignmentSetOverride",
+  "value": "_000E",
+  "kind": "Binary"
+ },
+ {
+  "line": 41728,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Enum",
+  "name": "EnableIdlePowerManagement",
+  "value": "_000E",
+  "kind": "DWord"
+ },
+ {
+  "line": 41743,
+  "hive": "CurrentUser",
+  "key": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+  "name": "ShowTaskViewButton",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 41744,
+  "hive": "CurrentUser",
+  "key": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+  "name": "ShowCortanaButton",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 41745,
+  "hive": "CurrentUser",
+  "key": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+  "name": "HideFileExt",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 41746,
+  "hive": "CurrentUser",
+  "key": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+  "name": "DesktopBackgroundAccessPolicy",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 41747,
+  "hive": "CurrentUser",
+  "key": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+  "name": "ShowFirstSignInExperience",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 41748,
+  "hive": "CurrentUser",
+  "key": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+  "name": "TroubleshooterPrefs",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 41749,
+  "hive": "CurrentUser",
+  "key": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+  "name": "ShowCopilotButton",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 41753,
+  "hive": "CurrentUser",
+  "key": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Search",
+  "name": "SearchboxTaskbarMode",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 41754,
+  "hive": "CurrentUser",
+  "key": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Search",
+  "name": "BingSearchEnabled",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 41758,
+  "hive": "CurrentUser",
+  "key": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer",
+  "name": "EnableAutoTray",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 41762,
+  "hive": "CurrentUser",
+  "key": "Control Panel\\Mouse",
+  "name": "MouseHoverTime",
+  "value": "\"0\"",
+  "kind": "String"
+ },
+ {
+  "line": 41763,
+  "hive": "CurrentUser",
+  "key": "Control Panel\\Mouse",
+  "name": "MouseSensitivity",
+  "value": "\"10\"",
+  "kind": "String"
+ },
+ {
+  "line": 41764,
+  "hive": "CurrentUser",
+  "key": "Control Panel\\Mouse",
+  "name": "MouseSpeed",
+  "value": "\"0\"",
+  "kind": "String"
+ },
+ {
+  "line": 41765,
+  "hive": "CurrentUser",
+  "key": "Control Panel\\Mouse",
+  "name": "MouseThreshold1",
+  "value": "\"0\"",
+  "kind": "String"
+ },
+ {
+  "line": 41766,
+  "hive": "CurrentUser",
+  "key": "Control Panel\\Mouse",
+  "name": "MouseThreshold2",
+  "value": "\"0\"",
+  "kind": "String"
+ },
+ {
+  "line": 41770,
+  "hive": "CurrentUser",
+  "key": "Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer",
+  "name": "HideSCAMeetNow",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 41771,
+  "hive": "CurrentUser",
+  "key": "Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer",
+  "name": "HideSCAMicrophone",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 41772,
+  "hive": "CurrentUser",
+  "key": "Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer",
+  "name": "HideSCATouch",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 41773,
+  "hive": "CurrentUser",
+  "key": "Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer",
+  "name": "HideSCAWindowsInkWorkspace",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 41774,
+  "hive": "CurrentUser",
+  "key": "Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer",
+  "name": "HideSCAVirtualKeyboard",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 41775,
+  "hive": "CurrentUser",
+  "key": "Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer",
+  "name": "HideSCACenterAction",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 41776,
+  "hive": "CurrentUser",
+  "key": "Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer",
+  "name": "HideSCALocation",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 41777,
+  "hive": "CurrentUser",
+  "key": "Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer",
+  "name": "HideSCAInputIndicator",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 41778,
+  "hive": "CurrentUser",
+  "key": "Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer",
+  "name": "NoLowDiskSpaceChecks",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 41779,
+  "hive": "CurrentUser",
+  "key": "Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer",
+  "name": "LinkResolveIgnoreLinkInfo",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 41780,
+  "hive": "CurrentUser",
+  "key": "Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer",
+  "name": "NoResolveSearch",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 41781,
+  "hive": "CurrentUser",
+  "key": "Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer",
+  "name": "NoResolveTrack",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 41782,
+  "hive": "CurrentUser",
+  "key": "Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer",
+  "name": "NoInternetOpenWith",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 41786,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers\\Scheduler",
+  "name": "VsyncIdleTimeout",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 41790,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers",
+  "name": "DisableLddmSpriteTearDown",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 41794,
+  "hive": "CurrentUser",
+  "key": "Control Panel\\Colors",
+  "name": "Background",
+  "value": "\"0 0 0\"",
+  "kind": "String"
+ },
+ {
+  "line": 41798,
+  "hive": "CurrentUser",
+  "key": "Software\\Microsoft\\Windows\\CurrentVersion\\DoNotDisturb",
+  "name": "AutoOn",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 41802,
+  "hive": "CurrentUser",
+  "key": "Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
+  "name": "AppsUseLightTheme",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 41803,
+  "hive": "CurrentUser",
+  "key": "Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
+  "name": "SystemUsesLightTheme",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 41804,
+  "hive": "CurrentUser",
+  "key": "Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
+  "name": "EnableTransparency",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 41805,
+  "hive": "CurrentUser",
+  "key": "Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
+  "name": "ShowColorInStart",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 41806,
+  "hive": "CurrentUser",
+  "key": "Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
+  "name": "ShowColorInTaskbar",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 41807,
+  "hive": "CurrentUser",
+  "key": "Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
+  "name": "AccentColorInTitlebars",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 41811,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System",
+  "name": "DontDisplayFirstTimeUserExperience",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 41815,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+  "name": "Blur",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 41819,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control",
+  "name": "HibernateEnabled",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 41820,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control",
+  "name": "AutocheckTimeout",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 41824,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection",
+  "name": "AllowTelemetry",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 41828,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Power",
+  "name": "HiberbootEnabled",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 41832,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\MultiMedia\\SystemProfile",
+  "name": "NoLazyMode",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 41833,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\MultiMedia\\SystemProfile",
+  "name": "NetworkThrottlingIndex",
+  "value": "10",
+  "kind": "DWord"
+ },
+ {
+  "line": 41834,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\MultiMedia\\SystemProfile",
+  "name": "SystemResponsiveness",
+  "value": "10",
+  "kind": "DWord"
+ },
+ {
+  "line": 41838,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Enum\\USB",
+  "name": "EnhancedPowerManagementEnabled",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 41842,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Kernel",
+  "name": "GlobalTimerResolutionRequests",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 41844,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Kernel",
+  "name": "KernelThreadPriorityFloor",
+  "value": "15",
+  "kind": "DWord"
+ },
+ {
+  "line": 41845,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Kernel",
+  "name": "MaximumSharedReadyQueueSize",
+  "value": "4",
+  "kind": "DWord"
+ },
+ {
+  "line": 41849,
+  "hive": "CurrentUser",
+  "key": "Software\\Policies\\Microsoft\\Windows\\WindowsCopilot",
+  "name": "TurnOffWindowsCopilot",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 41853,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer",
+  "name": "AutomaticFolderTypeDiscovery",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 41875,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\Policies\\Microsoft\\Windows NT\\SystemRestore",
+  "name": "DisableSR",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 41876,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\Policies\\Microsoft\\Windows NT\\SystemRestore",
+  "name": "DisableConfig",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 41884,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\kernel",
+  "name": "TimerCheckFlags",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 41885,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\kernel",
+  "name": "SerializeTimerExpiration",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 41886,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\kernel",
+  "name": "EnablePerCpuClockTickScheduling",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 41887,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\kernel",
+  "name": "GlobalTimerResolutionRequests",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 41888,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\kernel",
+  "name": "DriveRemappingMitigation",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 41889,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\kernel",
+  "name": "EnableWerUserReporting",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 41890,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\kernel",
+  "name": "DisableExceptionChainValidation",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 41891,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\kernel",
+  "name": "DisableControlFlowGuardExportSuppression",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 41899,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control",
+  "name": "SvcHostSplitThresholdInKB",
+  "value": "-1",
+  "kind": "DWord"
+ },
+ {
+  "line": 41907,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Power",
+  "name": "WatchdogResumeTimeout",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 41908,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Power",
+  "name": "WatchdogSleepTimeout",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 41909,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Power",
+  "name": "Win32CalloutWatchdogBugcheckEnabled",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 41910,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Power",
+  "name": "IdleScanInterval",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 41911,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Power",
+  "name": "HiberbootEnabled",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 41919,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\Diagnostics\\Performance",
+  "name": "DisableDiagnosticTracing",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 41927,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Windows",
+  "name": "RITdemonTimerPowerSaveElapse",
+  "value": "10",
+  "kind": "DWord"
+ },
+ {
+  "line": 41928,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Windows",
+  "name": "RITdemonTimerPowerSaveCoalescing",
+  "value": "-1",
+  "kind": "DWord"
+ },
+ {
+  "line": 41929,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Windows",
+  "name": "ProcessDCEsInUseThreshold",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 41930,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Windows",
+  "name": "DesktopHeapLogging",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 41938,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\PriorityControl",
+  "name": "Win32PrioritySeparation",
+  "value": "22",
+  "kind": "DWord"
+ },
+ {
+  "line": 41946,
+  "hive": "CurrentUser",
+  "key": "Software\\Microsoft\\DirectX\\UserGpuPreferences",
+  "name": "DirectXUserGlobalSettings",
+  "value": "\"SwapEffectUpgradeEnable=1;VRROptimizeEnable=0;\"",
+  "kind": "String"
+ },
+ {
+  "line": 41954,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\Policies\\Microsoft\\Control Panel\\International",
+  "name": "BlockCleanupOfUnusedPreinstalledLangPacks",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 41962,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\Storage",
+  "name": "StorageD3InModernStandby",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 41970,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers",
+  "name": "HwSchMode",
+  "value": "2",
+  "kind": "DWord"
+ },
+ {
+  "line": 41971,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers",
+  "name": "HwSchTreatExperimentalAsStable",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 41972,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers",
+  "name": "DisableVersionMismatchCheck",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 41973,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers",
+  "name": "EnableIgnoreWin32ProcessStatus",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 41974,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers",
+  "name": "DisableBadDriverCheckForHwProtection",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 41975,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers",
+  "name": "DisableBoostedVSyncVirtualization",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 41976,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers",
+  "name": "DisableIndependentVidPnVSync",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 41977,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers",
+  "name": "DisableMultiSourceMPOCheck",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 41978,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers",
+  "name": "EnableFbrValidation",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 41979,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers",
+  "name": "KnownProcessBoostMode",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 41987,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers\\Scheduler",
+  "name": "AdjustWorkerThreadPriority",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 41988,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers\\Scheduler",
+  "name": "AudioDgAutoBoostPriority",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 41989,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers\\Scheduler",
+  "name": "AutoSyncToCPUPriority",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 41990,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers\\Scheduler",
+  "name": "DebugLargeSmoothenedDuration",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 41991,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers\\Scheduler",
+  "name": "ForegroundPriorityBoost",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 41992,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers\\Scheduler",
+  "name": "FrameServerAutoBoostPriority",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 41993,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers\\Scheduler",
+  "name": "QueuedPresentLimit",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 42001,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Executive",
+  "name": "TickcountRolloverDelay",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 42002,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Executive",
+  "name": "KernelWorkerTestFlags",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 42003,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Executive",
+  "name": "ForceEnableMutantAutoboost",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 42011,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\Power\\EnergyEstimation\\TaggedEnergy",
+  "name": "DisableTaggedEnergyLogging",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 42012,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\Power\\EnergyEstimation\\TaggedEnergy",
+  "name": "TelemetryMaxApplication",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 42013,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\Power\\EnergyEstimation\\TaggedEnergy",
+  "name": "TelemetryMaxTagPerApplication",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 42028,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\WMI\\Autologger\\",
+  "name": "Start",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 42037,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\usbflags",
+  "name": "DisableHCS0Idle",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 42038,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\usbflags",
+  "name": "Allow64KLowOrFullSpeedControlTransfers",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 42046,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\Input",
+  "name": "WakeOnInputDeviceTypes",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 42054,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\Wdf",
+  "name": "WdfGlobalLogsDisabled",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 42062,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\Power",
+  "name": "IpiLastClockOwnerDisable",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 42063,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\Power",
+  "name": "CoalescingTimerInterval",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 42064,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\Power",
+  "name": "DeepIoCoalescingEnabled",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 42065,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\Power",
+  "name": "DisableInboxPepGeneratedConstraints",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 42066,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\Power",
+  "name": "EnergyEstimationEnabled",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 42067,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\Power",
+  "name": "EnforceAusterityMode",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 42068,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\Power",
+  "name": "EventProcessorEnabled",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 42069,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\Power",
+  "name": "FxAccountingTelemetryDisabled",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 42070,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\Power",
+  "name": "HeteroMultiClassParkingEnabled",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 42071,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\Power",
+  "name": "IdleProcessorsRequireQosManagement",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 42072,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\Power",
+  "name": "IgnoreCsComplianceCheck",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 42073,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\Power",
+  "name": "ThermalTelemetryVerbosity",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 42074,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\Power",
+  "name": "AllowHibernate",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 42075,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\Power",
+  "name": "HibernateEnabled",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 42076,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\Power",
+  "name": "HibernateEnabledDefault",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 42077,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\Power",
+  "name": "HibernateChecksummingEnabled",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 42078,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\Power",
+  "name": "SkipHibernateMemoryMapValidation",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 42079,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\Power",
+  "name": "HiberFileSizePercent",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 42080,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\Power",
+  "name": "EnableMinimalHiberFile",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 42088,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Audio",
+  "name": "EnableCaptureMonitor",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 42089,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Audio",
+  "name": "EnableLogonHIDControls",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 42090,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Audio",
+  "name": "DisableAudioEnhancements",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 42091,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Audio",
+  "name": "EnableProtectedAudioDG",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 42092,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Audio",
+  "name": "DisableSpatialAudioGlobal",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 42098,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Audio",
+  "name": "DisableSpatialAudioPerEndpoint",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 42099,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Audio",
+  "name": "DisableSpatialAudioVssFeature",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 42100,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Audio",
+  "name": "SpatialAudioHrtfOnByDefault",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 42101,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Audio",
+  "name": "DisableExemptionForBCMStartupLatency",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 42102,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Audio",
+  "name": "DisableToastPolicy",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 42103,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Audio",
+  "name": "DisableAecStateHistory",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 42104,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Audio",
+  "name": "DisablePumpBackupTimer",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 42112,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Audio",
+  "name": "EnableCaptureMonitor",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 42113,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Audio",
+  "name": "EnableLogonHIDControls",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 42114,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Audio",
+  "name": "DisableAudioEnhancements",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 42115,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Audio",
+  "name": "EnableProtectedAudioDG",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 42116,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Audio",
+  "name": "DisableSpatialAudioGlobal",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 42129,
+  "hive": "CurrentUser",
+  "key": "Software\\Microsoft\\Multimedia\\Audio",
+  "name": "UserDuckingPreference",
+  "value": "3",
+  "kind": "DWord"
+ },
+ {
+  "line": 42130,
+  "hive": "CurrentUser",
+  "key": "Software\\Microsoft\\Multimedia\\Audio",
+  "name": "ScreenReaderDuckingPreference",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 42131,
+  "hive": "CurrentUser",
+  "key": "Software\\Microsoft\\Multimedia\\Audio",
+  "name": "AccessibilityMonoMixState",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 42132,
+  "hive": "CurrentUser",
+  "key": "Software\\Microsoft\\Multimedia\\Audio",
+  "name": "MicrophonePrivacyToastFired",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 42140,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\Microsoft\\Windows\\Dwm",
+  "name": "EnableAeroPeek",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 42141,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\Microsoft\\Windows\\Dwm",
+  "name": "UseDPIScaling",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 42142,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\Microsoft\\Windows\\Dwm",
+  "name": "AnimationsShiftKey",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 42143,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\Microsoft\\Windows\\Dwm",
+  "name": "ParallelModePolicy",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 42144,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\Microsoft\\Windows\\Dwm",
+  "name": "ResampleModeOverride",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 42145,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\Microsoft\\Windows\\Dwm",
+  "name": "EnableResizeOptimization",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 42146,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\Microsoft\\Windows\\Dwm",
+  "name": "DisableProjectedShadowsRendering",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 42147,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\Microsoft\\Windows\\Dwm",
+  "name": "DisableDrawListCaching",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 42148,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\Microsoft\\Windows\\Dwm",
+  "name": "EnableCommonSuperSets",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 42149,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\Microsoft\\Windows\\Dwm",
+  "name": "EnableCpuClipping",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 42150,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\Microsoft\\Windows\\Dwm",
+  "name": "EnableEffectCaching",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 42151,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\Microsoft\\Windows\\Dwm",
+  "name": "EnableImageProcessing",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 42152,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\Microsoft\\Windows\\Dwm",
+  "name": "EnableMegaRects",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 42153,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\Microsoft\\Windows\\Dwm",
+  "name": "EnablePrimitiveReordering",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 42154,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\Microsoft\\Windows\\Dwm",
+  "name": "EnableShadow",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 42155,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\Microsoft\\Windows\\Dwm",
+  "name": "ForceDesktopTreeFullDirty",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 42156,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\Microsoft\\Windows\\Dwm",
+  "name": "EnableFrontBufferRenderChecks",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 42157,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\Microsoft\\Windows\\Dwm",
+  "name": "GammaBlendPencil",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 42158,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\Microsoft\\Windows\\Dwm",
+  "name": "GammaBlendWithFP16",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 42159,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\Microsoft\\Windows\\Dwm",
+  "name": "MousewheelAnimationDurationMs",
+  "value": "100",
+  "kind": "DWord"
+ },
+ {
+  "line": 229238,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\Microsoft\\WindowsUpdate\\UX\\Settings",
+  "name": "ExcludeWUDriversInQualityUpdate",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 229246,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\DriverSearching",
+  "name": "SearchOrderConfig",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 320968,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Services\\lfsvc",
+  "name": "Start",
+  "value": "3",
+  "kind": "DWord"
+ },
+ {
+  "line": 320977,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Services\\lfsvc\\Service\\Configuration",
+  "name": "Status",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 320981,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Sensor\\Overrides\\{BFA794E4-F964-4FDB-90F6-51056BFE4B44}",
+  "name": "SensorPermissionState",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 320985,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\location",
+  "name": "Value",
+  "value": "\"Allow\"",
+  "kind": "String"
+ },
+ {
+  "line": 320989,
+  "hive": "CurrentUser",
+  "key": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\location",
+  "name": "Value",
+  "value": "\"Allow\"",
+  "kind": "String"
+ },
+ {
+  "line": 321015,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\location",
+  "name": "Value",
+  "value": "\"Deny\"",
+  "kind": "String"
+ },
+ {
+  "line": 321019,
+  "hive": "CurrentUser",
+  "key": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\location",
+  "name": "Value",
+  "value": "\"Deny\"",
+  "kind": "String"
+ },
+ {
+  "line": 321023,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Sensor\\Overrides\\{BFA794E4-F964-4FDB-90F6-51056BFE4B44}",
+  "name": "SensorPermissionState",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 321030,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Services\\lfsvc\\Service\\Configuration",
+  "name": "Status",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 322795,
+  "hive": "CurrentUser",
+  "key": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\location",
+  "name": "UserWriteCacheSetting",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 322796,
+  "hive": "CurrentUser",
+  "key": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\location",
+  "name": "CacheIsPowerProtected",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 322838,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\location",
+  "name": "UserWriteCacheSetting",
+  "value": "num2",
+  "kind": "DWord"
+ },
+ {
+  "line": 322852,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\location",
+  "name": "CacheIsPowerProtected",
+  "value": "num4",
+  "kind": "DWord"
+ },
+ {
+  "line": 324061,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Services\\WpnService",
+  "name": "Start",
+  "value": "2",
+  "kind": "DWord"
+ },
+ {
+  "line": 324070,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\userNotificationListener",
+  "name": "Value",
+  "value": "\"Allow\"",
+  "kind": "String"
+ },
+ {
+  "line": 324074,
+  "hive": "CurrentUser",
+  "key": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\userNotificationListener",
+  "name": "Value",
+  "value": "\"Allow\"",
+  "kind": "String"
+ },
+ {
+  "line": 324078,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\PushNotifications",
+  "name": "ToastEnabled",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 324095,
+  "hive": "CurrentUser",
+  "key": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+  "name": "ShowSyncProviderNotifications",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 324119,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Services\\WpnService",
+  "name": "Start",
+  "value": "4",
+  "kind": "DWord"
+ },
+ {
+  "line": 324128,
+  "hive": "CurrentUser",
+  "key": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\userNotificationListener",
+  "name": "Value",
+  "value": "\"Deny\"",
+  "kind": "String"
+ },
+ {
+  "line": 324132,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\PushNotifications",
+  "name": "ToastEnabled",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 324136,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\Policies\\Microsoft\\Windows\\CurrentVersion\\PushNotifications",
+  "name": "NoCloudApplicationNotification",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 324140,
+  "hive": "CurrentUser",
+  "key": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+  "name": "ShowSyncProviderNotifications",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 328020,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\DeviceGuard",
+  "name": "EnableVirtualizationBasedSecurity",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 328021,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\DeviceGuard",
+  "name": "RequirePlatformSecurityFeatures",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 328027,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\DeviceGuard\\Scenarios\\HypervisorEnforcedCodeIntegrity",
+  "name": "Enabled",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 328028,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\DeviceGuard\\Scenarios\\HypervisorEnforcedCodeIntegrity",
+  "name": "Locked",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 328036,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\DeviceGuard\\Scenarios\\HypervisorEnforcedCodeIntegrity",
+  "name": "Enabled",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 328039,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\DeviceGuard",
+  "name": "EnableVirtualizationBasedSecurity",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 337534,
+  "hive": "CurrentUser",
+  "key": "SOFTWARE\\FpsApp\\Tweaking",
+  "name": "AMDTweaksEnabled",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 337540,
+  "hive": "CurrentUser",
+  "key": "SOFTWARE\\FpsApp\\Tweaking",
+  "name": "AMDTweaksEnabled",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 337577,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\DeviceGuard",
+  "name": "AsicOnLowPower",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 337578,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\DeviceGuard",
+  "name": "BGM_EnableLTR",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 337579,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\DeviceGuard",
+  "name": "ChillEnabled",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 337580,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\DeviceGuard",
+  "name": "DalDisableCursorCache",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 337581,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\DeviceGuard",
+  "name": "DalDisableCursorCaching",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 337582,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\DeviceGuard",
+  "name": "DisableBandwidthMonitoring",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 337583,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\DeviceGuard",
+  "name": "DisableDMACopy",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 337584,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\DeviceGuard",
+  "name": "DisableFBCForFullScreenApp",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 337585,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\DeviceGuard",
+  "name": "DisableSAMUPowerGating",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 337586,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\DeviceGuard",
+  "name": "EnableAspmL0s",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 337587,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\DeviceGuard",
+  "name": "EnableAspmL1",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 337588,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\DeviceGuard",
+  "name": "EnableUlps",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 337589,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\DeviceGuard",
+  "name": "EnableUlps_NA",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 337590,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\DeviceGuard",
+  "name": "FRXMaxLat0",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 337591,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\DeviceGuard",
+  "name": "FRXMaxLat1",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 337592,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\DeviceGuard",
+  "name": "KMD_CopyToGSMemEnabled",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 337593,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\DeviceGuard",
+  "name": "KMD_DisableStutterMode",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 337594,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\DeviceGuard",
+  "name": "KMD_EnableComputePreemption",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 337595,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\DeviceGuard",
+  "name": "KMD_FRTEnabled",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 337596,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\DeviceGuard",
+  "name": "LTRConfig",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 337597,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\DeviceGuard",
+  "name": "MLSetLowPriGfx_DEF",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 337598,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\DeviceGuard",
+  "name": "PerfLevelSrc",
+  "value": "13107",
+  "kind": "DWord"
+ },
+ {
+  "line": 337599,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\DeviceGuard",
+  "name": "PowerScheme_DEF",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 337600,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\DeviceGuard",
+  "name": "PP_ActivityTarget",
+  "value": "50",
+  "kind": "DWord"
+ },
+ {
+  "line": 337601,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\DeviceGuard",
+  "name": "PP_FuzzyFanControl_EnableDPMBasedFuzzyFan_DEF",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 337602,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\DeviceGuard",
+  "name": "PP_ThermalAutoThrottlingEnable",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 337603,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\DeviceGuard",
+  "name": "PP_SclkDeepSleepDisable",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 337604,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\DeviceGuard",
+  "name": "SQSEnabled",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 337605,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\DeviceGuard",
+  "name": "StutterMode",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 337706,
+  "hive": "CurrentUser",
+  "key": "SOFTWARE\\FpsApp\\Tweaking",
+  "name": "AMDPcieSettingsEnabled",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 337712,
+  "hive": "CurrentUser",
+  "key": "SOFTWARE\\FpsApp\\Tweaking",
+  "name": "AMDPcieSettingsEnabled",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 337749,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\DeviceGuard",
+  "name": "PP_DisableGfxASPML0s",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 337750,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\DeviceGuard",
+  "name": "PP_DisableGfxASPML1",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 337751,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\DeviceGuard",
+  "name": "PP_DisablePowerContainment",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 337752,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\DeviceGuard",
+  "name": "DisableDrmdmaPowerGating",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 337753,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\DeviceGuard",
+  "name": "DisableGMMPowerGating",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 337754,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\DeviceGuard",
+  "name": "DisableVCNPowerGating",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 337755,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\DeviceGuard",
+  "name": "PP_MCLKStutterModeThreshold",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 337756,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\DeviceGuard",
+  "name": "PP_GPUPowerDownEnabled",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 337857,
+  "hive": "CurrentUser",
+  "key": "SOFTWARE\\FpsApp\\Tweaking",
+  "name": "ACE",
+  "value": "new byte[2] { 49, 0 }",
+  "kind": "Binary"
+ },
+ {
+  "line": 337859,
+  "hive": "CurrentUser",
+  "key": "SOFTWARE\\FpsApp\\Tweaking",
+  "name": "AntiStuttering",
+  "value": "new byte[2] { 49, 0 }",
+  "kind": "Binary"
+ },
+ {
+  "line": 337866,
+  "hive": "CurrentUser",
+  "key": "SOFTWARE\\FpsApp\\Tweaking",
+  "name": "Main3D",
+  "value": "new byte[2] { 48, 0 }",
+  "kind": "Binary"
+ },
+ {
+  "line": 337868,
+  "hive": "CurrentUser",
+  "key": "SOFTWARE\\FpsApp\\Tweaking",
+  "name": "ShaderCache",
+  "value": "new byte[2] { 50, 0 }",
+  "kind": "Binary"
+ },
+ {
+  "line": 337869,
+  "hive": "CurrentUser",
+  "key": "SOFTWARE\\FpsApp\\Tweaking",
+  "name": "Tessellation",
+  "value": "new byte[4] { 54, 0, 52, 0 }",
+  "kind": "Binary"
+ },
+ {
+  "line": 337870,
+  "hive": "CurrentUser",
+  "key": "SOFTWARE\\FpsApp\\Tweaking",
+  "name": "Tessellation_OPTION",
+  "value": "new byte[2] { 50, 0 }",
+  "kind": "Binary"
+ },
+ {
+  "line": 337873,
+  "hive": "CurrentUser",
+  "key": "SOFTWARE\\FpsApp\\Tweaking",
+  "name": "VSyncControl",
+  "value": "new byte[2] { 48, 0 }",
+  "kind": "Binary"
+ },
+ {
+  "line": 337902,
+  "hive": "CurrentUser",
+  "key": "Software\\AMD\\DVR",
+  "name": "PerformanceMonitorOpacityWA",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 337903,
+  "hive": "CurrentUser",
+  "key": "Software\\AMD\\DVR",
+  "name": "DvrEnabled",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 337904,
+  "hive": "CurrentUser",
+  "key": "Software\\AMD\\DVR",
+  "name": "ActiveSceneId",
+  "value": "\"0\"",
+  "kind": "String"
+ },
+ {
+  "line": 337905,
+  "hive": "CurrentUser",
+  "key": "Software\\AMD\\DVR",
+  "name": "PrevInstantReplayEnable",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 337906,
+  "hive": "CurrentUser",
+  "key": "Software\\AMD\\DVR",
+  "name": "PrevInGameReplayEnabled",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 337907,
+  "hive": "CurrentUser",
+  "key": "Software\\AMD\\DVR",
+  "name": "PrevInstantGifEnabled",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 337908,
+  "hive": "CurrentUser",
+  "key": "Software\\AMD\\DVR",
+  "name": "RemoteServerStatus",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 337909,
+  "hive": "CurrentUser",
+  "key": "Software\\AMD\\DVR",
+  "name": "ShowRSOverlay",
+  "value": "\"false\"",
+  "kind": "String"
+ },
+ {
+  "line": 337942,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\services\\amdkmdap",
+  "name": "KMD_PXForceVideoPlaybackToIntegrated",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 337943,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\services\\amdkmdap",
+  "name": "KMD_APlusISharedMiniSegmentOptions",
+  "value": "7",
+  "kind": "DWord"
+ },
+ {
+  "line": 337944,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\services\\amdkmdap",
+  "name": "KMD_APlusISharedMiniSegmentSize",
+  "value": "67108864",
+  "kind": "DWord"
+ },
+ {
+  "line": 337947,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\DeviceGuard",
+  "name": "KMD_EnableCrossGpuDisplaySupport",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 354486,
+  "hive": "CurrentUser",
+  "key": "SOFTWARE\\Microsoft\\DirectX\\UserGpuPreferences",
+  "name": "CpuPriorityClass",
+  "value": "_000E.Value",
+  "kind": "DWord"
+ },
+ {
+  "line": 354490,
+  "hive": "CurrentUser",
+  "key": "SOFTWARE\\Microsoft\\DirectX\\UserGpuPreferences",
+  "name": "IoPriority",
+  "value": "_0006.Value",
+  "kind": "DWord"
+ },
+ {
+  "line": 359117,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\USBPowerTweak",
+  "name": "Applied",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 363585,
+  "hive": "CurrentUser",
+  "key": "SOFTWARE\\FpsNvidia",
+  "name": "ActiveProfile",
+  "value": "_000E",
+  "kind": "String"
+ },
+ {
+  "line": 363597,
+  "hive": "CurrentUser",
+  "key": "SOFTWARE\\FpsNvidia",
+  "name": "ActiveProfile",
+  "value": "string.Empty",
+  "kind": "String"
+ },
+ {
+  "line": 363734,
+  "hive": "CurrentUser",
+  "key": "SOFTWARE\\FpsApp\\Tweaking",
+  "name": "RmPerformanceEnabled",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 363740,
+  "hive": "CurrentUser",
+  "key": "SOFTWARE\\FpsApp\\Tweaking",
+  "name": "RmPerformanceEnabled",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 363769,
+  "hive": "CurrentUser",
+  "key": "SOFTWARE\\FpsApp\\Tweaking",
+  "name": "RmPowerFeaturesMask",
+  "value": "-1",
+  "kind": "DWord"
+ },
+ {
+  "line": 363843,
+  "hive": "CurrentUser",
+  "key": "SOFTWARE\\FpsApp\\Tweaking",
+  "name": "PcieSettingsEnabled",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 363849,
+  "hive": "CurrentUser",
+  "key": "SOFTWARE\\FpsApp\\Tweaking",
+  "name": "PcieSettingsEnabled",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 363878,
+  "hive": "CurrentUser",
+  "key": "SOFTWARE\\FpsApp\\Tweaking",
+  "name": "RMPcieLinkSpeed",
+  "value": "4",
+  "kind": "DWord"
+ },
+ {
+  "line": 363879,
+  "hive": "CurrentUser",
+  "key": "SOFTWARE\\FpsApp\\Tweaking",
+  "name": "RMDOPSB",
+  "value": "10914",
+  "kind": "DWord"
+ },
+ {
+  "line": 363880,
+  "hive": "CurrentUser",
+  "key": "SOFTWARE\\FpsApp\\Tweaking",
+  "name": "RmRcWatchdog",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 363881,
+  "hive": "CurrentUser",
+  "key": "SOFTWARE\\FpsApp\\Tweaking",
+  "name": "RmOverrideSupportChipsetAspm",
+  "value": "3",
+  "kind": "DWord"
+ },
+ {
+  "line": 363882,
+  "hive": "CurrentUser",
+  "key": "SOFTWARE\\FpsApp\\Tweaking",
+  "name": "RML1ExitLatencyOverride",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 363883,
+  "hive": "CurrentUser",
+  "key": "SOFTWARE\\FpsApp\\Tweaking",
+  "name": "RMEnableASPMPublicBits",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 363884,
+  "hive": "CurrentUser",
+  "key": "SOFTWARE\\FpsApp\\Tweaking",
+  "name": "RMDisableGpuASPMFlags",
+  "value": "3",
+  "kind": "DWord"
+ },
+ {
+  "line": 363885,
+  "hive": "CurrentUser",
+  "key": "SOFTWARE\\FpsApp\\Tweaking",
+  "name": "RMEnableASPMAtLoad",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 363886,
+  "hive": "CurrentUser",
+  "key": "SOFTWARE\\FpsApp\\Tweaking",
+  "name": "RMEnableASPMDT",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 363887,
+  "hive": "CurrentUser",
+  "key": "SOFTWARE\\FpsApp\\Tweaking",
+  "name": "RMPcieLtrL12ThresholdOverride",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 363888,
+  "hive": "CurrentUser",
+  "key": "SOFTWARE\\FpsApp\\Tweaking",
+  "name": "RmClkSlowdown",
+  "value": "71303168",
+  "kind": "DWord"
+ },
+ {
+  "line": 363889,
+  "hive": "CurrentUser",
+  "key": "SOFTWARE\\FpsApp\\Tweaking",
+  "name": "RmClkPowerOffDramPllWhenUnused",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 363890,
+  "hive": "CurrentUser",
+  "key": "SOFTWARE\\FpsApp\\Tweaking",
+  "name": "RmDisableACPI",
+  "value": "1023",
+  "kind": "DWord"
+ },
+ {
+  "line": 363891,
+  "hive": "CurrentUser",
+  "key": "SOFTWARE\\FpsApp\\Tweaking",
+  "name": "RmMIONoPowerOff",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 363892,
+  "hive": "CurrentUser",
+  "key": "SOFTWARE\\FpsApp\\Tweaking",
+  "name": "DisableDynamicPstate",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 363971,
+  "hive": "CurrentUser",
+  "key": "SOFTWARE\\FpsApp\\Tweaking",
+  "name": "PowerGatingEnabled",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 363977,
+  "hive": "CurrentUser",
+  "key": "SOFTWARE\\FpsApp\\Tweaking",
+  "name": "PowerGatingEnabled",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 364006,
+  "hive": "CurrentUser",
+  "key": "SOFTWARE\\FpsApp\\Tweaking",
+  "name": "RMElcg",
+  "value": "1431655765",
+  "kind": "DWord"
+ },
+ {
+  "line": 364007,
+  "hive": "CurrentUser",
+  "key": "SOFTWARE\\FpsApp\\Tweaking",
+  "name": "RMBlcg",
+  "value": "286331153",
+  "kind": "DWord"
+ },
+ {
+  "line": 364008,
+  "hive": "CurrentUser",
+  "key": "SOFTWARE\\FpsApp\\Tweaking",
+  "name": "RMSlcg",
+  "value": "262131",
+  "kind": "DWord"
+ },
+ {
+  "line": 364009,
+  "hive": "CurrentUser",
+  "key": "SOFTWARE\\FpsApp\\Tweaking",
+  "name": "RMElpg",
+  "value": "4095",
+  "kind": "DWord"
+ },
+ {
+  "line": 364010,
+  "hive": "CurrentUser",
+  "key": "SOFTWARE\\FpsApp\\Tweaking",
+  "name": "RMFspg",
+  "value": "15",
+  "kind": "DWord"
+ },
+ {
+  "line": 364011,
+  "hive": "CurrentUser",
+  "key": "SOFTWARE\\FpsApp\\Tweaking",
+  "name": "RMOPSB",
+  "value": "10914",
+  "kind": "DWord"
+ },
+ {
+  "line": 364012,
+  "hive": "CurrentUser",
+  "key": "SOFTWARE\\FpsApp\\Tweaking",
+  "name": "RMPriorityThrottleDelay",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 364013,
+  "hive": "CurrentUser",
+  "key": "SOFTWARE\\FpsApp\\Tweaking",
+  "name": "RmL2CleanFbPull",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 364014,
+  "hive": "CurrentUser",
+  "key": "SOFTWARE\\FpsApp\\Tweaking",
+  "name": "RMGC6Feature",
+  "value": "699050",
+  "kind": "DWord"
+ },
+ {
+  "line": 364200,
+  "hive": "CurrentUser",
+  "key": "SOFTWARE\\FpsNvidia",
+  "name": "TweakDriver",
+  "value": "text",
+  "kind": "String"
+ },
+ {
+  "line": 364215,
+  "hive": "CurrentUser",
+  "key": "SOFTWARE\\FpsNvidia",
+  "name": "ActiveProfile",
+  "value": "string.Empty",
+  "kind": "String"
+ },
+ {
+  "line": 377334,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\DpcOptimization",
+  "name": "DpcOptimization",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 377353,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\kernel",
+  "name": "DpcWatchdogProfileOffset",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 377354,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\kernel",
+  "name": "DpcTimeout",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 377355,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\kernel",
+  "name": "DpcWatchdogPeriod",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 377472,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\MSIIRQ",
+  "name": "MSIIRQ",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 377764,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\MSIIRQ",
+  "name": "MSISupported",
+  "value": "_000E",
+  "kind": "DWord"
+ },
+ {
+  "line": 377778,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\MSIIRQ",
+  "name": "MessageNumberLimit",
+  "value": "result",
+  "kind": "DWord"
+ },
+ {
+  "line": 377798,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\MSIIRQ",
+  "name": "DevicePriority",
+  "value": "_000E",
+  "kind": "DWord"
+ },
+ {
+  "line": 377841,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\MSIIRQ",
+  "name": "DevicePolicy",
+  "value": "_000E",
+  "kind": "DWord"
+ },
+ {
+  "line": 377966,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\MSIIRQ",
+  "name": "MSISupported",
+  "value": "num",
+  "kind": "DWord"
+ },
+ {
+  "line": 377980,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\MSIIRQ",
+  "name": "MessageNumberLimit",
+  "value": "num2",
+  "kind": "DWord"
+ },
+ {
+  "line": 378012,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\MSIIRQ",
+  "name": "DevicePriority",
+  "value": "num",
+  "kind": "DWord"
+ },
+ {
+  "line": 378044,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\MSIIRQ",
+  "name": "DevicePolicy",
+  "value": "num",
+  "kind": "DWord"
+ },
+ {
+  "line": 378220,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Image File Execution Options\\",
+  "name": "MitigationOptions",
+  "value": "_000F_2006_2004.m__000E_2002",
+  "kind": "Binary"
+ },
+ {
+  "line": 378221,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Image File Execution Options\\",
+  "name": "MitigationAuditOptions",
+  "value": "_000F_2006_2004.m__000E_2002",
+  "kind": "Binary"
+ },
+ {
+  "line": 378226,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\MitigationOptions",
+  "name": "MitigationOptions",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 378365,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\PriorityControl",
+  "name": "Win32PrioritySeparation",
+  "value": "(int)obj._000E",
+  "kind": "DWord"
+ },
+ {
+  "line": 378482,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\WinDefenderTweak",
+  "name": "Applied",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 378483,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\WinDefenderTweak",
+  "name": "Mode",
+  "value": "flag ? \"Aggressive\" : \"Safe\"",
+  "kind": "String"
+ },
+ {
+  "line": 378902,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management",
+  "name": "FeatureSettingsOverride",
+  "value": "33554435",
+  "kind": "DWord"
+ },
+ {
+  "line": 378903,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management",
+  "name": "FeatureSettingsOverrideMask",
+  "value": "33554435",
+  "kind": "DWord"
+ },
+ {
+  "line": 378904,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management",
+  "name": "FeatureSettings",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 378905,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\MemoryManagementTweak",
+  "name": "Applied",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 378961,
+  "hive": "CurrentUser",
+  "key": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+  "name": "ListviewShadow",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 378962,
+  "hive": "CurrentUser",
+  "key": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+  "name": "ListviewAlphaSelect",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 378963,
+  "hive": "CurrentUser",
+  "key": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+  "name": "TaskbarAnimations",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 378964,
+  "hive": "CurrentUser",
+  "key": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+  "name": "Hidden",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 378968,
+  "hive": "CurrentUser",
+  "key": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\VisualEffects",
+  "name": "VisualFXSetting",
+  "value": "3",
+  "kind": "DWord"
+ },
+ {
+  "line": 378972,
+  "hive": "CurrentUser",
+  "key": "Software\\Microsoft\\Windows\\DWM",
+  "name": "Blur",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 378973,
+  "hive": "CurrentUser",
+  "key": "Software\\Microsoft\\Windows\\DWM",
+  "name": "Animations",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 378974,
+  "hive": "CurrentUser",
+  "key": "Software\\Microsoft\\Windows\\DWM",
+  "name": "EnableAeroPeek",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 378975,
+  "hive": "CurrentUser",
+  "key": "Software\\Microsoft\\Windows\\DWM",
+  "name": "AlwaysHibernateThumbnails",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 378979,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+  "name": "UseOLEDTaskbarTransparency",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 378983,
+  "hive": "CurrentUser",
+  "key": "Control Panel\\Desktop\\WindowMetrics",
+  "name": "MinAnimate",
+  "value": "\"0\"",
+  "kind": "String"
+ },
+ {
+  "line": 378987,
+  "hive": "CurrentUser",
+  "key": "Control Panel\\Desktop",
+  "name": "DragFullWindows",
+  "value": "\"0\"",
+  "kind": "String"
+ },
+ {
+  "line": 378991,
+  "hive": "CurrentUser",
+  "key": "Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
+  "name": "SystemUsesLightTheme",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 378992,
+  "hive": "CurrentUser",
+  "key": "Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
+  "name": "AppsUseLightTheme",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 378994,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\VisualEffectsTweak",
+  "name": "Applied",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 379000,
+  "hive": "CurrentUser",
+  "key": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+  "name": "ListviewShadow",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 379001,
+  "hive": "CurrentUser",
+  "key": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+  "name": "ListviewAlphaSelect",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 379002,
+  "hive": "CurrentUser",
+  "key": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+  "name": "TaskbarAnimations",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 379003,
+  "hive": "CurrentUser",
+  "key": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+  "name": "Hidden",
+  "value": "2",
+  "kind": "DWord"
+ },
+ {
+  "line": 379033,
+  "hive": "CurrentUser",
+  "key": "Software\\Microsoft\\Windows\\DWM",
+  "name": "EnableAeroPeek",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 379034,
+  "hive": "CurrentUser",
+  "key": "Software\\Microsoft\\Windows\\DWM",
+  "name": "AlwaysHibernateThumbnails",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 379049,
+  "hive": "CurrentUser",
+  "key": "Control Panel\\Desktop\\WindowMetrics",
+  "name": "MinAnimate",
+  "value": "\"1\"",
+  "kind": "String"
+ },
+ {
+  "line": 379053,
+  "hive": "CurrentUser",
+  "key": "Control Panel\\Desktop",
+  "name": "DragFullWindows",
+  "value": "\"1\"",
+  "kind": "String"
+ },
+ {
+  "line": 379057,
+  "hive": "CurrentUser",
+  "key": "Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
+  "name": "SystemUsesLightTheme",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 379058,
+  "hive": "CurrentUser",
+  "key": "Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
+  "name": "AppsUseLightTheme",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 379136,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\Power",
+  "name": "PlatformAoAcOverride",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 379137,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\Power",
+  "name": "HibernateEnabled",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 379138,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\Power",
+  "name": "HibernateEnabledDefault",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 379139,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\Power",
+  "name": "SkipHibernateMemoryMapValidation",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 379140,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\PowerTweak",
+  "name": "Applied",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 379206,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers",
+  "name": "MiracastForceDisable",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 379207,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers",
+  "name": "TdrDelay",
+  "value": "8",
+  "kind": "DWord"
+ },
+ {
+  "line": 384644,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks\\Games",
+  "name": "Affinity",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 384645,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks\\Games",
+  "name": "Background Only",
+  "value": "\"False\"",
+  "kind": "String"
+ },
+ {
+  "line": 384646,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks\\Games",
+  "name": "Clock Rate",
+  "value": "10000",
+  "kind": "DWord"
+ },
+ {
+  "line": 384647,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks\\Games",
+  "name": "GPU Priority",
+  "value": "8",
+  "kind": "DWord"
+ },
+ {
+  "line": 384648,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks\\Games",
+  "name": "Priority",
+  "value": "2",
+  "kind": "DWord"
+ },
+ {
+  "line": 384649,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks\\Games",
+  "name": "Scheduling Category",
+  "value": "\"Medium\"",
+  "kind": "String"
+ },
+ {
+  "line": 384650,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks\\Games",
+  "name": "SFIO Priority",
+  "value": "\"Normal\"",
+  "kind": "String"
+ },
+ {
+  "line": 384665,
+  "hive": "CurrentUser",
+  "key": "System\\GameConfigStore",
+  "name": "GameDVR_Enabled",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 384666,
+  "hive": "CurrentUser",
+  "key": "System\\GameConfigStore",
+  "name": "GameDVR_FSEBehaviorMode",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 384667,
+  "hive": "CurrentUser",
+  "key": "System\\GameConfigStore",
+  "name": "GameDVR_HonorUserFSEBehaviorMode",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 384669,
+  "hive": "CurrentUser",
+  "key": "System\\GameConfigStore",
+  "name": "GameDVR_DXGIHonorFSEWindowsCompatible",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 384670,
+  "hive": "CurrentUser",
+  "key": "System\\GameConfigStore",
+  "name": "GameDVR_EFSEFeatureFlags",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 384677,
+  "hive": "CurrentUser",
+  "key": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\GameDVR",
+  "name": "AppCaptureEnabled",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 384686,
+  "hive": "LocalMachine",
+  "key": "SOFTWARE\\Microsoft\\PolicyManager\\default\\ApplicationManagement\\AllowGameDVR",
+  "name": "value",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 384759,
+  "hive": "CurrentUser",
+  "key": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+  "name": "ListviewShadow",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 384760,
+  "hive": "CurrentUser",
+  "key": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+  "name": "ListviewAlphaSelect",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 384761,
+  "hive": "CurrentUser",
+  "key": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+  "name": "TaskbarAnimations",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 384762,
+  "hive": "CurrentUser",
+  "key": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+  "name": "Hidden",
+  "value": "2",
+  "kind": "DWord"
+ },
+ {
+  "line": 384780,
+  "hive": "CurrentUser",
+  "key": "Software\\Microsoft\\Windows\\DWM",
+  "name": "EnableAeroPeek",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 384781,
+  "hive": "CurrentUser",
+  "key": "Software\\Microsoft\\Windows\\DWM",
+  "name": "AlwaysHibernateThumbnails",
+  "value": "0",
+  "kind": "DWord"
+ },
+ {
+  "line": 384798,
+  "hive": "CurrentUser",
+  "key": "Control Panel\\Desktop\\WindowMetrics",
+  "name": "MinAnimate",
+  "value": "\"1\"",
+  "kind": "String"
+ },
+ {
+  "line": 384801,
+  "hive": "CurrentUser",
+  "key": "Control Panel\\Desktop",
+  "name": "DragFullWindows",
+  "value": "\"1\"",
+  "kind": "String"
+ },
+ {
+  "line": 384809,
+  "hive": "CurrentUser",
+  "key": "Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
+  "name": "SystemUsesLightTheme",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 384810,
+  "hive": "CurrentUser",
+  "key": "Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
+  "name": "AppsUseLightTheme",
+  "value": "1",
+  "kind": "DWord"
+ },
+ {
+  "line": 384974,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\Power",
+  "name": "MSISupported",
+  "value": "num.Value",
+  "kind": "DWord"
+ },
+ {
+  "line": 384982,
+  "hive": "LocalMachine",
+  "key": "SYSTEM\\CurrentControlSet\\Control\\Power",
+  "name": "MessageNumberLimit",
+  "value": "num2.Value",
+  "kind": "DWord"
+ },
+ {
+  "line": 384995,
+  "hive": "CurrentUser",
+  "key": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\VisualEffects",
+  "name": "DevicePriority",
+  "value": "num3.Value",
+  "kind": "DWord"
+ },
+ {
+  "line": 385003,
+  "hive": "CurrentUser",
+  "key": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\VisualEffects",
+  "name": "DevicePolicy",
+  "value": "num4.Value",
+  "kind": "DWord"
+ }
+]

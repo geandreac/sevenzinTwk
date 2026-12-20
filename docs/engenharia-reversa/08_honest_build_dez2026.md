@@ -87,7 +87,8 @@
   `MemoryManagementTweak`, `MSIIRQ`, `.DEFAULT` etc.), ~70 são itens situacionais/por-dispositivo/dinâmicos
   (write-cache por disco, IFEO por processo, atributos de mitigações binários, `UserGpuPreferences` por jogo,
   associações do Photo Viewer, consentimentos etc.), **124 já estavam cobertos** no código do SevenzinTwk.
-- **205 itens novos** entraram no catálogo do SevenzinTwk (`TweaksHonest.cs`, ver §5).
+- **218 itens novos** entraram no catálogo do SevenzinTwk (`TweaksHonest.cs`, ver §5): 172 literais dos
+  3 métodos de "aplicar" + 17 extras limpos + 22 autologgers WMI + 13 do grupo Internet/Steam/Teclado.
 
 **Lacunas/decision no honest (documentadas):**
 - `HKEY_USERS\.DEFAULT\Control Panel\{Mouse,Sound}` (`Beep`, `ExtendedSounds`) — `Colmeia` do app só modela
@@ -103,17 +104,38 @@
 
 | item | onde | detalhe |
 |---|---|---|
-| **205 tweaks novos** | `src/Sevenzin.Diagnostics/TweaksHonest.cs` (novo) | 172 literais dos 3 métodos de "aplicar" do honest − `HKEY_USERS`/IFEO + 17 extras limpos + 22 autologgers; concatenados em `CatalogoTweaks.Todos` (84 → **289**) |
-| Categorias novas | — | `Áudio` 21 · `Kernel` 10 · `Energia` 27 · `Armazenamento` 3 · `Sistema` 5 · `Diagnóstico` 1 (além de Visual/Telemetria/Desempenho/GPU/Segurança/Jogos/Privacidade/Mouse) |
+| **218 tweaks novos** | `src/Sevenzin.Diagnostics/TweaksHonest.cs` (novo) | 172 literais dos 3 métodos de "aplicar" do honest − `HKEY_USERS`/IFEO + 17 extras limpos + 22 autologgers + 13 (Internet/Steam/Teclado); concatenados em `CatalogoTweaks.Todos` (84 → **302**) |
+| Categorias novas | — | `Áudio` 21 · `Kernel` 10 · `Energia` 27 · `Armazenamento` 3 · `Sistema` 5 · `Diagnóstico` 1 · `Rede` 3 · `Teclado` 3 (além de Visual/Telemetria/Desempenho/GPU/Segurança/Jogos/Privacidade/Mouse) |
 | Segurança | — | 6 itens novos em `Segurança` com `ExigeConfirmacao=true` e risco `ALTO` (SEHOP/CFG/DriveRemapping/UAC virtualization/installer detection) |
-| String REG_SZ | — | `DirectXUserGlobalSettings` = `SwapEffectUpgradeEnable=1;VRROptimizeEnable=0;` (e `MouseSensitivity="10"`) |
-| Testes | `tests/Sevenzin.Tests/TweaksHonestTests.cs` | 4 testes: 205 únicos, invariantes (admin⇔HKLM), literais, regra de Segurança, aplicar/desfazer no `MotorTweaks`; `GuiasENotificacoesTests` ajustado (Mouse: 4 → 5) |
-| Build/testes | — | `dotnet build` 0/0 · `dotnet test` **379/379** |
+| String REG_SZ | — | `DirectXUserGlobalSettings` = `SwapEffectUpgradeEnable=1;VRROptimizeEnable=0;` (e `MouseSensitivity="10"`, `InitialKeyboardIndicators`/`KeyboardDelay`/`KeyboardSpeed`) |
+| Arquivos originais | `original/honest/` (novo) | 115 recursos byte-idênticos + `descompilado/*.cs` (ILSpy verbatim) + `otimizacoes/*.json` (464 SetValue, 348 comandos, strings decriptadas) + `manifest.json` (SIZE+SHA-256) — ver §6 |
+| Rede global | `RedeGlobal.cs` | + `timestamps=disabled` no aplicar e `timestamps=default` no restaurar (comandos literais do honest); `wu-drivers-off` corrigido para a chave exata do original `SOFTWARE\Microsoft\WindowsUpdate\UX\Settings` |
+| Testes | `tests/Sevenzin.Tests/TweaksHonestTests.cs`, `RedeGlobalTests.cs` | 4+1 testes: 218 únicos, invariantes (admin⇔HKLM), literais, regra de Segurança, aplicar/desfazer no `MotorTweaks`, parse de timestamps EN/PT; `GuiasENotificacoesTests` ajustado (Mouse: 4 → 5) |
+| Build/testes | — | `dotnet build` 0/0 · `dotnet test` **380/380** |
 
-**Distribuição dos 205 por categoria:** Visual 56 · Energia 27 · Telemetria 27 · Áudio 21 · Desempenho 20 ·
-GPU 20 · Kernel 10 · Segurança 6 · Jogos 6 · Sistema 5 · Armazenamento 3 · Privacidade 2 · Diagnóstico 1 · Mouse 1.
+**Distribuição dos 218 por categoria:** Visual 56 · Energia 27 · Telemetria 27 · Áudio 21 · Desempenho 20 ·
+GPU 20 · Jogos 13 · Kernel 10 · Segurança 6 · Sistema 5 · Armazenamento 3 · Rede 3 · Teclado 3 ·
+Privacidade 2 · Diagnóstico 1 · Mouse 1.
 
-> Nota de qualidade: os 205 itens novos usam **nome técnico = nome do valor** (ex.: `DisableAudioEnhancements`)
+## 6. Arquivos ORIGINAIS no repositório (`original/honest/`)
+
+Cópia **verbatim** dos arquivos do `honest.exe` para dentro do repositório (sem alteração e sem
+refatoração de linguagem), com `manifest.json` (tamanho + SHA-256 de cada arquivo) e `README.md`:
+
+- `recursos/` — os **115 recursos embutidos** no binário, byte-idênticos (ícones, fontes, scripts
+  PowerShell, JSON, `PciIds`, DLLs nativas/Costura, `.resources`; nomes ofuscados sanitizados para
+  arquivo e mapeados em `manifest.json` → `nome_original`). ~19,6 MB.
+- `descompilado/` — a saída do ILSpy 8.2 (6 arquivos `.cs`, incluindo `---.cs` com 14,5 MB), exatamente
+  como gerada (identificadores ofuscados preservados, strings decifradas pelo cleaner). ~15,2 MB.
+- `otimizacoes/registro_setvalues.json` — 464 chamadas `SetValue(...)` (linha, hive, chave, nome, valor, tipo),
+  sem filtro.
+- `otimizacoes/comandos_originais.json` — 348 comandos únicos (`powercfg`, `netsh`, `bcdedit`, …), com a linha.
+- `otimizacoes/strings_decriptadas.json` — 14.528 strings (7.203 únicas) decriptadas do código.
+
+O executável original (57 MB) **não** é versionado; permanece em `Z:\Computador\Downloads\honest (1)\`
+(SHA-256 `39B5D1CC…ADAA`).
+
+> Nota de qualidade: os 218 itens novos usam **nome técnico = nome do valor** (ex.: `DisableAudioEnhancements`)
 > e descrição literal (`<nome>=<valor> em HKLM\<chave>`), pois o honest os aplica em bloco e não há rótulo
 > individual de UI recuperável para cada um. Todos são reversíveis pelo `MotorTweaks` (backup/desfazer/auditoria).
 > Os itens com "requer reinício" trazem isso na descrição/risco.

@@ -163,7 +163,7 @@ public partial class AjustesView : UserControl
         void Atualizar()
         {
             var (at, cong) = RedeGlobal.EstadoAtual();
-            status.Text = $"Estado atual: autotuning {(at ?? "?")} · congestionamento {(cong ?? "?")}.";
+            status.Text = $"Estado atual: autotuning {(at ?? "?")} · congestionamento {(cong ?? "?")} · timestamps {(RedeGlobal.TimestampsAtual() ?? "?")}.";
         }
         Atualizar();
         sp.Children.Add(status);

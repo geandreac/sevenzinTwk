@@ -72,4 +72,12 @@ public class RedeGlobalTests
         var (_, cong) = RedeGlobal.AnalisarSaida(saida);
         Assert.Equal("default", cong);
     }
+
+    [Fact]
+    public void AnalisarTimestamps_le_em_ingles_e_portugues()
+    {
+        Assert.Equal("disabled", RedeGlobal.AnalisarTimestamps("RFC 1323 Timestamps                    : disabled"));
+        Assert.Equal("default", RedeGlobal.AnalisarTimestamps("Carimbos de Data/Hora RFC 1323                 : default"));
+        Assert.Null(RedeGlobal.AnalisarTimestamps("erro"));
+    }
 }

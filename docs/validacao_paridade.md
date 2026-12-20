@@ -194,16 +194,17 @@ O binário de referência mais recente é `honest.exe` (SHA-256 `39B5D1CC…ADAA
 por engenharia reversa estática completa em [`engenharia-reversa/08_honest_build_dez2026.md`](engenharia-reversa/08_honest_build_dez2026.md):
 descompilado com cleaner próprio (14.528 strings decriptadas), comparado ao `geandre_v4`.
 
-- **205 otimizações novas** do honest foram adicionadas ao catálogo (`TweaksHonest.cs`): +172 literais dos
-  3 métodos de aplicar do original (excluídos `HKEY_USERS`/IFEO), +17 extras limpos, +22 autologgers WMI.
-  `CatalogoTweaks.Todos` passou de 84 para **289** itens (categorias novas: Áudio, Kernel, Energia,
+- **218 otimizações novas** do honest foram adicionadas ao catálogo (`TweaksHonest.cs`): +172 literais dos
+  3 métodos de aplicar do original (excluídos `HKEY_USERS`/IFEO), +17 extras limpos, +22 autologgers WMI, +13 Internet/Steam/Teclado.
+  `CatalogoTweaks.Todos` passou de 84 para **302** itens (categorias novas: Áudio, Kernel, Energia,
   Armazenamento, Sistema, Diagnóstico).
 - **Nenhum item foi removido** do SevenzinTwk: os itens que o honest removeu (uninstall do Copilot,
   reg adds de VBS/HVCI/DeviceGuard, HideRecommendedSection, ASPM/DIPM/HIPM) não existiam no catálogo.
-- **Status de validação:** os 205 novos itens estão **implementados e testados em código** (parte ① do
+- **Status de validação:** os 218 novos itens estão **implementados e testados em código** (parte ① do
   ledger) — **aplicação/relitura real em máquina controlada permanece pendente** (roteiro P0, grupos
   específicos a acrescentar).
 - Itens do honest **não implementados** (documentados): `HKEY_USERS\.DEFAULT` Beep/ExtendedSounds,
   IFEO PerfOptions (Discord=2, lsass=4 Realtime), `DpcWatchdog*=0`, valores dinâmicos; conflito
   `GlobalTimerResolutionRequests` 1×0.
-- **Testes:** `dotnet build` 0/0 · `dotnet test` **379/379**.
+- **Arquivos originais verbatim:** `original/honest/` (115 recursos + descompilado ILSpy + `otimizacoes/*.json` + `manifest.json`).
+- **Testes:** `dotnet build` 0/0 · `dotnet test` **380/380**.

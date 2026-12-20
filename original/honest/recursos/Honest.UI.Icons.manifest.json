@@ -1,0 +1,456 @@
+{
+  "color": "#E2E2E2",
+  "style": "Outline / rounded",
+  "strokeAt24px": 1.6,
+  "background": "transparent",
+  "sizes": [
+    128,
+    256
+  ],
+  "lucideRevision": "70562c1ee1c4fdcf736fe97bc893fb8511927934",
+  "tablerRevision": "a4ce1404bc6d24d3c365afe7b258d6bf6f48d62d",
+  "icons": [
+    {
+      "file": "settings",
+      "label": "Configurações",
+      "collection": "Lucide",
+      "source": "https://raw.githubusercontent.com/lucide-icons/lucide/70562c1ee1c4fdcf736fe97bc893fb8511927934/icons/settings.svg",
+      "license": "ISC / MIT (Feather)",
+      "originalSha256": "0ae27fd0f81999229e3127ac96c5b32edfea448e291d509e76212b917551d66b"
+    },
+    {
+      "file": "camera",
+      "label": "Capturas",
+      "collection": "Lucide",
+      "source": "https://raw.githubusercontent.com/lucide-icons/lucide/70562c1ee1c4fdcf736fe97bc893fb8511927934/icons/camera.svg",
+      "license": "ISC / MIT (Feather)",
+      "originalSha256": "ebbb3178dd80dfd942770a2237fe7bfc3515c55c7daa9d3666933a656d2790e3"
+    },
+    {
+      "file": "usb",
+      "label": "Pendrive",
+      "collection": "Tabler",
+      "source": "https://raw.githubusercontent.com/tabler/tabler-icons/a4ce1404bc6d24d3c365afe7b258d6bf6f48d62d/icons/outline/device-usb.svg",
+      "license": "MIT",
+      "originalSha256": "545c993a17ea83316e1edcb956a57baf10fbc8b65df73e9f3bf2defce5370243"
+    },
+    {
+      "file": "user",
+      "label": "Perfil",
+      "collection": "Lucide",
+      "source": "https://raw.githubusercontent.com/lucide-icons/lucide/70562c1ee1c4fdcf736fe97bc893fb8511927934/icons/user-round.svg",
+      "license": "ISC / MIT (Feather)",
+      "originalSha256": "84870f26f3faf8da45da84174517519e81b9e8f00319c78954fcbb74f50038a1"
+    },
+    {
+      "file": "capture-region",
+      "label": "Selecionar região",
+      "collection": "Lucide",
+      "source": "https://raw.githubusercontent.com/lucide-icons/lucide/70562c1ee1c4fdcf736fe97bc893fb8511927934/icons/scan.svg",
+      "license": "ISC / MIT (Feather)",
+      "originalSha256": "c77f0e634b2451a14a262a59b61d75bbcea3994b16eeba1f5753e86b33282a4d"
+    },
+    {
+      "file": "window",
+      "label": "Janela",
+      "collection": "Lucide",
+      "source": "https://raw.githubusercontent.com/lucide-icons/lucide/70562c1ee1c4fdcf736fe97bc893fb8511927934/icons/app-window.svg",
+      "license": "ISC / MIT (Feather)",
+      "originalSha256": "78635d0da597104f526ea01dede8ab4d04ccabc7a2229c4baf17f921b15985de"
+    },
+    {
+      "file": "monitor",
+      "label": "Tela inteira",
+      "collection": "Lucide",
+      "source": "https://raw.githubusercontent.com/lucide-icons/lucide/70562c1ee1c4fdcf736fe97bc893fb8511927934/icons/monitor.svg",
+      "license": "ISC / MIT (Feather)",
+      "originalSha256": "d1a443233345724859de8e4fb48968ba91e885e12ddbd710701548bd91b39428"
+    },
+    {
+      "file": "pencil",
+      "label": "Caneta / editar",
+      "collection": "Lucide",
+      "source": "https://raw.githubusercontent.com/lucide-icons/lucide/70562c1ee1c4fdcf736fe97bc893fb8511927934/icons/pencil.svg",
+      "license": "ISC / MIT (Feather)",
+      "originalSha256": "7e1ca7a6f5c1eb949671df762f2baadd32f5bd841d43153c3a15279af7d78d0c"
+    },
+    {
+      "file": "rectangle",
+      "label": "Retângulo",
+      "collection": "Lucide",
+      "source": "https://raw.githubusercontent.com/lucide-icons/lucide/70562c1ee1c4fdcf736fe97bc893fb8511927934/icons/rectangle-horizontal.svg",
+      "license": "ISC / MIT (Feather)",
+      "originalSha256": "484b5b2cf9876f6f62e7bc2ec5abdfb826e119597c4725d789f28835fc93dc27"
+    },
+    {
+      "file": "annotation-arrow",
+      "label": "Seta de anotação",
+      "collection": "Lucide",
+      "source": "https://raw.githubusercontent.com/lucide-icons/lucide/70562c1ee1c4fdcf736fe97bc893fb8511927934/icons/arrow-up-right.svg",
+      "license": "ISC / MIT (Feather)",
+      "originalSha256": "50b2503b9d11881142255466b7e3461d022b919735841c321d72003ac9959fe1"
+    },
+    {
+      "file": "text",
+      "label": "Texto",
+      "collection": "Lucide",
+      "source": "https://raw.githubusercontent.com/lucide-icons/lucide/70562c1ee1c4fdcf736fe97bc893fb8511927934/icons/type.svg",
+      "license": "ISC / MIT (Feather)",
+      "originalSha256": "82c514732330f9c36c0f1f7fd1034634fa6ad21ba2016ffa76cf5d9608c3d6b1"
+    },
+    {
+      "file": "undo",
+      "label": "Desfazer",
+      "collection": "Lucide",
+      "source": "https://raw.githubusercontent.com/lucide-icons/lucide/70562c1ee1c4fdcf736fe97bc893fb8511927934/icons/undo-2.svg",
+      "license": "ISC / MIT (Feather)",
+      "originalSha256": "efad2edbbd2be6038cc23fd64df2d012fad5cc6460dfbf227cfa3d990e9e897f"
+    },
+    {
+      "file": "save",
+      "label": "Salvar",
+      "collection": "Lucide",
+      "source": "https://raw.githubusercontent.com/lucide-icons/lucide/70562c1ee1c4fdcf736fe97bc893fb8511927934/icons/save.svg",
+      "license": "ISC / MIT (Feather)",
+      "originalSha256": "ee9d56a7fec4b20dd6689546d41f68219ea8cbd67f99bd17a1bdaff5be6edb53"
+    },
+    {
+      "file": "copy",
+      "label": "Copiar",
+      "collection": "Lucide",
+      "source": "https://raw.githubusercontent.com/lucide-icons/lucide/70562c1ee1c4fdcf736fe97bc893fb8511927934/icons/copy.svg",
+      "license": "ISC / MIT (Feather)",
+      "originalSha256": "ea80e566c7a12628a447cb53179b19aea4f60b9143e2becd0d0f20bf260e5718"
+    },
+    {
+      "file": "check",
+      "label": "Confirmar",
+      "collection": "Lucide",
+      "source": "https://raw.githubusercontent.com/lucide-icons/lucide/70562c1ee1c4fdcf736fe97bc893fb8511927934/icons/check.svg",
+      "license": "ISC / MIT (Feather)",
+      "originalSha256": "7f33acc9a77a61659531044525fc008edebe215bf4dcf1c789c8674ad3277db0"
+    },
+    {
+      "file": "close",
+      "label": "Fechar",
+      "collection": "Lucide",
+      "source": "https://raw.githubusercontent.com/lucide-icons/lucide/70562c1ee1c4fdcf736fe97bc893fb8511927934/icons/x.svg",
+      "license": "ISC / MIT (Feather)",
+      "originalSha256": "4a9cdab38fbb96162e7dace28e33f4ca0e49d8963a6162abc3d4691b7d675117"
+    },
+    {
+      "file": "star",
+      "label": "Favoritar",
+      "collection": "Lucide",
+      "source": "https://raw.githubusercontent.com/lucide-icons/lucide/70562c1ee1c4fdcf736fe97bc893fb8511927934/icons/star.svg",
+      "license": "ISC / MIT (Feather)",
+      "originalSha256": "c59da86b889569387db28e69ad00a89f96af22863ad9eea9aa12c4876a14338c"
+    },
+    {
+      "file": "back",
+      "label": "Voltar",
+      "collection": "Lucide",
+      "source": "https://raw.githubusercontent.com/lucide-icons/lucide/70562c1ee1c4fdcf736fe97bc893fb8511927934/icons/chevron-left.svg",
+      "license": "ISC / MIT (Feather)",
+      "originalSha256": "83b0681aa38bf55e9d52a1e4b4cced624abe1fe7678ecafda133a574f1161d93"
+    },
+    {
+      "file": "send",
+      "label": "Enviar",
+      "collection": "Lucide",
+      "source": "https://raw.githubusercontent.com/lucide-icons/lucide/70562c1ee1c4fdcf736fe97bc893fb8511927934/icons/send.svg",
+      "license": "ISC / MIT (Feather)",
+      "originalSha256": "a489257f447b808ab6b258ae888fa49686885bbc30a7a2774d97a01f11f9cd5e"
+    },
+    {
+      "file": "link",
+      "label": "Vincular",
+      "collection": "Lucide",
+      "source": "https://raw.githubusercontent.com/lucide-icons/lucide/70562c1ee1c4fdcf736fe97bc893fb8511927934/icons/link.svg",
+      "license": "ISC / MIT (Feather)",
+      "originalSha256": "4f3237183dcaabfac92f4e94c776a9a9e45c3c5e77a921061a6b34b61eb5413f"
+    },
+    {
+      "file": "image",
+      "label": "Imagem / capa",
+      "collection": "Lucide",
+      "source": "https://raw.githubusercontent.com/lucide-icons/lucide/70562c1ee1c4fdcf736fe97bc893fb8511927934/icons/image.svg",
+      "license": "ISC / MIT (Feather)",
+      "originalSha256": "619c9db58c879dce6250376ba67d9c9102ca6dbb3b1efb9294c9f180e22273a5"
+    },
+    {
+      "file": "plus",
+      "label": "Adicionar",
+      "collection": "Lucide",
+      "source": "https://raw.githubusercontent.com/lucide-icons/lucide/70562c1ee1c4fdcf736fe97bc893fb8511927934/icons/plus.svg",
+      "license": "ISC / MIT (Feather)",
+      "originalSha256": "7f6af73bf1ff6c4bca3f18351c8d1bdec6749c0c2530c4de5da85d520c21df17"
+    },
+    {
+      "file": "gamepad",
+      "label": "Jogos",
+      "collection": "Lucide",
+      "source": "https://raw.githubusercontent.com/lucide-icons/lucide/70562c1ee1c4fdcf736fe97bc893fb8511927934/icons/gamepad-2.svg",
+      "license": "ISC / MIT (Feather)",
+      "originalSha256": "b0671de7afbebdafc4d655d867d9851947170b906fb187e749410039df867509"
+    },
+    {
+      "file": "chat",
+      "label": "Conversas",
+      "collection": "Lucide",
+      "source": "https://raw.githubusercontent.com/lucide-icons/lucide/70562c1ee1c4fdcf736fe97bc893fb8511927934/icons/message-square.svg",
+      "license": "ISC / MIT (Feather)",
+      "originalSha256": "5812a3be783fdcd73efd2b6026e03131e4b8c6649e7d52aa2dc7bf2e2023a59d"
+    },
+    {
+      "file": "power",
+      "label": "Sair",
+      "collection": "Lucide",
+      "source": "https://raw.githubusercontent.com/lucide-icons/lucide/70562c1ee1c4fdcf736fe97bc893fb8511927934/icons/power.svg",
+      "license": "ISC / MIT (Feather)",
+      "originalSha256": "1e6b84a659aa43f826cdd8df0a63d349720004e2ccb10c33e415a990a311aa05"
+    },
+    {
+      "file": "menu",
+      "label": "Menu",
+      "collection": "Lucide",
+      "source": "https://raw.githubusercontent.com/lucide-icons/lucide/70562c1ee1c4fdcf736fe97bc893fb8511927934/icons/menu.svg",
+      "license": "ISC / MIT (Feather)",
+      "originalSha256": "af6491988ac1ba30dc5414f485bc48713e957e1edb0fbef4a0dd8691c3c21598"
+    },
+    {
+      "file": "next",
+      "label": "Próximo",
+      "collection": "Lucide",
+      "source": "https://raw.githubusercontent.com/lucide-icons/lucide/70562c1ee1c4fdcf736fe97bc893fb8511927934/icons/chevron-right.svg",
+      "license": "ISC / MIT (Feather)",
+      "originalSha256": "2758143d7b2434e4aa7307dfd34405c87909ff4052f21b5f3f40d45224b4f19b"
+    },
+    {
+      "file": "expand",
+      "label": "Expandir",
+      "collection": "Lucide",
+      "source": "https://raw.githubusercontent.com/lucide-icons/lucide/70562c1ee1c4fdcf736fe97bc893fb8511927934/icons/chevron-down.svg",
+      "license": "ISC / MIT (Feather)",
+      "originalSha256": "66ea878e72ed3488bb3b464c39dfdccee8d1f78e560dccea40e5e12da0e87e87"
+    },
+    {
+      "file": "collapse",
+      "label": "Recolher",
+      "collection": "Lucide",
+      "source": "https://raw.githubusercontent.com/lucide-icons/lucide/70562c1ee1c4fdcf736fe97bc893fb8511927934/icons/chevron-up.svg",
+      "license": "ISC / MIT (Feather)",
+      "originalSha256": "d09f13fcbef3c493ead7e4663b5ee91804fec38d5edb5e7cc3acfbd547641cf4"
+    },
+    {
+      "file": "minimize",
+      "label": "Minimizar",
+      "collection": "Lucide",
+      "source": "https://raw.githubusercontent.com/lucide-icons/lucide/70562c1ee1c4fdcf736fe97bc893fb8511927934/icons/minus.svg",
+      "license": "ISC / MIT (Feather)",
+      "originalSha256": "a0c743ab6dbf545d8a6e19ef3874f48ede686ce68d25e231bd81f540d97b1f19"
+    },
+    {
+      "file": "maximize",
+      "label": "Maximizar",
+      "collection": "Lucide",
+      "source": "https://raw.githubusercontent.com/lucide-icons/lucide/70562c1ee1c4fdcf736fe97bc893fb8511927934/icons/square.svg",
+      "license": "ISC / MIT (Feather)",
+      "originalSha256": "bd979354f0ab184b95cecf03eedefe40c2dc65830ac6d7e60017b2b25a354acb"
+    },
+    {
+      "file": "restore",
+      "label": "Restaurar janela",
+      "collection": "Lucide",
+      "source": "https://raw.githubusercontent.com/lucide-icons/lucide/70562c1ee1c4fdcf736fe97bc893fb8511927934/icons/copy.svg",
+      "license": "ISC / MIT (Feather)",
+      "originalSha256": "ea80e566c7a12628a447cb53179b19aea4f60b9143e2becd0d0f20bf260e5718"
+    },
+    {
+      "file": "steam",
+      "label": "Steam",
+      "collection": "Marca já utilizada no Honest",
+      "source": "Social/Web/social.js",
+      "license": "Steam: Simple Icons CC0, conforme crédito no código existente; Windows: geometria do recurso existente",
+      "originalSha256": "a230398f2b91a26891b885f71abe229f9cd98e6d3199fb5a8711d2c603150d97"
+    },
+    {
+      "file": "windows",
+      "label": "Windows",
+      "collection": "Marca já utilizada no Honest",
+      "source": "WindowsMedia/Web/index.html",
+      "license": "Steam: Simple Icons CC0, conforme crédito no código existente; Windows: geometria do recurso existente",
+      "originalSha256": "78e3f749d562b49eabaa00ed63a641c94fd43702c615ce7f74f54b069dea35c8"
+    },
+    {
+      "file": "home",
+      "label": "Home",
+      "collection": "Lucide",
+      "source": "https://raw.githubusercontent.com/lucide-icons/lucide/70562c1ee1c4fdcf736fe97bc893fb8511927934/icons/house.svg",
+      "license": "ISC / MIT (Feather)",
+      "originalSha256": "28216c479005731ef5e382e7d8627eda2b129b019eb1f3d9de9f5915576d448e"
+    },
+    {
+      "file": "tweaks",
+      "label": "Ajustes",
+      "collection": "Lucide",
+      "source": "https://raw.githubusercontent.com/lucide-icons/lucide/70562c1ee1c4fdcf736fe97bc893fb8511927934/icons/sliders-horizontal.svg",
+      "license": "ISC / MIT (Feather)",
+      "originalSha256": "e43a00e5eb684e6cbb61083bed2528d7a3fa5f265693eb2b5f314cd432aa65f4"
+    },
+    {
+      "file": "gpu",
+      "label": "Placa de vídeo",
+      "collection": "Lucide",
+      "source": "https://raw.githubusercontent.com/lucide-icons/lucide/70562c1ee1c4fdcf736fe97bc893fb8511927934/icons/gpu.svg",
+      "license": "ISC / MIT (Feather)",
+      "originalSha256": "a80cabf0396d2a7403421989613a0e06ec557acbcccef3dec864d32a06459101"
+    },
+    {
+      "file": "guides",
+      "label": "Como usar",
+      "collection": "Lucide",
+      "source": "https://raw.githubusercontent.com/lucide-icons/lucide/70562c1ee1c4fdcf736fe97bc893fb8511927934/icons/book-open.svg",
+      "license": "ISC / MIT (Feather)",
+      "originalSha256": "9b9bed0ff057283d5c5c5a1c71f8d3e927db26a56639603a92fdf7b25961510e"
+    },
+    {
+      "file": "bios",
+      "label": "BIOS",
+      "collection": "Lucide",
+      "source": "https://raw.githubusercontent.com/lucide-icons/lucide/70562c1ee1c4fdcf736fe97bc893fb8511927934/icons/circuit-board.svg",
+      "license": "ISC / MIT (Feather)",
+      "originalSha256": "30abef5cc7eaa8fe6121ae4a281c0144cb47e5b73d4ef6b265634c85757f4a66"
+    },
+    {
+      "file": "assistant",
+      "label": "Assistente",
+      "collection": "Lucide",
+      "source": "https://raw.githubusercontent.com/lucide-icons/lucide/70562c1ee1c4fdcf736fe97bc893fb8511927934/icons/bot.svg",
+      "license": "ISC / MIT (Feather)",
+      "originalSha256": "e46fe72fc5b33d7a17b0112df85da9ded851860312e8353f4fe23d87a4ce77f5"
+    },
+    {
+      "file": "cpu",
+      "label": "Processador",
+      "collection": "Lucide",
+      "source": "https://raw.githubusercontent.com/lucide-icons/lucide/70562c1ee1c4fdcf736fe97bc893fb8511927934/icons/cpu.svg",
+      "license": "ISC / MIT (Feather)",
+      "originalSha256": "ec83bb69ec029d367d749afc445b39c8e95891ebf99b0400652677c2b149b99c"
+    },
+    {
+      "file": "download",
+      "label": "Baixar",
+      "collection": "Lucide",
+      "source": "https://raw.githubusercontent.com/lucide-icons/lucide/70562c1ee1c4fdcf736fe97bc893fb8511927934/icons/download.svg",
+      "license": "ISC / MIT (Feather)",
+      "originalSha256": "3daeee13ded5a3afa2198b1bb4e2262d163922f97d96ac6ff9953e8ed4fe039d"
+    },
+    {
+      "file": "fingerprint",
+      "label": "Identificação",
+      "collection": "Lucide",
+      "source": "https://raw.githubusercontent.com/lucide-icons/lucide/70562c1ee1c4fdcf736fe97bc893fb8511927934/icons/fingerprint-pattern.svg",
+      "license": "ISC / MIT (Feather)",
+      "originalSha256": "26a4e5756ca8fb809c7cf488a1b6b44f6921d4a34a37ca9be8facf53d362ad9b"
+    },
+    {
+      "file": "hdd",
+      "label": "Armazenamento",
+      "collection": "Lucide",
+      "source": "https://raw.githubusercontent.com/lucide-icons/lucide/70562c1ee1c4fdcf736fe97bc893fb8511927934/icons/hard-drive.svg",
+      "license": "ISC / MIT (Feather)",
+      "originalSha256": "324363c40f54e4ca843de0ad1d023b063b70a26a83bb2e0a9e9f4aad9af37378"
+    },
+    {
+      "file": "location",
+      "label": "Localização",
+      "collection": "Lucide",
+      "source": "https://raw.githubusercontent.com/lucide-icons/lucide/70562c1ee1c4fdcf736fe97bc893fb8511927934/icons/map-pin.svg",
+      "license": "ISC / MIT (Feather)",
+      "originalSha256": "16f1042a62f1bda20ebab8bfc1cb79c0be285c980dea6c2c733a17902631405b"
+    },
+    {
+      "file": "mouse",
+      "label": "Mouse",
+      "collection": "Lucide",
+      "source": "https://raw.githubusercontent.com/lucide-icons/lucide/70562c1ee1c4fdcf736fe97bc893fb8511927934/icons/mouse.svg",
+      "license": "ISC / MIT (Feather)",
+      "originalSha256": "e4238ad7b69d3c3d713fdc2284c8fb20c04781afe0be445539ce4f904c0a0e47"
+    },
+    {
+      "file": "notifications",
+      "label": "Notificações",
+      "collection": "Lucide",
+      "source": "https://raw.githubusercontent.com/lucide-icons/lucide/70562c1ee1c4fdcf736fe97bc893fb8511927934/icons/bell.svg",
+      "license": "ISC / MIT (Feather)",
+      "originalSha256": "394889e9631fe3a9a63be9a479a95b451b708e432d895978d21d9130b5ee5dbe"
+    },
+    {
+      "file": "scheduled-tasks",
+      "label": "Tarefas agendadas",
+      "collection": "Lucide",
+      "source": "https://raw.githubusercontent.com/lucide-icons/lucide/70562c1ee1c4fdcf736fe97bc893fb8511927934/icons/list-todo.svg",
+      "license": "ISC / MIT (Feather)",
+      "originalSha256": "8620dcb86d9d27e0eeebc627b6a0f995ff3bb0264fd3c12ad003401981771848"
+    },
+    {
+      "file": "play",
+      "label": "Jogar",
+      "collection": "Lucide",
+      "source": "https://raw.githubusercontent.com/lucide-icons/lucide/70562c1ee1c4fdcf736fe97bc893fb8511927934/icons/play.svg",
+      "license": "ISC / MIT (Feather)",
+      "originalSha256": "d7c34786135922a92b6896f6c2384ceeb0346afbf6041dc79982011411409833"
+    },
+    {
+      "file": "protection",
+      "label": "Proteção",
+      "collection": "Lucide",
+      "source": "https://raw.githubusercontent.com/lucide-icons/lucide/70562c1ee1c4fdcf736fe97bc893fb8511927934/icons/shield-check.svg",
+      "license": "ISC / MIT (Feather)",
+      "originalSha256": "8d4fcdbde5bba4abb1a2f6fe53e37ceb6343a1d5449a9d88f6f97c1971d26c4e"
+    },
+    {
+      "file": "arrow-right",
+      "label": "Seta direita",
+      "collection": "Lucide",
+      "source": "https://raw.githubusercontent.com/lucide-icons/lucide/70562c1ee1c4fdcf736fe97bc893fb8511927934/icons/arrow-right.svg",
+      "license": "ISC / MIT (Feather)",
+      "originalSha256": "288397fdb73bb4f783cf9eabb726ff47357df1d4e3f1201dd748090579f108b9"
+    },
+    {
+      "file": "arrow-up",
+      "label": "Seta acima",
+      "collection": "Lucide",
+      "source": "https://raw.githubusercontent.com/lucide-icons/lucide/70562c1ee1c4fdcf736fe97bc893fb8511927934/icons/arrow-up.svg",
+      "license": "ISC / MIT (Feather)",
+      "originalSha256": "8c22c25874c80bb062bef985d207d8f1d4a4d7847237d0a8cf720a3235968518"
+    }
+  ],
+  "legacyResources": {
+    "nav_home": "home",
+    "nav_tweaks": "tweaks",
+    "nav_gpu": "gpu",
+    "nav_installers": "download",
+    "nav_games": "gamepad",
+    "nav_guides": "guides",
+    "nav_bios": "bios",
+    "nav_assistant": "assistant",
+    "assistant_avatar": "assistant",
+    "assistant_send": "send",
+    "autocpuset_icon": "cpu",
+    "copy": "copy",
+    "download": "download",
+    "fingerprint": "fingerprint",
+    "gearicon": "settings",
+    "hdd": "hdd",
+    "localizacao": "location",
+    "mouse": "mouse",
+    "notif_icon": "notifications",
+    "pending-tasks": "scheduled-tasks",
+    "playicon": "play",
+    "protecao": "protection",
+    "seta_direita": "arrow-right",
+    "seta": "home"
+  }
+}

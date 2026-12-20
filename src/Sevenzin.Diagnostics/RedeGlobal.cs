@@ -52,6 +52,21 @@ public static class RedeGlobal
         return (p.ExitCode, saida);
     }
 
+    /// <summary>Parse do estado de timestamps TCP ("show global", EN/PT) → disabled/default/enabled, ou null. Puro.</summary>
+    public static string? AnalisarTimestamps(string saida)
+    {
+        foreach (var linha in (saida ?? "").Split('\n'))
+        {
+            var l = linha.Trim();
+            if (l.Contains("Timestamps", StringComparison.OrdinalIgnoreCase) || l.Contains("Carimbos de Data", StringComparison.OrdinalIgnoreCase))
+                return Valor(l);
+        }
+        return null;
+    }
+
+    /// <summary>Estado atual de timestamps TCP (só leitura).</summary>
+    public static string? TimestampsAtual() => AnalisarTimestamps(Rodar("int tcp show global").Saida);
+
     /// <summary>Estado atual — autotuning de "show global"; congestionamento de "show supplemental"
     /// (comando moderno), com fallback para "show global" em Windows antigos. Só leitura.</summary>
     public static (string? Autotuning, string? Congestionamento) EstadoAtual()
@@ -69,13 +84,15 @@ public static class RedeGlobal
         {
             var (c1, _) = Rodar("int tcp set global autotuninglevel=normal");
             var (c2, _) = Rodar("int tcp set supplemental internet congestionprovider=ctcp");
-            if (c1 != 0 || c2 != 0) return new(false, "Falha ao aplicar (exige administrador).");
+            var (c3, _) = Rodar("int tcp set global timestamps=disabled"); // comando literal do original
+            if (c1 != 0 || c2 != 0 || c3 != 0) return new(false, "Falha ao aplicar (exige administrador).");
 
             var (at, cong) = EstadoAtual();
-            bool ok = (at is null || at == "normal") && (cong is null || cong == "ctcp");
+            var ts = TimestampsAtual();
+            bool ok = (at is null || at == "normal") && (cong is null || cong == "ctcp") && (ts is null || ts == "disabled");
             return ok
-                ? new(true, "TCP global aplicado: autotuning normal + congestion provider ctcp (intenção do original; comando moderno 'set supplemental').")
-                : new(false, $"Aplicado, mas a releitura divergiu (autotuning={at ?? "?"}, congestionamento={cong ?? "?"}).");
+                ? new(true, "TCP global aplicado: autotuning normal + congestion provider ctcp + timestamps disabled (valores do original; CTCP via 'set supplemental').")
+                : new(false, $"Aplicado, mas a releitura divergiu (autotuning={at ?? "?"}, congestionamento={cong ?? "?"}, timestamps={ts ?? "?"}).");
         }
         catch (Exception e) { return new(false, e.Message); }
     }
@@ -87,7 +104,8 @@ public static class RedeGlobal
         {
             Rodar("int tcp set global autotuninglevel=normal");
             Rodar("int tcp set supplemental internet congestionprovider=default");
-            return new(true, "TCP global restaurado (autotuning normal + congestionamento padrão do Windows).");
+            Rodar("int tcp set global timestamps=default"); // literal de reversão do original
+            return new(true, "TCP global restaurado (autotuning normal + congestionamento padrão do Windows + timestamps default).");
         }
         catch (Exception e) { return new(false, e.Message); }
     }

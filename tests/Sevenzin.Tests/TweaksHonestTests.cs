@@ -3,17 +3,17 @@ using Xunit;
 
 namespace Sevenzin.Tests;
 
-/// <summary>Catálogo do build honest.exe (SHA-256 39B5D1CC…ADAA, 02/12/2026): 205 valores literais adicionais
+/// <summary>Catálogo do build honest.exe (SHA-256 39B5D1CC…ADAA, 02/12/2026): 218 valores literais adicionais
 /// extraídos do código descompilado (ver docs/engenharia-reversa/08_honest_build_dez2026.md).</summary>
 public class TweaksHonestTests
 {
     static Tweak T(string id) => TweaksHonest.Todos.Single(t => t.Id == id);
 
     [Fact]
-    public void Honest_tem_205_itens_unicos_e_invariantes()
+    public void Honest_tem_218_itens_unicos_e_invariantes()
     {
-        Assert.Equal(205, TweaksHonest.Todos.Count);
-        Assert.Equal(205, TweaksHonest.Todos.Select(t => t.Id).Distinct(StringComparer.OrdinalIgnoreCase).Count());
+        Assert.Equal(218, TweaksHonest.Todos.Count);
+        Assert.Equal(218, TweaksHonest.Todos.Select(t => t.Id).Distinct(StringComparer.OrdinalIgnoreCase).Count());
         Assert.All(TweaksHonest.Todos, t =>
         {
             Assert.False(string.IsNullOrWhiteSpace(t.Descricao));
@@ -22,7 +22,7 @@ public class TweaksHonestTests
         });
         foreach (var c in new[] { "Áudio", "Kernel", "Energia", "Telemetria", "Visual", "GPU", "Segurança" })
             Assert.Contains(TweaksHonest.Todos, t => t.Categoria == c);
-        Assert.Equal(84 + 205, CatalogoTweaks.Todos.Count);
+        Assert.Equal(84 + 218, CatalogoTweaks.Todos.Count);
     }
 
     [Fact]

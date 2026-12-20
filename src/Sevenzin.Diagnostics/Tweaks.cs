@@ -433,7 +433,7 @@ public static class CatalogoTweaks
         new Tweak("mitigacoes-mask", "Máscara de mitigações Spectre/Meltdown (Mask)", "Define FeatureSettingsOverrideMask=33554435 (0x2000003, par obrigatório de FeatureSettingsOverride no original). Requer reinício.", "Segurança",
             Colmeia.MaquinaLocal, @"SYSTEM\CurrentControlSet\Control\Session Manager\Memory Management", "FeatureSettingsOverrideMask", 33554435, "ALTO — ativa a máscara de desligamento Spectre/Meltdown; requer reinício", true, true),
         new Tweak("wu-drivers-off", "Impedir atualização automática de drivers pelo Windows Update", "Define ExcludeWUDriversInQualityUpdate=1 (valor literal do original) para evitar sobrescrever drivers de GPU/rede.", "Segurança",
-            Colmeia.MaquinaLocal, @"SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate", "ExcludeWUDriversInQualityUpdate", 1, "ALTO — drivers passam a exigir atualização manual", true, true),
+            Colmeia.MaquinaLocal, @"SOFTWARE\Microsoft\WindowsUpdate\UX\Settings", "ExcludeWUDriversInQualityUpdate", 1, "ALTO - drivers passam a exigir atualização manual", true, true),
 
         // ── Estudo de materiais (docs/estudo-otimizacao-materiais.md): só itens com benefício plausível e reversíveis ──
         new Tweak("game-mode-on", "Modo de Jogo do Windows", "Garante o Modo de Jogo ligado (AutoGameModeEnabled=1): o Windows prioriza o jogo em foco e adia tarefas de fundo, como instalações do Windows Update. Já vem ligado no Windows 11; isto só desfaz quem o desligou.", "Jogos",
