@@ -755,3 +755,34 @@ atualizado para 5 itens de Mouse).
 
 > Pendência de campo: aplicar/reler/desfazer em máquina real os comandos novos (grupo de rede avançada e
 > Set-MpPreference) e os 218 tweaks — o roteiro P0 cobre os grupos; a cobertura é 100% contábil.
+
+## §22. Implementação total (estados ② e ③) do ledger honest.exe (21/12/2026)
+
+Por ordem do dono, todos os itens restantes do ledger foram implementados (não há mais ② nem ③ literais):
+
+- **Motor de registro (`Tweaks.cs` / `RegistroWindows.cs`):** `Colmeia.Usuarios` (HKEY_USERS via `Registry.Users`;
+  exige admin), `TipoValor.Binary` + `Tweak.ValorBinario` + `IRegistro.LerBinario/EscreverBinario`
+  (default na interface para fakes antigos; real com `RegistryValueKind.Binary`), `ValorAnterior.EraBinario`
+  (backup base64; desfazer restaura os bytes originais). Invariante: `ExigeAdmin ⇔ Colmeia ≠ UsuarioAtual`.
+- **`TweaksOriginaisRestantes.cs` (104 itens):** literais restantes do honest.exe — `HKEY_USERS\.DEFAULT`
+  (Beep/ExtendedSounds), REG_BINARY (`UserPreferencesMask`, FpsApp), IFEO PerfOptions
+  (`Discord CpuPriorityClass=2`, `lsass=4` CRÍTICO), IFEO `MitigationOptions`/`MitigationAuditOptions`
+  (0x22×16 do original), associações do Photo Viewer (11), ConsentStore (Allow), estado interno do app
+  (`FpsApp\Tweaking` 37), Desktop, 7-Zip, Sensor, PolicyManager, PushNotifications, etc.
+  `CatalogoTweaks.Todos` = 84 + 218 + 104 = **406 itens**.
+- **Defender agressivo + exclusões (`OtimizacoesSistema.cs`):** `ScriptDefenderAgressivo` literal
+  (`sc.exe stop MDCoreSvc/WinDefend/WdNisSvc` + `reg add … Start=4` em WinDefend, WdNisSvc, MDCoreSvc,
+  WdNisDrv, WdBoot, WdFilter) e `ScriptDefenderRestaurar` (Start de fábrica: 2/3/3/3/0/0);
+  `AdicionarExclusaoDefender(caminho, processo)` / `RemoverExclusaoDefender` (`Add-/Remove-MpPreference
+  -ExclusionPath/-ExclusionProcess`, com validação de aspas/quebras). *Divergência: não recria a tarefa
+  agendada `honestOS-DefenderDisable` do original — aplicação imediata.*
+- **Ledger:** `docs/ledger_original_honest.md` — 400 chaves: **① 377 implementadas** (330 diretas no catálogo +
+  2 IFEO mitigação + 41 GPU/AMD em `GpuDriverTweaks` + 4 write-cache em `CacheEscrita`), **③ 23 dinâmicas/estado
+  interno sem literal** (valores calculados em runtime, listados item a item), **② 0**, **pendente 0**.
+  Comandos: 348 — implementados (powercfg, rede avançada, keywords, Set-NetTCPSetting, MMAgent, Set-MpPreference,
+  Defender agressivo, exclusões); helpers → ③.
+- **Testes:** `TweaksOriginaisRestantesTests` (3: catálogo 104/único/invariantes; binário+HKEY_USERS+IFEO
+  aplicar/desfazer; comandos Defender literais) → **385/385**; `dotnet build` 0/0.
+
+> Pendência de campo: execução real (aplicar → reler → desfazer) em máquina controlada; os 23 dinâmicos
+> não têm constante literal no binário (estado interno/cálculo), documentados no ledger.

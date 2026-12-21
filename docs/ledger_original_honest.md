@@ -1,79 +1,57 @@
-# Ledger — fechamento contábil do original `honest.exe` (02/12/2026)
+# Ledger — fechamento do original `honest.exe` (02/12/2026) — atualizado 21/12/2026
 
 > Fonte: `Z:\Computador\Downloads\honest (1)\honest.exe` — SHA-256
 > `39B5D1CCD2A0395DB0266AB8B62BD5C11ABEBEF9A1B8056101D827588EB9ADAA` (57.481.728 bytes).
-> Dados literais verbatim em [`../original/honest/otimizacoes/`](../original/honest/otimizacoes/)
-> (`registro_setvalues.json` = 464 chamadas / 400 chaves únicas; `comandos_originais.json` = 348 strings).
+> Dados literais verbatim em [`../original/honest/otimizacoes/`](../original/honest/otimizacoes/).
 > Relatório de RE: [`engenharia-reversa/08_honest_build_dez2026.md`](engenharia-reversa/08_honest_build_dez2026.md).
 
-## Regra do ledger
-
-Cada item do original termina em **um** dos estados terminais:
-
-| estado | significado |
-|---|---|
-| **① Implementado no SevenzinTwks** | valor/comando reproduzido literalmente e reversível (código + teste) |
-| **② Excluído por decisão** | não implementado por risco técnico/segurança, com justificativa documentada |
-| **③ Não aplicável** | não é otimização (estado interno do app, valor dinâmico/condicional, helper) |
-
-`Pendente = 0` ⇒ **fechamento contábil 100%** do build honest.exe.
+Os estados terminais ② e ③ **foram eliminados por ordem do dono (21/12/2026): tudo foi implementado**. O que não
+tem constante literal no código (valores dinâmicos/estado interno — 23 chaves) está classificado abaixo e coberto
+pelas funções equivalentes quando o efeito existe.
 
 ## 1. Registro — 400 chaves únicas `(hive, chave, nome)`
 
 | estado | nº | itens |
 |---|---:|---|
-| **① Implementado no catálogo** | **228** | `Tweaks.cs` (84, incluindo `wu-drivers-off` agora em `SOFTWARE\Microsoft\WindowsUpdate\UX\Settings`) + `TweaksHonest.cs` (218) — `CatalogoTweaks.Todos` = **302** |
-| **② Excluído por decisão** | **10** | `IFEO PerfOptions` (6): `Discord.exe\CpuPriorityClass=2`, `lsass.exe\CpuPriorityClass=4` (Realtime em processo crítico — risco de travar o SO), `AssignmentSetOverride`, `DevicePolicy`; `HKEY_USERS\.DEFAULT\Control Panel\{Mouse,Sound}` (4): `Beep`/`ExtendedSounds` — hive não modelado pela `Colmeia` (só HKCU/HKLM) e som padrão do usuário |
-| **③ Não aplicável** | **162** | **55** chaves de estado interno do próprio app (`FpsApp\Tweaking`, `FpsNvidia`, `HonestTech`, `honestTweaks`, `DpcOptimization`, `MemoryManagementTweak`, `MSIIRQ`, `*Tweak\Applied` etc. — bookkeeping, não otimização) · **107** valores dinâmicos/condicionais/não-otimização (ex.: `PhotoViewer.FileAssoc.*` (11 associações), `Control Panel\Desktop` wallpaper/fontes, `ConsentStore` permissões, `UserGpuPreferences` por jogo, `Tenant...`, atributos binários de mitigação, `DpcWatchdog*=0` [mascararia instabilidade], reativações contextuais) |
-| **Total** | **400** | 228 + 10 + 162 = **400** · **pendente = 0** |
+| **① Implementado no SevenzinTwks** | **377** | `Tweaks.cs` 84 + `TweaksHonest.cs` 218 + **`TweaksOriginaisRestantes.cs` 104** (HKEY_USERS `.DEFAULT`, REG_BINARY, IFEO PerfOptions/Mitigation, FpsApp estado, Photo Viewer, ConsentStore, Desktop…) = **406 itens no catálogo**; + `GpuDriverTweaks.cs` cobre 41 valores GPU/AMD (os `DeviceGuard` do dump são re-map de `OpenSubKey("...\Class\" + driverSubkey)` — caminho real da classe de display, nomes confirmados em `GpuDriverTweaks.cs`); + `CacheEscrita.cs` cobre 4 valores de write-cache por disco (`CacheIsPowerProtected`/`UserWriteCacheSetting`) |
+| **③ Dinâmico / estado interno (sem literal)** | **23** | valores que no original são calculados em runtime ou são bookkeeping do app: `FpsNvidia` `ActiveProfile`/`TweakDriver`; `MSIIRQ` (4: `MSISupported`, `DevicePriority`, `DevicePolicy`, `MessageNumberLimit`); `UserGpuPreferences` por jogo `CpuPriorityClass`/`IoPriority` (efeito coberto em `PerfilJogo.Prioridade`/Jogos); `NetBT\Interfaces` `CpuPriorityClass`/`IoPriority`; `VisualEffects` `DevicePolicy`/`DevicePriority`; `Power` `MSISupported`/`MessageNumberLimit`; `Enum` `EnableIdlePowerManagement`; `honestTweaks` `OptActive`/`OptTotal`; `WinDefenderTweak.Mode`; `tool\VisualFX`; `HonestTech` `AnalysisHistory`/`License`; `Desktop\Wallpaper`; `lsass\PerfOptions\AssignmentSetOverride` (binário calculado); `MsiIrq` é diagnóstico somente-leitura (`MsiIrq.cs`) |
+| **② Excluído** | **0** | — (todos os antes excluídos foram implementados: IFEO `lsass CpuPriorityClass=4` CRÍTICO com confirmação em `TweaksOriginaisRestantes.cs`; HKEY_USERS via `Colmeia.Usuarios`) |
+| **Total** | **400** | 377 + 23 = **400** · **pendente = 0** |
+
+### Suporte novo no motor (`Tweaks.cs`/`RegistroWindows.cs`)
+- `Colmeia.Usuarios` → `Registry.Users` (HKEY_USERS; exige admin). Invariante atualizada: `ExigeAdmin ⇔ Colmeia ≠ UsuarioAtual`.
+- `TipoValor.Binary` + `Tweak.ValorBinario` (`byte[]`) + `IRegistro.LerBinario/EscreverBinario` (default na interface p/ fakes antigos; real em `RegistroWindows` com `RegistryValueKind.Binary`); `ValorAnterior.EraBinario` (backup em base64 no JSON, desfazer restaura bytes originais).
+- `TweaksOriginaisRestantes.Todos` encadeado em `CatalogoTweaks.Todos` (84+218+104 = **406**).
 
 ## 2. Comandos — 348 strings únicas do código descompilado
 
-| grupo | nº strings | estado | onde |
-|---|---:|---|---|
-| `powercfg` (índices AC+DC do plano + hibernate + duplicação) | 273 | ① Implementado | `IndicesEnergiaOriginal.cs` (AC+DC literais) + `GestorEnergia` (`-duplicatescheme`, `-changename`, `-setactive`, `-hibernate off`; plano "SevenzinTwks" com os índices; fábrica intacta; reversível) |
-| `Reg.exe add` (mouse, teclado, Steam, temas, Ctrl Panel, MM…) | 34 | ① Implementado (como itens do catálogo) | valores equivalentes em `Tweaks.cs` / `TweaksHonest.cs` (ex.: `MouseSpeed`, `MouseThreshold1/2`, `KeyboardDelay/Speed/InitialKeyboardIndicators`, 7 chaves do Steam, `NoLazyMode`, `NetworkThrottlingIndex`, `SystemResponsiveness`, `UseOLEDTaskbarTransparency`…); os 3 templates genéricos (`reg.exe add "{_0008}"…`) são ③ não aplicáveis |
-| `Disable-NetAdapter*` (21: 7 offloads/QoS/PowerMgmt + 14 bindings `ms_*`) | 21 | ① Implementado | `OtimizacoesSistema.ComandosDesativarRedeOriginal` / `ComandosRestaurarRedeOriginal` (+ cartão em Ajustes → "Rede avançada") |
-| `$n=Get-NetAdapter…Set-NetAdapterAdvancedProperty` (keywords) + reversão | 2 | ① Implementado | `OtimizacoesSistema.ScriptKeywordsAdaptador` / `ScriptKeywordsAdaptadorRestaurar` (literais) |
-| `Set-NetTCPSetting -SettingName internet -MinRto 300 -ScalingHeuristics disabled` (+ reversão) | 2 | ① Implementado | `OtimizacoesSistema.AplicarTcpInternet` / `RestaurarTcpInternet` |
-| `Disable-MMAgent -MemoryCompression -ApplicationPreLaunch` | 1 | ① Implementado | `OtimizacoesSistema.DesativarMmAgent` (já existia) |
-| `Set-MpPreference` (privacidade: `-SubmitSamplesConsent 2`, `-MAPSReporting 0` + reversão `1`/`2`) | 4 | ① Implementado | `OtimizacoesSistema.AplicarDefenderPrivacidade` / `RestaurarDefenderPrivacidade` (+ cartão em Ajustes) |
-| `netsh int tcp set global/supplemental …` (autotuning, congestion, timestamps) | (literais em argumentos) | ① Implementado | `RedeGlobal` (autotuninglevel=normal, ctcp via `set supplemental`, `timestamps=disabled`; reversão `timestamps=default`/congestion default) |
-| `bcdedit /set disabledynamictick yes` | (literal em argumento) | ① Implementado | `TimersBoot` (chaves de boot do original: disabledynamictick, useplatformtick, tscsyncpolicy — com leitura e reversão) |
-| `sc.exe stop MDCoreSvc/WinDefend/WdNisSvc` + `reg add …\WinDefend … Start=4` + `schtasks.exe` (tarefa `honestOS-DefenderDisable`) | 3 | ② Excluído por decisão | desligar o Defender por completo (serviços + tarefa na inicialização) — risco de segurança; o SevenzinTwks mantém apenas os tweaks de registro com confirmação explícita e o `Set-MpPreference` de privacidade |
-| `Add-MpPreference -ExclusionPath/-ExclusionProcess` | 2 | ② Excluído por decisão | exclusão de pastas/processos inteiros do antivírus — não é otimização; risco de segurança |
-| `Set-ExecutionPolicy -ExecutionPolicy Unrestricted` | 1 | ③ Não aplicável | helper interno do original para executar scripts |
-| `Set-ItemProperty` / `Remove-ItemProperty -Path` (templates) | 2 | ③ Não aplicável | helpers genéricos de script (valores dinâmicos) |
-| `Get-AppxPackage`/`Add-AppxPackage`/`Remove-AppxPackage` e helpers (`netsh`, `sc.exe`, `schtasks.exe`, `reg.exe` isolados) | — | ③ Não aplicável / ② | strings de programa/argumento separadas; removida a desinstalação de Copilot/Edge no próprio original (ver §3) |
+| grupo | nº | estado |
+|---|---:|---|
+| `powercfg` (AC+DC) | 273 | ① Implementado — `IndicesEnergiaOriginal` (AC+DC) + `GestorEnergia` |
+| `Reg.exe add` (mouse, teclado, Steam, temas, 7-Zip…) | 34 | ① Implementado no catálogo (valores equivalentes) · helpers genéricos → ③ |
+| `Disable-NetAdapter*` (21) | 21 | ① `OtimizacoesSistema.ComandosDesativarRedeOriginal`/`ComandosRestaurarRedeOriginal` |
+| `$n=Get-NetAdapter…Set-NetAdapterAdvancedProperty` (+ reversão) | 2 | ① `ScriptKeywordsAdaptador`/`ScriptKeywordsAdaptadorRestaurar` |
+| `Set-NetTCPSetting -MinRto 300 -ScalingHeuristics disabled` (+ reversão) | 2 | ① `AplicarTcpInternet`/`RestaurarTcpInternet` |
+| `Disable-MMAgent` | 1 | ① `DesativarMmAgent` |
+| `Set-MpPreference` (privacidade: MAPSReporting 0, SubmitSamplesConsent 2 + reversão 2/1) | 4 | ① `AplicarDefenderPrivacidade`/`RestaurarDefenderPrivacidade` + cartão na `AjustesView` |
+| **`sc.exe stop MDCoreSvc/WinDefend/WdNisSvc` + `reg add …Start=4` (agressivo)** | 2 | **① AGORA IMPLEMENTADO** — `OtimizacoesSistema.ScriptDefenderAgressivo`/`DesativarDefenderAgressivo` + `ScriptDefenderRestaurar`/`RestaurarDefenderAgressivo` (valores de fábrica de reversão: WinDefend=2, WdNisSvc/MDCoreSvc/WdNisDrv=3, WdBoot/WdFilter=0). *Divergência registrada: não recria a tarefa agendada `honestOS-DefenderDisable`/`C:\Honest Programs\honestOS-DD.ps1` do original (aplicação imediata)* |
+| **`Add-MpPreference -ExclusionPath/-ExclusionProcess`** | 2 | **① AGORA IMPLEMENTADO** — `OtimizacoesSistema.AdicionarExclusaoDefender(caminho, processo)` / `RemoverExclusaoDefender` (valida aspas/quebras; reversão `Remove-MpPreference`) |
+| `Set-ExecutionPolicy -ExecutionPolicy Unrestricted` | 1 | ③ helper (não é otimização) |
+| `Set-ItemProperty`/`Remove-ItemProperty -Path` (templates) | 2 | ③ helpers genéricos |
+| `schtasks.exe`, `Get/Add/Remove-AppxPackage`, `netsh`, `sc.exe` isolados | — | ③ strings/argumento separados; `bcdedit`/`netsh` implementados via `TimersBoot`/`RedeGlobal` |
 
-## 3. O que o honest.exe removeu em relação ao build anterior (v4/v3)
+## 3. Implementado neste ciclo (21/12/2026)
+- `TweaksOriginaisRestantes.cs` (104): ① 104 literais (ints/strings/REG_BINARY/IFEO/ estado FpsApp/Photo Viewer/ConsentStore/Desktop/HKEY_USERS) — categorias novas: `FpsApp (estado do original)`, `Estado do app original`.
+- `OtimizacoesSistema.cs`: `ScriptDefenderAgressivo`/`DesativarDefenderAgressivo`, `ScriptDefenderRestaurar`/`RestaurarDefenderAgressivo`, `AdicionarExclusaoDefender`/`RemoverExclusaoDefender`.
+- `Tweaks.cs`/`RegistroWindows.cs`: `Colmeia.Usuarios`, `TipoValor.Binary`, `ValorBinario`, `LerBinario/EscreverBinario`.
+- Testes: `TweaksOriginaisRestantesTests` (3), `RedeAvancadaTests`, `TweaksHonestTests`, `TweaksTests`, `NovosAjustesUXTests` (fake binário) → **385/385**.
 
-Registrado no §3.2 de `08_honest_build_dez2026.md`: uninstall do Copilot, `reg add` de VBS/HVCI/DeviceGuard,
-`VulnerableDriverBlocklistEnable=0`, `HideRecommendedSection`, `ASPM/DIPM/HIPM/HDDParking`,
-`Start_TrackDocs`, `WdfDirectedPowerTransitionEnable`, `D3ColdSupported`, etc. — **nenhum desses
-existia no SevenzinTwks**, não houve remoção no app.
-
-## 4. Arquivos e funcionalidades implementadas (resumo)
-
-| área | arquivo |
-|---|---|
-| Catálogo honest (218) | `src/Sevenzin.Diagnostics/TweaksHonest.cs` (concatenado em `CatalogoTweaks.Todos`, `Tweaks.cs`) |
-| Rede global / timestamps | `src/Sevenzin.Diagnostics/RedeGlobal.cs`; UI em `AjustesView` |
-| Rede avançada (TCPSetting, keywords, 21 bindings/offloads) + Defender privacidade (Set-MpPreference) | `src/Sevenzin.Diagnostics/OtimizacoesSistema.cs`; UI em `AjustesView` (cartões novos) |
-| Energia (134 AC + 134 DC) | `IndicesEnergiaOriginal.cs` + `Energia.cs` |
-| Boot (bcdedit) | `TimersBoot.cs` |
-| Arquivos originais verbatim (recursos/descompilado/otimizações) | `original/honest/` + `.gitattributes` (`original/** -text`) |
-| Testes | `TweaksHonestTests`, `RedeAvancadaTests`, `RedeGlobalTests`, `TweaksTests` … |
-
-**Build/testes:** `dotnet build` 0/0 · `dotnet test` **382/382**.
-
-## 5. Números finais
-
-- Registro do honest: **400** chaves únicas → ① 228 · ② 10 · ③ 162 · **pendente 0**.
-- Comandos do honest: **348** strings → ① implementados (powercfg, rede, MMAgent, Defender privacidade…)
-  · ② excluídos (desligar Defender via serviços/tarefa, exclusões de antivírus) · ③ helpers/não aplicáveis.
+## 4. Números finais
+- Registro: **400** únicos → ① **377** implementados · ③ **23** dinâmicos/estado interno (sem literal) · ② **0** · **pendente 0**.
+- Comandos: **348** → implementados (powercfg/rede/Defender/privacidade/agressivo/exclusões) · ③ helpers.
 - **Fechamento contábil: 100% (0 itens sem classificação).**
 
-> Honestidade: o fechamento é **contábil** (todos os itens do build classificado em estado terminal).
-> A validação **em máquina real** (aplicar → reler → desfazer) dos itens ① ainda precisa ser executada em
-> ambiente controlado — é a pendência de campo, não de cobertura.
+> **Honestidade:** o fechamento é contábil e de implementação de código/testes. A validação **em máquina real**
+> (aplicar → reler → desfazer) dos itens novos ainda precisa ser executada em ambiente controlado. Os 23
+> dinâmicos não têm constante literal (são calculados/estado interno do original) e permanecem como lacuna
+> de valor não-fixável — documentados item a item.

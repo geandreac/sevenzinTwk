@@ -10,12 +10,15 @@ public class NovosAjustesUXTests
     {
         public readonly Dictionary<string, int> Store = new();
         public readonly Dictionary<string, string> StoreStr = new();
+        public readonly Dictionary<string, byte[]> StoreBin = new();
         static string K(Colmeia h, string c, string n) => $"{h}|{c}|{n}";
         public int? LerDword(Colmeia h, string c, string n) => Store.TryGetValue(K(h, c, n), out var v) ? v : null;
         public void EscreverDword(Colmeia h, string c, string n, int v) => Store[K(h, c, n)] = v;
         public string? LerString(Colmeia h, string c, string n) => StoreStr.TryGetValue(K(h, c, n), out var s) ? s : null;
         public void EscreverString(Colmeia h, string c, string n, string s) => StoreStr[K(h, c, n)] = s;
-        public void ApagarValor(Colmeia h, string c, string n) { Store.Remove(K(h, c, n)); StoreStr.Remove(K(h, c, n)); }
+        public byte[]? LerBinario(Colmeia h, string c, string n) => StoreBin.TryGetValue(K(h, c, n), out var b) ? b : null;
+        public void EscreverBinario(Colmeia h, string c, string n, byte[] v) => StoreBin[K(h, c, n)] = v;
+        public void ApagarValor(Colmeia h, string c, string n) { Store.Remove(K(h, c, n)); StoreStr.Remove(K(h, c, n)); StoreBin.Remove(K(h, c, n)); }
     }
 
     static string PastaTemp() => Path.Combine(Path.GetTempPath(), "sevenzin-ux-" + Guid.NewGuid().ToString("N"));
@@ -40,6 +43,8 @@ public class NovosAjustesUXTests
                 // Simula valor já ativo no Windows antes do Sevenzin (sem nenhum backup salvo)
                 if (t.Tipo == TipoValor.String)
                     reg.EscreverString(t.Colmeia, t.Caminho, t.NomeValor, t.ValorTexto);
+                else if (t.Tipo == TipoValor.Binary)
+                    reg.EscreverBinario(t.Colmeia, t.Caminho, t.NomeValor, t.ValorBinario ?? Array.Empty<byte>());
                 else
                     reg.EscreverDword(t.Colmeia, t.Caminho, t.NomeValor, t.ValorOtimizado);
 

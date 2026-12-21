@@ -214,6 +214,63 @@ public static class OtimizacoesSistema
         catch (Exception ex) { return new(false, ex.Message); }
     }
 
+    // ── Defender modo agressivo do original (antes excluído por risco; agora implementado por ordem do dono) ──
+
+    /// <summary>Comando LITERAL do honest.exe: para serviços do Defender e zera Start=4 (WinDefend, WdNisSvc,
+    /// MDCoreSvc, WdNisDrv, WdBoot, WdFilter). Requer reinício para efeito completo.</summary>
+    public const string ScriptDefenderAgressivo =
+        "sc.exe stop MDCoreSvc; sc.exe stop WinDefend; sc.exe stop WdNisSvc; Start-Sleep -Seconds 5;reg add HKLM\\SYSTEM\\CurrentControlSet\\Services\\WinDefend /v Start /t REG_DWORD /d 4 /f;reg add HKLM\\SYSTEM\\CurrentControlSet\\Services\\WdNisSvc /v Start /t REG_DWORD /d 4 /f;reg add HKLM\\SYSTEM\\CurrentControlSet\\Services\\MDCoreSvc /v Start /t REG_DWORD /d 4 /f;reg add HKLM\\SYSTEM\\CurrentControlSet\\Services\\WdNisDrv /v Start /t REG_DWORD /d 4 /f;reg add HKLM\\SYSTEM\\CurrentControlSet\\Services\\WdBoot /v Start /t REG_DWORD /d 4 /f;reg add HKLM\\SYSTEM\\CurrentControlSet\\Services\\WdFilter /v Start /t REG_DWORD /d 4 /f";
+
+    /// <summary>Reversão: valores Start de fábrica (WinDefend=2; WdNisSvc/MDCoreSvc/WdNisDrv=3; WdBoot/WdFilter=0).</summary>
+    public const string ScriptDefenderRestaurar =
+        "reg add HKLM\\SYSTEM\\CurrentControlSet\\Services\\WinDefend /v Start /t REG_DWORD /d 2 /f;reg add HKLM\\SYSTEM\\CurrentControlSet\\Services\\WdNisSvc /v Start /t REG_DWORD /d 3 /f;reg add HKLM\\SYSTEM\\CurrentControlSet\\Services\\MDCoreSvc /v Start /t REG_DWORD /d 3 /f;reg add HKLM\\SYSTEM\\CurrentControlSet\\Services\\WdNisDrv /v Start /t REG_DWORD /d 3 /f;reg add HKLM\\SYSTEM\\CurrentControlSet\\Services\\WdBoot /v Start /t REG_DWORD /d 0 /f;reg add HKLM\\SYSTEM\\CurrentControlSet\\Services\\WdFilter /v Start /t REG_DWORD /d 0 /f";
+
+    public static ResultadoOtimizacaoSistema DesativarDefenderAgressivo()
+    {
+        try
+        {
+            RodarPowerShell(ScriptDefenderAgressivo);
+            return new(true, "Defender modo agressivo do original aplicado (serviços parados e Start=4). Requer reinício para efeito completo; reversível por 'Restaurar Defender agressivo'.");
+        }
+        catch (Exception ex) { return new(false, ex.Message); }
+    }
+
+    public static ResultadoOtimizacaoSistema RestaurarDefenderAgressivo()
+    {
+        try
+        {
+            RodarPowerShell(ScriptDefenderRestaurar);
+            return new(true, "Serviços do Defender restaurados (Start de fábrica).");
+        }
+        catch (Exception ex) { return new(false, ex.Message); }
+    }
+
+    /// <summary>Add-MpPreference -ExclusionPath/-ExclusionProcess (comando literal do original).</summary>
+    public static ResultadoOtimizacaoSistema AdicionarExclusaoDefender(string caminho, bool processo = false)
+    {
+        if (string.IsNullOrWhiteSpace(caminho) || caminho.IndexOfAny(new[] { '\'', '"', '\n', '\r' }) >= 0)
+            return new(false, "Caminho inválido.");
+        try
+        {
+            RodarPowerShell($"Add-MpPreference -{(processo ? "ExclusionProcess" : "ExclusionPath")} '{caminho}'");
+            return new(true, $"Exclusão do Defender adicionada: {caminho}.");
+        }
+        catch (Exception ex) { return new(false, ex.Message); }
+    }
+
+    /// <summary>Reversão da exclusão do Defender: Remove-MpPreference (mesmo caminho).</summary>
+    public static ResultadoOtimizacaoSistema RemoverExclusaoDefender(string caminho, bool processo = false)
+    {
+        if (string.IsNullOrWhiteSpace(caminho) || caminho.IndexOfAny(new[] { '\'', '"', '\n', '\r' }) >= 0)
+            return new(false, "Caminho inválido.");
+        try
+        {
+            RodarPowerShell($"Remove-MpPreference -{(processo ? "ExclusionProcess" : "ExclusionPath")} '{caminho}'");
+            return new(true, $"Exclusão do Defender removida: {caminho}.");
+        }
+        catch (Exception ex) { return new(false, ex.Message); }
+    }
+
     static string RodarPowerShell(string comando)
     {
         try

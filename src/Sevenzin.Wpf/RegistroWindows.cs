@@ -11,7 +11,12 @@ namespace Sevenzin.Wpf;
 /// </summary>
 public sealed class RegistroWindows : IRegistro
 {
-    static RegistryKey Raiz(Colmeia h) => h == Colmeia.UsuarioAtual ? Registry.CurrentUser : Registry.LocalMachine;
+    static RegistryKey Raiz(Colmeia h) => h switch
+    {
+        Colmeia.UsuarioAtual => Registry.CurrentUser,
+        Colmeia.Usuarios => Registry.Users,
+        _ => Registry.LocalMachine,
+    };
 
     public int? LerDword(Colmeia h, string caminho, string nome)
     {
@@ -54,6 +59,30 @@ public sealed class RegistroWindows : IRegistro
             using var k = Raiz(h).CreateSubKey(caminho, writable: true)
                 ?? throw new UnauthorizedAccessException($"Não foi possível abrir '{caminho}' para gravação.");
             k.SetValue(nome, valor, RegistryValueKind.String);
+        }
+        catch (SecurityException ex)
+        {
+            throw new UnauthorizedAccessException($"Chave protegida pelo sistema ({caminho}): {ex.Message}", ex);
+        }
+    }
+
+    public byte[]? LerBinario(Colmeia h, string caminho, string nome)
+    {
+        try
+        {
+            using var k = Raiz(h).OpenSubKey(caminho);
+            return k?.GetValue(nome) is byte[] v ? v : null;
+        }
+        catch { return null; }
+    }
+
+    public void EscreverBinario(Colmeia h, string caminho, string nome, byte[] valor)
+    {
+        try
+        {
+            using var k = Raiz(h).CreateSubKey(caminho, writable: true)
+                ?? throw new UnauthorizedAccessException($"Não foi possível abrir '{caminho}' para gravação.");
+            k.SetValue(nome, valor, RegistryValueKind.Binary);
         }
         catch (SecurityException ex)
         {

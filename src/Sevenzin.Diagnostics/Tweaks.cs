@@ -2,12 +2,13 @@ using System.Text.Json;
 
 namespace Sevenzin.Diagnostics;
 
-/// <summary>Colmeia do registro usada por um tweak. HKCU não exige administrador; HKLM exige.</summary>
-public enum Colmeia { UsuarioAtual, MaquinaLocal }
+/// <summary>Colmeia do registro usada por um tweak. HKCU não exige administrador; HKLM e HKEY_USERS exigem.</summary>
+public enum Colmeia { UsuarioAtual, MaquinaLocal, Usuarios }
 
 /// <summary>Tipo do valor escrito no registro. Dword é o padrão; String existe porque o original
-/// gravava REG_SZ em chaves como `Control Panel\Mouse` (fidelidade ao que foi confirmado).</summary>
-public enum TipoValor { Dword, String }
+/// gravava REG_SZ em chaves como `Control Panel\Mouse` (fidelidade ao que foi confirmado);
+/// Binary cobre REG_BINARY (mitigações/estado binário do original).</summary>
+public enum TipoValor { Dword, String, Binary }
 
 /// <summary>Acesso ao registro atrás de interface, para o motor ser testável sem tocar no registro real.</summary>
 public interface IRegistro
@@ -17,16 +18,20 @@ public interface IRegistro
     string? LerString(Colmeia h, string caminho, string nome);
     void EscreverString(Colmeia h, string caminho, string nome, string valor);
     void ApagarValor(Colmeia h, string caminho, string nome);
+    // Default: implementações antigas (fakes de teste) continuam compilando; o registro real implementa.
+    byte[]? LerBinario(Colmeia h, string caminho, string nome) => null;
+    void EscreverBinario(Colmeia h, string caminho, string nome, byte[] valor) => throw new NotSupportedException("REG_BINARY não suportado por este registro.");
 }
 
 /// <summary>Um ajuste reversível: um valor de registro com o valor "otimizado" e metadados de risco.
 /// <paramref name="ExigeConfirmacao"/> = item de risco alto: a UI pede confirmação explícita antes de aplicar.
-/// <paramref name="Tipo"/>/<paramref name="ValorTexto"/> definem o valor escrito (DWORD ou string).</summary>
+/// <paramref name="Tipo"/>/<paramref name="ValorTexto"/>/<paramref name="ValorBinario"/> definem o valor escrito
+/// (DWORD, string ou REG_BINARY).</summary>
 public sealed record Tweak(
     string Id, string Nome, string Descricao, string Categoria,
     Colmeia Colmeia, string Caminho, string NomeValor, int ValorOtimizado,
     string Risco, bool ExigeAdmin, bool ExigeConfirmacao = false,
-    TipoValor Tipo = TipoValor.Dword, string ValorTexto = "");
+    TipoValor Tipo = TipoValor.Dword, string ValorTexto = "", byte[]? ValorBinario = null);
 
 public sealed record ResultadoTweak(string Id, int? ValorAnterior, int ValorNovo);
 
@@ -35,8 +40,8 @@ public sealed record ResultadoTweak(string Id, int? ValorAnterior, int ValorNovo
 /// em 12/11/2026 — ver docs/revisao_ajustes.md. Toda alteração permanece reversível e auditada.</summary>
 public sealed class MotorTweaks
 {
-    /// <summary>Valor anterior de um tweak (DWORD ou string), para desfazer restaurar exatamente.</summary>
-    public sealed record ValorAnterior(bool EraString, int? Dword, string? Texto);
+    /// <summary>Valor anterior de um tweak (DWORD, string ou binário/base64), para desfazer restaurar exatamente.</summary>
+    public sealed record ValorAnterior(bool EraString, int? Dword, string? Texto, bool EraBinario = false);
 
     readonly IRegistro _reg;
     readonly string _arqBackup;
@@ -54,32 +59,47 @@ public sealed class MotorTweaks
     }
 
     /// <summary>Valor atual do tweak, como texto (para prévia/auditoria), ou null quando a chave não existe.</summary>
-    string? ValorAtual(Tweak t) =>
-        t.Tipo == TipoValor.String ? _reg.LerString(t.Colmeia, t.Caminho, t.NomeValor) : _reg.LerDword(t.Colmeia, t.Caminho, t.NomeValor)?.ToString();
+    string? ValorAtual(Tweak t) => t.Tipo switch
+    {
+        TipoValor.String => _reg.LerString(t.Colmeia, t.Caminho, t.NomeValor),
+        TipoValor.Binary => _reg.LerBinario(t.Colmeia, t.Caminho, t.NomeValor) is { } b ? Convert.ToBase64String(b) : null,
+        _ => _reg.LerDword(t.Colmeia, t.Caminho, t.NomeValor)?.ToString(),
+    };
 
     /// <summary>Valor "otimizado" do tweak, como texto.</summary>
-    static string ValorAlvo(Tweak t) => t.Tipo == TipoValor.String ? t.ValorTexto : t.ValorOtimizado.ToString();
+    static string ValorAlvo(Tweak t) => t.Tipo switch
+    {
+        TipoValor.String => t.ValorTexto,
+        TipoValor.Binary => Convert.ToBase64String(t.ValorBinario ?? Array.Empty<byte>()),
+        _ => t.ValorOtimizado.ToString(),
+    };
 
     /// <summary>Estado atual: aplicado (valor igual ao otimizado) ou não.</summary>
-    public bool Aplicado(Tweak t) =>
-        t.Tipo == TipoValor.String
-            ? _reg.LerString(t.Colmeia, t.Caminho, t.NomeValor) == t.ValorTexto
-            : _reg.LerDword(t.Colmeia, t.Caminho, t.NomeValor) == t.ValorOtimizado;
+    public bool Aplicado(Tweak t) => t.Tipo switch
+    {
+        TipoValor.String => _reg.LerString(t.Colmeia, t.Caminho, t.NomeValor) == t.ValorTexto,
+        TipoValor.Binary => _reg.LerBinario(t.Colmeia, t.Caminho, t.NomeValor) is { } b && b.AsSpan().SequenceEqual(t.ValorBinario ?? Array.Empty<byte>()),
+        _ => _reg.LerDword(t.Colmeia, t.Caminho, t.NomeValor) == t.ValorOtimizado,
+    };
 
     /// <summary>Prévia textual do que a aplicação muda (§21.7 "o que será alterado").</summary>
     public string Previa(Tweak t)
     {
         var atual = ValorAtual(t);
-        var hive = t.Colmeia == Colmeia.UsuarioAtual ? "HKCU" : "HKLM";
+        var hive = t.Colmeia switch { Colmeia.UsuarioAtual => "HKCU", Colmeia.Usuarios => "HKU", _ => "HKLM" };
         return $"{t.Nome}\n\n{hive}\\{t.Caminho}\\{t.NomeValor}\n  de: {(atual ?? "(não definido)")}\n  para: {ValorAlvo(t)}\n\nRisco: {t.Risco}. Reversível (o estado anterior é salvo).";
     }
 
     public ResultadoTweak Aplicar(Tweak t)
     {
-        var anterior = t.Tipo == TipoValor.String
-            ? new ValorAnterior(true, null, _reg.LerString(t.Colmeia, t.Caminho, t.NomeValor))
-            : new ValorAnterior(false, _reg.LerDword(t.Colmeia, t.Caminho, t.NomeValor), null);
+        var anterior = t.Tipo switch
+        {
+            TipoValor.String => new ValorAnterior(true, null, _reg.LerString(t.Colmeia, t.Caminho, t.NomeValor)),
+            TipoValor.Binary => new ValorAnterior(false, null, _reg.LerBinario(t.Colmeia, t.Caminho, t.NomeValor) is { } b ? Convert.ToBase64String(b) : null, true),
+            _ => new ValorAnterior(false, _reg.LerDword(t.Colmeia, t.Caminho, t.NomeValor), null),
+        };
         if (t.Tipo == TipoValor.String) _reg.EscreverString(t.Colmeia, t.Caminho, t.NomeValor, t.ValorTexto);
+        else if (t.Tipo == TipoValor.Binary) _reg.EscreverBinario(t.Colmeia, t.Caminho, t.NomeValor, t.ValorBinario ?? Array.Empty<byte>());
         else _reg.EscreverDword(t.Colmeia, t.Caminho, t.NomeValor, t.ValorOtimizado);
         // Registra o backup SÓ DEPOIS da gravação ter sucesso: um tweak cuja escrita falhou
         // (ex.: chave protegida) não deve gerar um "Desfazer" fantasma.
@@ -108,9 +128,11 @@ public sealed class MotorTweaks
     {
         if (_backup.TryGetValue(t.Id, out var salvo))
         {
-            bool backupDiferenteDoOtimizado = salvo.EraString
-                ? salvo.Texto != t.ValorTexto
-                : salvo.Dword != t.ValorOtimizado;
+            bool backupDiferenteDoOtimizado = salvo.EraBinario
+                ? salvo.Texto != Convert.ToBase64String(t.ValorBinario ?? Array.Empty<byte>())
+                : salvo.EraString
+                    ? salvo.Texto != t.ValorTexto
+                    : salvo.Dword != t.ValorOtimizado;
             if (backupDiferenteDoOtimizado)
                 return Desfazer(t);
         }
@@ -123,6 +145,8 @@ public sealed class MotorTweaks
         {
             if (t.Tipo == TipoValor.String)
                 _reg.EscreverString(t.Colmeia, t.Caminho, t.NomeValor, t.ValorTexto == "0" ? "1" : "0");
+            else if (t.Tipo == TipoValor.Binary)
+                _reg.ApagarValor(t.Colmeia, t.Caminho, t.NomeValor);
             else
                 _reg.EscreverDword(t.Colmeia, t.Caminho, t.NomeValor, t.ValorOtimizado == 0 ? 1 : 0);
         }
@@ -135,7 +159,12 @@ public sealed class MotorTweaks
 
     void AplicarValorAnterior(Tweak t, ValorAnterior anterior)
     {
-        if (anterior.EraString)
+        if (anterior.EraBinario)
+        {
+            if (anterior.Texto is null) _reg.ApagarValor(t.Colmeia, t.Caminho, t.NomeValor);
+            else _reg.EscreverBinario(t.Colmeia, t.Caminho, t.NomeValor, Convert.FromBase64String(anterior.Texto));
+        }
+        else if (anterior.EraString)
         {
             if (anterior.Texto is null) _reg.ApagarValor(t.Colmeia, t.Caminho, t.NomeValor);
             else _reg.EscreverString(t.Colmeia, t.Caminho, t.NomeValor, anterior.Texto);
@@ -150,6 +179,7 @@ public sealed class MotorTweaks
     /// <summary>Padrão nativo do Windows para desativar cada ajuste quando não há backup anterior salvo.</summary>
     public static ValorAnterior PadraoDesativadoWindows(Tweak t)
     {
+        if (t.Tipo == TipoValor.Binary) return new ValorAnterior(false, null, null, true);
         if (t.Tipo == TipoValor.String)
         {
             string? txt = t.Id switch
@@ -214,7 +244,8 @@ public sealed class MotorTweaks
     void Auditar(string acao, Tweak t, ValorAnterior anterior) =>
         File.AppendAllText(_arqAuditoria, $"{DateTime.UtcNow:o}\t{acao}\t{t.Id}\t{ValorAntigoTexto(anterior)}->{ValorAlvo(t)}\n");
 
-    static string ValorAntigoTexto(ValorAnterior a) => a.EraString ? a.Texto ?? "-" : a.Dword?.ToString() ?? "-";
+    static string ValorAntigoTexto(ValorAnterior a) =>
+        a.EraBinario ? (a.Texto ?? "-") : a.EraString ? (a.Texto ?? "-") : (a.Dword?.ToString() ?? "-");
 }
 
 /// <summary>Catálogo de tweaks reversíveis, derivado do original (04_funcionalidades.md §3 + catalogo-otimizacoes.md).
@@ -442,5 +473,5 @@ public static class CatalogoTweaks
             Colmeia.MaquinaLocal, @"SYSTEM\CurrentControlSet\Control\Power\PowerThrottling", "PowerThrottlingOff", 1, "Médio — mais consumo e calor; em notebook, menos bateria; meça A/B", true),
         new Tweak("apps-segundo-plano-off", "Desligar apps da Microsoft Store em segundo plano", "GlobalUserDisabled=1: apps da Microsoft Store deixam de rodar e atualizar sozinhos em segundo plano. Programas comuns (.exe) não são afetados.", "Desempenho",
             Colmeia.UsuarioAtual, @"Software\Microsoft\Windows\CurrentVersion\BackgroundAccessApplications", "GlobalUserDisabled", 1, "Baixo — apps da Store não atualizam nem notificam em segundo plano", false),
-    }.Concat(TweaksHonest.Todos).ToArray();
+    }.Concat(TweaksHonest.Todos).Concat(TweaksOriginaisRestantes.Todos).ToArray();
 }

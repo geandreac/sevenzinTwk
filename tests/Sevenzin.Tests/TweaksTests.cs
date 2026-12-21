@@ -39,7 +39,7 @@ public class TweaksTests
         foreach (var esperado in new[] { "uac-off", "defender-rt-off", "defender-antispyware-off", "smartscreen-off", "hvci-off", "mitigacoes-off", "wu-pausar" })
             Assert.Contains(seguranca, t => t.Id.Equals(esperado, StringComparison.OrdinalIgnoreCase));
         // Admin exigido exatamente para os ajustes de máquina (HKLM); HKCU nunca pede admin.
-        Assert.All(CatalogoTweaks.Todos, t => Assert.Equal(t.Colmeia == Colmeia.MaquinaLocal, t.ExigeAdmin));
+        Assert.All(CatalogoTweaks.Todos, t => Assert.Equal(t.Colmeia != Colmeia.UsuarioAtual, t.ExigeAdmin));
         Assert.Contains(CatalogoTweaks.Todos, t => t.Colmeia == Colmeia.UsuarioAtual); // há HKCU sem admin
         Assert.Contains(CatalogoTweaks.Todos, t => t.Colmeia == Colmeia.MaquinaLocal); // há HKLM de máquina
     }
