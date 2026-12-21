@@ -64,3 +64,26 @@ em `TweaksOriginaisRestantes.cs` → total **114** (catálogo **84 + 218 + 114 =
 Contagem do honest (400 chaves únicas extraídas, que sumarizam o loop em 1 chave-raiz): ① **377** (330 diretos +
 2 IFEO + 41 GPU em `GpuDriverTweaks` + 4 write-cache em `CacheEscrita`) · ③ **23** dinâmicos sem literal ·
 ② 0 · pendente 0.
+
+
+## 5. Honest 2.0 — grupos por script/serviço fora do ledger de SetValue (21/12/2026)
+
+O levantamento de `SetValue` (400 chaves) não incluía os grupos que o original aplica por helpers,
+`sc.exe`, `schtasks`/Schedule.Service e PowerShell. Recuperados do descompilado e implementados embutidos:
+
+- **Serviços** (`ServicosOriginais.cs`): 49 serviços + tarefa UCPD velocity; backup JSON do Start e restauração.
+- **Tarefas agendadas** (`TarefasAgendadasOriginais.cs`): 71 tarefas; script COM Schedule.Service com snapshot
+  `SchedTasks.snap` na mesma chave HKCU do original; desativar/restaurar.
+- **Debloat** (`DebloatAppxOriginal.cs`): 44 apps Appx (Id/nome/StoreId) via PowerShell oculto, sem MinSudo.
+- **Windows Defender** (`DefenderOriginal.cs`): Modo Seguro (11 escritas), Modo Agressivo (40 escritas + 16
+  serviços Start=4 + 6 serviços parados + 5 tarefas + IFEO SmartScreen + persistência) e Restauração (43
+  escritas + 15 serviços + 5 tarefas + Set-MpPreference 1/2).
+- **USB Power** (`UsbPowerOriginal.cs`): 5 valores por dispositivo USB (`Enum\USB`), backup/restauração.
+- **Win32 priority** (`Win32PrioridadeOriginal.cs`): 5 presets (0x1A, 0x2A, 0x26, 0x28, 0x0FFFF311), usando
+  `MotorTweaks` (0x1A/0x26 reutilizam `priority-separation-26`/`priority-separation` do catálogo).
+- **Processos auxiliares ocultos** (`ProcessoOculto.cs`): `sc`, `schtasks`, `taskkill` e PowerShell sempre com
+  `CreateNoWindow` + `WindowStyle.Hidden`.
+- **Testes:** `OriginaisAvancadosTests` (6) → **395/395**; `dotnet build` 0/0.
+- **Pendências registradas:** MSI/IRQ por dispositivo (original ativa MSI + DevicePriority/DevicePolicy/
+  AssignmentSetOverride; `MsiIrq.cs` segue só leitura), revisão do Game Mode automático e validação em máquina
+  real (Windows 10/11, Intel/AMD/NVIDIA). Detalhes em [`honest2_implementacao.md`](honest2_implementacao.md).

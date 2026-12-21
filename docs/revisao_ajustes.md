@@ -812,3 +812,23 @@ teste atualizado (6 processos × 2) → 385/385.
   rede/MMAgent/Defender continuam abaixo.
 - **Testes:** `GruposAjustesTests` (4: cobertura 416→40 e redução ≥90%; sem chaves repetidas por grupo e presets
   separados; aplicar/desfazer grupo em lote; bloqueio parcial) → **389/389**; `dotnet build` 0/0.
+
+
+## §24. Honest 2.0 — grupos por script/serviço do original embutidos (21/12/2026)
+
+Ordem do dono: implementar o Honest original por completo até 31/12/2026, com tudo dentro do app.
+Recuperados do descompilado (helpers/COM/`sc.exe`/`schtasks`, fora do ledger de `SetValue`) e implementados:
+
+- `ServicosOriginais` (49 serviços + UCPD velocity; backup JSON + restaurar).
+- `TarefasAgendadasOriginais` (71 tarefas; Schedule.Service COM + snapshot em HKCU; desativar/restaurar).
+- `DebloatAppxOriginal` (44 apps Appx; PowerShell oculto; sem MinSudo/Dropbox).
+- `DefenderOriginal` (Seguro 11 escritas; Agressivo 40 + 16 serviços Start=4 + 6 parados + 5 tarefas + IFEO +
+  persistência; Restauração 43 + 15 serviços + 5 tarefas + Set-MpPreference).
+- `UsbPowerOriginal` (5 valores por dispositivo USB com backup JSON/restauração).
+- `Win32PrioridadeOriginal` (5 presets 0x1A/0x2A/0x26/0x28/0x0FFFF311 via MotorTweaks).
+- `ProcessoOculto` (sc/schtasks/taskkill/PowerShell sempre ocultos).
+- UI: cartão "Honest 2.0 — avançado do original (embutido)" em `AjustesView` com confirmação, elevação,
+  status real e restauração.
+- Testes: `OriginaisAvancadosTests` (6) → **395/395**; build 0/0.
+- Pendências para 31/12: MSI/IRQ por dispositivo, revisão do Game Mode automático e validação real em
+  Windows 10/11 (Intel/AMD/NVIDIA) — ver [`honest2_implementacao.md`](honest2_implementacao.md).

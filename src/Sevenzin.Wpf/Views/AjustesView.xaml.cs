@@ -71,7 +71,237 @@ public partial class AjustesView : UserControl
         Lista.Children.Add(CartaoRedeAvancada());
         Lista.Children.Add(new TextBlock { Text = "Defender: privacidade (Set-MpPreference)", Style = SectionStyle });
         Lista.Children.Add(CartaoDefenderPrivacidade());
+        // Honest 2.0: grupos do original que rodam por scripts/serviços (embutidos no app; processos auxiliares ocultos).
+        Lista.Children.Add(new TextBlock { Text = "Honest 2.0 — avançado do original (embutido)", Style = SectionStyle });
+        Lista.Children.Add(CartaoAvancadoOriginal());
         AtualizarContador();
+    }
+
+    Border CartaoAvancadoOriginal()
+    {
+        var sp = new StackPanel();
+        sp.Children.Add(new TextBlock
+        {
+            Text = "Operações que o Honest original aplicava por scripts/serviços e que agora ficam embutidas no app (processos auxiliares ocultos, sem baixar programas externos). Exigem administrador; aplicar pede confirmação.",
+            Foreground = Muted, FontSize = 12, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 8, 0, 6),
+        });
+
+        sp.Children.Add(LinhaAvancadaOriginal(
+            "Serviços do original (49)",
+            "Desativa 49 serviços não essenciais (sc config start= disabled) e a tarefa UCPD velocity; salva o Start atual em JSON local para restaurar.",
+            () => "Estado: " + (ServicosOriginais.Aplicado() ? "aplicado (serviços da amostra com Start=4)" : "não aplicado"),
+            new (string, Func<ResultadoOtimizacaoSistema>, string?, MessageBoxImage)[]
+            {
+                ("Aplicar", () => ServicosOriginais.Aplicar(),
+                 "Aplicar o grupo Serviços do original?\n\n• 49 serviços existentes serão configurados como desativados (sc config start= disabled)\n• A tarefa agendada 'UCPD velocity' será desativada\n• O Start atual de cada serviço fica salvo para restauração\n\nExige administrador. Reversível por 'Restaurar'.", MessageBoxImage.Warning),
+                ("Restaurar", () => ServicosOriginais.Restaurar(), null, MessageBoxImage.Information),
+            }));
+
+        sp.Children.Add(LinhaAvancadaOriginal(
+            "Tarefas agendadas do original (71)",
+            "Desativa 71 tarefas do Task Scheduler via Schedule.Service (PowerShell oculto) e guarda as que estavam ativas para restaurar.",
+            () => "Estado: " + (TarefasAgendadasOriginais.Aplicado() ? "aplicado (71 tarefas desativadas com snapshot)" : "não aplicado"),
+            new (string, Func<ResultadoOtimizacaoSistema>, string?, MessageBoxImage)[]
+            {
+                ("Desativar 71 tarefas", () => TarefasAgendadasOriginais.Aplicar(),
+                 "Desativar as 71 tarefas agendadas do original?\n\n• Tarefas de telemetria, manutenção e diagnóstico do Task Scheduler serão desativadas\n• As que estavam ativas antes ficam salvas no snapshot para restauração\n\nExige administrador. Reversível por 'Restaurar'.", MessageBoxImage.Warning),
+                ("Restaurar", () => TarefasAgendadasOriginais.Restaurar(), null, MessageBoxImage.Information),
+            }));
+
+        sp.Children.Add(LinhaAvancadaOriginal(
+            "Debloat de apps do original (44)",
+            "Remove 44 apps pré-instalados (pacotes provisionados e de todos os usuários) via PowerShell oculto. Não usa MinSudo nem baixa programas externos.",
+            () => "Ação irreversível: apps removidos podem ser reinstalados pela Microsoft Store.",
+            new (string, Func<ResultadoOtimizacaoSistema>, string?, MessageBoxImage)[]
+            {
+                ("Desinstalar 44 apps", () => DebloatAppxOriginal.Executar(),
+                 "Remover os 44 apps pré-instalados do original?\n\n• Remove pacotes provisionados e instalados de todos os usuários (Bing, Copilot, Cortana, Office UWP, Teams, Spotify, Disney+ etc.)\n• Não é possível restaurar automaticamente (dá para reinstalar pela Microsoft Store)\n\nExige administrador.", MessageBoxImage.Warning),
+            }));
+
+        sp.Children.Add(LinhaAvancadaOriginal(
+            "Windows Defender completo (original)",
+            "Modo Seguro (11 valores de política), Modo Agressivo (políticas, 16 serviços Start=4, tarefas, SmartScreen e persistência) e Restauração completa ao padrão do Windows.",
+            () => { var (ap, modo) = DefenderOriginal.Estado(); return "Estado: " + (ap ? $"aplicado ({modo})" : "não aplicado"); },
+            new (string, Func<ResultadoOtimizacaoSistema>, string?, MessageBoxImage)[]
+            {
+                ("Modo seguro", () => DefenderOriginal.AplicarSeguro(),
+                 "Aplicar o Win Defender (Seguro) do original?\n\n• 11 valores de política/reputação (relatórios, amostras, SmartScreen de instalação, systray, autologgers)\n• Não desliga serviços do Defender\n\nExige administrador. Reversível por 'Restaurar'.", MessageBoxImage.Warning),
+                ("Modo agressivo", () => DefenderOriginal.AplicarAgressivo(),
+                 "Aplicar o Win Defender (Agressivo) do original?\n\n• DESLIGA o Defender: 16 serviços Start=4, políticas anti-spyware, proteção em tempo real, SmartScreen, IFEO, tarefas e tarefa de persistência no boot\n• CRÍTICO — reduz muito a proteção; reinicie para efeito completo\n\nExige administrador. Reversível por 'Restaurar'.", MessageBoxImage.Warning),
+                ("Restaurar", () => DefenderOriginal.Restaurar(), null, MessageBoxImage.Information),
+            }));
+
+        sp.Children.Add(LinhaAvancadaOriginal(
+            "USB Power Management (original)",
+            "Zera EnhancedPowerManagementEnabled e AllowIdleIrpInD3/EnableSelectiveSuspend/SelectiveSuspendEnabled/SelectiveSuspendOn em cada dispositivo USB, com backup dos valores originais.",
+            () => "Estado: " + (UsbPowerOriginal.Aplicado() ? "aplicado" : "não aplicado"),
+            new (string, Func<ResultadoOtimizacaoSistema>, string?, MessageBoxImage)[]
+            {
+                ("Aplicar", () => UsbPowerOriginal.Aplicar(),
+                 "Aplicar o USB Power do original?\n\n• Zera os valores de gerenciamento de energia dos dispositivos USB em Enum\\USB\n• Impede que periféricos entrem em baixa energia (mais responsivos; consome mais energia)\n• O valor original de cada dispositivo fica salvo para restauração\n\nExige administrador.", MessageBoxImage.Warning),
+                ("Restaurar", () => UsbPowerOriginal.Restaurar(), null, MessageBoxImage.Information),
+            }));
+
+        sp.Children.Add(LinhaWin32Original());
+        return new Border { Style = CardStyle, Padding = new Thickness(18, 4, 18, 4), Margin = new Thickness(0, 0, 0, 24), Child = sp };
+    }
+
+    Border LinhaWin32Original()
+    {
+        var status = new TextBlock { Foreground = Secondary, FontSize = 12, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 3, 0, 0) };
+        void AtualizarStatus()
+        {
+            try
+            {
+                var v = Win32PrioridadeOriginal.LerAtual();
+                status.Text = v is null ? "Estado: valor não definido no registro" : $"Estado: 0x{v.Value:X} ({v.Value})";
+            }
+            catch (Exception ex) { status.Text = ex.Message; }
+        }
+        AtualizarStatus();
+
+        var left = new StackPanel { Margin = new Thickness(0, 0, 16, 0) };
+        left.Children.Add(new TextBlock { Text = "Win32 priority — 5 presets do original", FontSize = 14, FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap });
+        left.Children.Add(new TextBlock
+        {
+            Text = "Win32PrioritySeparation: 0x1A (26), 0x2A (42), 0x26 (38), 0x28 (40) e 0xFFFF311. Exige administrador; cada preset salva o valor anterior (reversível).",
+            Foreground = Muted, FontSize = 12, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 3, 0, 0),
+        });
+        left.Children.Add(status);
+
+        var botoes = new WrapPanel { VerticalAlignment = VerticalAlignment.Center, MaxWidth = 330 };
+        foreach (var preset in Win32PrioridadeOriginal.Presets)
+        {
+            var p = preset;
+            var b = new Button
+            {
+                Style = (Style)Application.Current.Resources["SecondaryButton"], Content = p.Rotulo,
+                Padding = new Thickness(10, 6, 10, 6), Margin = new Thickness(0, 0, 8, 6),
+            };
+            System.Windows.Automation.AutomationProperties.SetName(b, $"Win32 priority preset {p.Rotulo}");
+            b.Click += async (_, _) =>
+            {
+                if (!Elevacao.EhAdmin())
+                {
+                    if (MessageBox.Show("Alterar Win32PrioritySeparation exige administrador.\n\nReabrir o SevenzinTwks como administrador?",
+                            "Elevação", MessageBoxButton.OKCancel, MessageBoxImage.Information) == MessageBoxResult.OK)
+                        Elevacao.ReabrirComoAdmin();
+                    return;
+                }
+                var tw = Win32PrioridadeOriginal.ObterTweak(p);
+                if (MessageBox.Show($"Definir Win32PrioritySeparation = 0x{p.Valor:X} (preset {p.Rotulo})?\n\nReversível: o valor anterior fica salvo. Requer reinício para efeito completo.",
+                        $"Confirmação — Win32 priority {p.Rotulo}", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
+                b.IsEnabled = false;
+                RecuperacaoFalhaStore.Padrao.DefinirOperacaoEmCurso($"Win32 priority {p.Rotulo}");
+                try
+                {
+                    await Task.Run(() => _motor.Aplicar(tw));
+                    foreach (var gv in _grupos)
+                        if (gv.Tweaks.Any(t => t.Id == tw.Id)) AtualizarGrupo(gv);
+                    AtualizarContador();
+                    AtualizarStatus();
+                    var ok = _motor.Aplicado(tw);
+                    NotificacoesStore.Padrao.Adicionar("Ajustes", $"Win32 priority {p.Rotulo}", ok ? "Preset aplicado." : "Não confirmado no registro.");
+                    Toasts.Mostrar(this, ok ? TipoToast.Sucesso : TipoToast.Aviso, $"Win32 priority {p.Rotulo}",
+                        ok ? $"Win32PrioritySeparation = 0x{p.Valor:X}." : "Não foi possível confirmar o valor no registro.");
+                }
+                catch (Exception ex)
+                {
+                    AtualizarStatus();
+                    Toasts.Mostrar(this, TipoToast.Erro, $"Win32 priority {p.Rotulo}", ex.Message);
+                }
+                finally
+                {
+                    RecuperacaoFalhaStore.Padrao.DefinirOperacaoEmCurso(null);
+                    b.IsEnabled = true;
+                }
+            };
+            botoes.Children.Add(b);
+        }
+
+        var linha = new Grid { Margin = new Thickness(0, 8, 0, 8) };
+        linha.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+        linha.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+        Grid.SetColumn(left, 0);
+        Grid.SetColumn(botoes, 1);
+        linha.Children.Add(left);
+        linha.Children.Add(botoes);
+        return new Border
+        {
+            Child = linha, BorderBrush = (Brush)Application.Current.Resources["BorderDefaultBrush"],
+            BorderThickness = new Thickness(0, 1, 0, 0), Padding = new Thickness(0, 4, 0, 4),
+        };
+    }
+
+    Border LinhaAvancadaOriginal(string titulo, string descricao, Func<string> estado,
+        params (string Rotulo, Func<ResultadoOtimizacaoSistema> Acao, string? Confirmacao, MessageBoxImage Icone)[] acoes)
+    {
+        var status = new TextBlock { Foreground = Secondary, FontSize = 12, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 3, 0, 0) };
+        void AtualizarStatus() { try { status.Text = estado(); } catch (Exception ex) { status.Text = ex.Message; } }
+        AtualizarStatus();
+
+        var left = new StackPanel { Margin = new Thickness(0, 0, 16, 0) };
+        left.Children.Add(new TextBlock { Text = titulo, FontSize = 14, FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap });
+        left.Children.Add(new TextBlock { Text = descricao, Foreground = Muted, FontSize = 12, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 3, 0, 0) });
+        left.Children.Add(status);
+
+        var botoes = new WrapPanel { VerticalAlignment = VerticalAlignment.Center, MaxWidth = 330 };
+        foreach (var (rotulo, acao, confirmacao, icone) in acoes)
+        {
+            var b = new Button
+            {
+                Style = (Style)Application.Current.Resources[confirmacao is not null ? "PrimaryButton" : "SecondaryButton"],
+                Content = rotulo, Padding = new Thickness(12, 7, 12, 7), Margin = new Thickness(0, 0, 8, 6),
+            };
+            System.Windows.Automation.AutomationProperties.SetName(b, $"{rotulo}: {titulo}");
+            b.Click += async (_, _) =>
+            {
+                if (!Elevacao.EhAdmin())
+                {
+                    if (MessageBox.Show($"'{titulo}' exige administrador.\n\nReabrir o SevenzinTwks como administrador?",
+                            "Elevação", MessageBoxButton.OKCancel, MessageBoxImage.Information) == MessageBoxResult.OK)
+                        Elevacao.ReabrirComoAdmin();
+                    return;
+                }
+                if (confirmacao is not null &&
+                    MessageBox.Show(confirmacao, $"Confirmação — {titulo}", MessageBoxButton.YesNo, icone) != MessageBoxResult.Yes)
+                    return;
+                b.IsEnabled = false;
+                RecuperacaoFalhaStore.Padrao.DefinirOperacaoEmCurso($"{titulo}: {rotulo}");
+                try
+                {
+                    var r = await Task.Run(acao);
+                    AtualizarStatus();
+                    NotificacoesStore.Padrao.Adicionar("Ajustes", $"{titulo} — {rotulo}", r.Mensagem);
+                    Toasts.Mostrar(this, r.Ok ? TipoToast.Sucesso : TipoToast.Erro, $"{titulo}: {rotulo}", r.Mensagem);
+                }
+                catch (Exception ex)
+                {
+                    AtualizarStatus();
+                    NotificacoesStore.Padrao.Adicionar("Ajustes", $"{titulo} — {rotulo} (erro)", ex.Message);
+                    Toasts.Mostrar(this, TipoToast.Erro, $"{titulo}: {rotulo}", ex.Message);
+                }
+                finally
+                {
+                    RecuperacaoFalhaStore.Padrao.DefinirOperacaoEmCurso(null);
+                    b.IsEnabled = true;
+                }
+            };
+            botoes.Children.Add(b);
+        }
+
+        var linha = new Grid { Margin = new Thickness(0, 8, 0, 8) };
+        linha.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+        linha.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+        Grid.SetColumn(left, 0);
+        Grid.SetColumn(botoes, 1);
+        linha.Children.Add(left);
+        linha.Children.Add(botoes);
+        return new Border
+        {
+            Child = linha, BorderBrush = (Brush)Application.Current.Resources["BorderDefaultBrush"],
+            BorderThickness = new Thickness(0, 1, 0, 0), Padding = new Thickness(0, 4, 0, 4),
+        };
     }
 
     GrupoVisual MontarGrupo(GrupoAjustes grupo)

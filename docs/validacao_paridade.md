@@ -241,3 +241,12 @@ Ledger completo em [`ledger_original_honest.md`](ledger_original_honest.md).
   `OperacaoGrupo`; cada grupo tem toggle único, "Ver ajustes (N)" com os 416 toggles individuais e confirmação
   resumida de risco/administrador. Busca cobre grupos e itens internos.
 - `GruposAjustesTests` (4) → **`dotnet test` 389/389** · build 0/0 · `CatalogoTweaks.Todos` continua 416.
+
+
+## 16. Honest 2.0 — grupos do original embutidos (21/12/2026)
+
+- Novos módulos: `ServicosOriginais` (49), `TarefasAgendadasOriginais` (71), `DebloatAppxOriginal` (44),
+  `DefenderOriginal` (Seguro/Agressivo/Restaurar), `UsbPowerOriginal`, `Win32PrioridadeOriginal` (5 presets) e
+  `ProcessoOculto` (execução oculta). UI: cartão "Honest 2.0 — avançado do original" em Ajustes.
+- `OriginaisAvancadosTests` (6) → **395/395** · build 0/0.
+- Pendências: MSI/IRQ por dispositivo e validação em máquina real (ver [`honest2_implementacao.md`](honest2_implementacao.md)).
