@@ -37,8 +37,9 @@ volta. O SevenzinTwks trabalha ao contrário:
 
 - **Início:** painel ao vivo de CPU, memória e latência, com gráficos em tempo real, resumo do sistema e um botão
   "Otimizar" que mostra antes a lista exata do que será aplicado.
-- **Ajustes:** 84 otimizações reversíveis, organizadas por tema: desempenho, jogos, GPU, mouse, rede, memória,
-  visual, privacidade, telemetria e segurança. Cada uma liga e desliga com um toque, com prévia, backup e desfazer.
+- **Ajustes:** 416 otimizações reversíveis organizadas em **40 grupos** por tema (visual, desempenho, GPU, jogos,
+  energia, áudio, privacidade, telemetria, segurança, sistema). Cada grupo liga e desliga o conjunto com um toque;
+  os itens individuais ficam em "Ver ajustes", com prévia, backup e desfazer.
 - **Jogos:** perfil por jogo, com prioridade, afinidade de núcleos (P-cores, sem o Core 0, sem SMT, 1º CCD) e modo de
   compatibilidade. Tudo é **temporário**: volta ao normal quando o jogo fecha. Também detecta os jogos instalados na
   Steam e na Epic e diz o quanto o PC está pronto para jogar.

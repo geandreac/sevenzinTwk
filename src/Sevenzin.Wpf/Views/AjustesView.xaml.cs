@@ -19,15 +19,41 @@ public partial class AjustesView : UserControl
     static Style CardStyle => (Style)Application.Current.Resources["Card"];
     static Style SectionStyle => (Style)Application.Current.Resources["SectionLabel"];
 
-    sealed record LinhaRef(Tweak T, Border Chip); // liga o toggle ao seu chip "Aplicado" para atualizar em lugar
+    sealed record LinhaRef(Tweak T, Border Chip, Action? Depois = null); // liga o toggle ao chip "Aplicado" e avisa o grupo pai
+
+    sealed class GrupoVisual
+    {
+        public GrupoAjustes Grupo { get; init; } = null!;
+        public IReadOnlyList<Tweak> Tweaks { get; init; } = Array.Empty<Tweak>();
+        public ToggleButton Switch { get; set; } = null!;
+        public TextBlock Status { get; set; } = null!;
+        public Border Chip { get; set; } = null!;
+        public TextBlock ChipTexto { get; set; } = null!;
+        public StackPanel Detalhes { get; set; } = null!;
+        public Button VerAjustes { get; set; } = null!;
+        public Border Envoltorio { get; set; } = null!;
+        public bool Expandido { get; set; }
+    }
+
+    readonly List<GrupoVisual> _grupos = new();
 
     public AjustesView()
     {
         InitializeComponent();
-        foreach (var grupo in CatalogoTweaks.Todos.GroupBy(t => t.Categoria))
+        // 416 tweaks organizados em 40 grupos (~90% menos itens): cada linha é um grupo com um único
+        // toggle que liga/desliga o conjunto; os itens individuais ficam em "Ver ajustes (N)".
+        foreach (var secao in GruposAjustes.Todos.GroupBy(g => g.Secao))
         {
-            Lista.Children.Add(new TextBlock { Text = grupo.Key, Style = SectionStyle });
-            Lista.Children.Add(Cartao(grupo.Select(t => (LinhaTweak(t), $"{t.Nome} {t.Descricao} {t.Categoria}"))));
+            var linhas = new StackPanel();
+            foreach (var grupo in secao)
+            {
+                var gv = MontarGrupo(grupo);
+                gv.Envoltorio.BorderThickness = new Thickness(0, linhas.Children.Count == 0 ? 0 : 1, 0, 0);
+                _grupos.Add(gv);
+                linhas.Children.Add(gv.Envoltorio);
+            }
+            Lista.Children.Add(new TextBlock { Text = secao.Key, Style = SectionStyle });
+            Lista.Children.Add(new Border { Style = CardStyle, Padding = new Thickness(18, 4, 18, 4), Margin = new Thickness(0, 0, 0, 24), Child = linhas });
         }
         // Rede por adaptador (dinâmica): 5 tweaks por interface, valores do original, reversíveis.
         Lista.Children.Add(new TextBlock { Text = "Rede por adaptador", Style = SectionStyle });
@@ -46,6 +72,244 @@ public partial class AjustesView : UserControl
         Lista.Children.Add(new TextBlock { Text = "Defender: privacidade (Set-MpPreference)", Style = SectionStyle });
         Lista.Children.Add(CartaoDefenderPrivacidade());
         AtualizarContador();
+    }
+
+    GrupoVisual MontarGrupo(GrupoAjustes grupo)
+    {
+        var tweaks = GruposAjustes.TweaksDe(grupo);
+        var gv = new GrupoVisual { Grupo = grupo, Tweaks = tweaks };
+
+        var left = new StackPanel { Margin = new Thickness(0, 0, 16, 0) };
+        left.Children.Add(new TextBlock { Text = grupo.Titulo, FontSize = 14, FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap });
+        left.Children.Add(new TextBlock { Text = grupo.Descricao, Foreground = Muted, FontSize = 12, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 3, 0, 0) });
+
+        var status = new TextBlock { Foreground = Secondary, FontSize = 12, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 3, 0, 0) };
+        left.Children.Add(status);
+        gv.Status = status;
+
+        var chipTexto = new TextBlock { Text = "Aplicado", Foreground = Success, FontSize = 12, VerticalAlignment = VerticalAlignment.Center };
+        var desfazer = new Button
+        {
+            Content = "Desfazer", Style = (Style)Application.Current.Resources["LinkButton"], Foreground = Secondary,
+            Margin = new Thickness(6, 0, 0, 0), Padding = new Thickness(4, 2, 4, 2), VerticalAlignment = VerticalAlignment.Center,
+        };
+        System.Windows.Automation.AutomationProperties.SetName(desfazer, $"Desfazer grupo {grupo.Titulo}");
+        desfazer.Click += (_, _) => DesfazerGrupo(gv);
+        var chipSp = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
+        chipSp.Children.Add(chipTexto);
+        chipSp.Children.Add(desfazer);
+        var chip = new Border { Margin = new Thickness(0, 0, 10, 0), VerticalAlignment = VerticalAlignment.Center, Child = chipSp };
+        gv.Chip = chip;
+        gv.ChipTexto = chipTexto;
+
+        var sw = new ToggleButton { Style = Switch, VerticalAlignment = VerticalAlignment.Center };
+        System.Windows.Automation.AutomationProperties.SetName(sw, $"Ativar grupo {grupo.Titulo}");
+        sw.Tag = gv;
+        sw.Click += GrupoToggle_Click;
+        gv.Switch = sw;
+
+        var direita = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
+        direita.Children.Add(chip);
+        direita.Children.Add(sw);
+
+        var linha = new Grid { Margin = new Thickness(0, 8, 0, 2) };
+        linha.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+        linha.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+        Grid.SetColumn(left, 0);
+        Grid.SetColumn(direita, 1);
+        linha.Children.Add(left);
+        linha.Children.Add(direita);
+
+        var detalhes = new StackPanel { Visibility = Visibility.Collapsed, Margin = new Thickness(0, 0, 0, 6) };
+        gv.Detalhes = detalhes;
+        bool primeiro = true;
+        foreach (var t in tweaks)
+        {
+            detalhes.Children.Add(new Border
+            {
+                Child = LinhaTweak(t, gv),
+                Tag = TextoBuscaTweak(t),
+                BorderBrush = (Brush)Application.Current.Resources["BorderDefaultBrush"],
+                BorderThickness = new Thickness(0, primeiro ? 0 : 1, 0, 0),
+                Padding = new Thickness(0, 0, 0, 0),
+            });
+            primeiro = false;
+        }
+
+        var ver = new Button
+        {
+            Style = (Style)Application.Current.Resources["LinkButton"], Content = $"Ver ajustes ({tweaks.Count})",
+            Foreground = Secondary, HorizontalAlignment = HorizontalAlignment.Left, Padding = new Thickness(0, 4, 0, 2), Margin = new Thickness(0, 4, 0, 0),
+        };
+        System.Windows.Automation.AutomationProperties.SetName(ver, $"Ver ajustes do grupo {grupo.Titulo}");
+        ver.Click += (_, _) =>
+        {
+            gv.Expandido = !gv.Expandido;
+            detalhes.Visibility = gv.Expandido ? Visibility.Visible : Visibility.Collapsed;
+            ver.Content = gv.Expandido ? $"Ocultar ajustes ({tweaks.Count})" : $"Ver ajustes ({tweaks.Count})";
+        };
+        gv.VerAjustes = ver;
+        left.Children.Add(ver);
+
+        var corpo = new StackPanel();
+        corpo.Children.Add(linha);
+        corpo.Children.Add(detalhes);
+        gv.Envoltorio = new Border
+        {
+            Child = corpo, Tag = TextoBuscaGrupo(grupo, tweaks),
+            BorderBrush = (Brush)Application.Current.Resources["BorderDefaultBrush"],
+            BorderThickness = new Thickness(0, 1, 0, 0), Padding = new Thickness(0, 4, 0, 4),
+        };
+
+        AtualizarGrupo(gv);
+        return gv;
+    }
+
+    static string TextoBuscaTweak(Tweak t) => $"{t.Nome} {t.Descricao} {t.Categoria} {t.Id}";
+
+    static string TextoBuscaGrupo(GrupoAjustes g, IReadOnlyList<Tweak> tweaks) =>
+        $"{g.Titulo} {g.Descricao} {g.Secao} " + string.Join(" ", tweaks.Select(TextoBuscaTweak));
+
+    static string NivelRisco(string risco)
+    {
+        var i = risco.IndexOf('—');
+        if (i < 0) i = risco.IndexOf(" - ", StringComparison.Ordinal);
+        return (i > 0 ? risco[..i] : risco).Trim();
+    }
+
+    static string MontarResumoRiscos(IEnumerable<Tweak> itens)
+    {
+        var linhas = itens.Where(t => t.ExigeConfirmacao)
+            .GroupBy(t => (t.Nome, Nivel: NivelRisco(t.Risco)))
+            .Select(g => $"• {g.Key.Nome}{(g.Count() > 1 ? $" (×{g.Count()})" : "")} — {g.Key.Nivel}")
+            .ToList();
+        if (linhas.Count == 0) return "";
+        return linhas.Count <= 8 ? string.Join("\n", linhas)
+            : string.Join("\n", linhas.Take(8)) + $"\n• … e mais {linhas.Count - 8} item(ns) de risco (veja \"Ver ajustes\").";
+    }
+
+    static string DetalheProblemas(ResultadoGrupo r)
+    {
+        var partes = new List<string>();
+        if (r.Bloqueados.Count > 0)
+            partes.Add($"Bloqueados pelo Windows ({r.Bloqueados.Count}): {string.Join(", ", r.Bloqueados.Take(5))}{(r.Bloqueados.Count > 5 ? "…" : "")}");
+        if (r.Erros.Count > 0)
+            partes.Add($"Erros ({r.Erros.Count}): {string.Join("; ", r.Erros.Take(2))}");
+        return partes.Count == 0 ? "" : " " + string.Join(" · ", partes) + ".";
+    }
+
+    void AtualizarGrupo(GrupoVisual gv)
+    {
+        int total = gv.Tweaks.Count;
+        int ativos = gv.Tweaks.Count(_motor.Aplicado);
+        bool todos = ativos == total, algum = ativos > 0;
+        gv.Switch.IsChecked = todos;
+        gv.Status.Text = todos
+            ? $"Todos os {total} ajustes do grupo estão ativos"
+            : algum ? $"Parcial · {ativos} de {total} ajustes ativos"
+            : $"{total} ajustes no grupo · nenhum ativo";
+        gv.Status.Foreground = todos ? Success : Secondary;
+        gv.Chip.Visibility = algum ? Visibility.Visible : Visibility.Collapsed;
+        gv.ChipTexto.Text = todos ? "Aplicado" : "Parcial";
+        gv.ChipTexto.Foreground = todos ? Success : Secondary;
+    }
+
+    void GrupoToggle_Click(object sender, RoutedEventArgs e)
+    {
+        var sw = (ToggleButton)sender;
+        var gv = (GrupoVisual)sw.Tag;
+        // ToggleButton já inverteu IsChecked; decidimos pela leitura real: se estava completo, desfaz tudo.
+        bool estavaCompleto = gv.Tweaks.All(t => _motor.Aplicado(t));
+        if (estavaCompleto)
+        {
+            DesfazerGrupo(gv);
+            return;
+        }
+        AtualizarGrupo(gv); // garante leitura real antes de aplicar
+        var faltam = gv.Tweaks.Where(t => !_motor.Aplicado(t)).ToList();
+        if (faltam.Count == 0) return;
+
+        if (faltam.Any(t => t.ExigeAdmin) && !Elevacao.EhAdmin())
+        {
+            if (MessageBox.Show("Este grupo inclui ajustes de máquina (HKLM) e exige administrador.\n\nReabrir o SevenzinTwks como administrador?",
+                    "Elevação", MessageBoxButton.OKCancel, MessageBoxImage.Information) == MessageBoxResult.OK)
+                Elevacao.ReabrirComoAdmin();
+            return;
+        }
+
+        var riscos = MontarResumoRiscos(faltam);
+        var msg = $"Aplicar o grupo \"{gv.Grupo.Titulo}\"?\n\n{gv.Grupo.Descricao}\n\n• {faltam.Count} de {gv.Tweaks.Count} ajustes serão aplicados agora.";
+        if (riscos.Length > 0)
+            msg += $"\n\nATENÇÃO — itens de risco neste grupo:\n{riscos}\n\nEles pedem confirmação explícita; você pode desfazer depois (o valor anterior fica salvo). Aplicar mesmo assim?";
+        else
+            msg += "\n\nCada ajuste salva o valor anterior e o grupo pode ser desfeito depois. Aplicar?";
+        if (MessageBox.Show(msg, riscos.Length > 0 ? "Confirmação — grupo com itens de risco" : $"Confirmação — {gv.Grupo.Titulo}",
+                MessageBoxButton.YesNo, riscos.Length > 0 ? MessageBoxImage.Warning : MessageBoxImage.Question) != MessageBoxResult.Yes)
+        {
+            AtualizarGrupo(gv);
+            return;
+        }
+
+        ResultadoGrupo r;
+        RecuperacaoFalhaStore.Padrao.DefinirOperacaoEmCurso($"Grupo: {gv.Grupo.Titulo}");
+        try { r = OperacaoGrupo.Aplicar(_motor, faltam); }
+        catch (Exception ex) { r = new(0, Array.Empty<string>(), new[] { ex.Message }); }
+        finally { RecuperacaoFalhaStore.Padrao.DefinirOperacaoEmCurso(null); }
+
+        AtualizarGrupo(gv);
+        AtualizarContador();
+        int ativos = gv.Tweaks.Count(_motor.Aplicado);
+        var detalhe = $"{gv.Grupo.Titulo}: {ativos} de {gv.Tweaks.Count} ajustes ativos." + DetalheProblemas(r);
+        if (r.TudoOk && ativos == gv.Tweaks.Count)
+        {
+            NotificacoesStore.Padrao.Adicionar("Ajustes", $"Grupo '{gv.Grupo.Titulo}' aplicado", detalhe);
+            Toasts.Mostrar(this, TipoToast.Sucesso, "Grupo aplicado", detalhe);
+        }
+        else
+        {
+            NotificacoesStore.Padrao.Adicionar("Ajustes", $"Grupo '{gv.Grupo.Titulo}' aplicado parcialmente", detalhe);
+            Toasts.Mostrar(this, r.Erros.Count > 0 ? TipoToast.Erro : TipoToast.Aviso, "Grupo aplicado parcialmente", detalhe);
+        }
+    }
+
+    void DesfazerGrupo(GrupoVisual gv)
+    {
+        var alvos = gv.Tweaks.Where(t => _motor.Aplicado(t) || _motor.TemBackup(t.Id)).ToList();
+        if (alvos.Count == 0)
+        {
+            AtualizarGrupo(gv);
+            AtualizarContador();
+            return;
+        }
+        if (alvos.Any(t => t.ExigeAdmin) && !Elevacao.EhAdmin())
+        {
+            AtualizarGrupo(gv); // devolve o toggle ao estado real enquanto o prompt não é aceito
+            if (MessageBox.Show("Restaurar este grupo exige administrador.\n\nReabrir o SevenzinTwks como administrador?",
+                    "Elevação", MessageBoxButton.OKCancel, MessageBoxImage.Information) == MessageBoxResult.OK)
+                Elevacao.ReabrirComoAdmin();
+            return;
+        }
+
+        ResultadoGrupo r;
+        RecuperacaoFalhaStore.Padrao.DefinirOperacaoEmCurso($"Grupo: {gv.Grupo.Titulo}");
+        try { r = OperacaoGrupo.Desfazer(_motor, alvos); }
+        catch (Exception ex) { r = new(0, Array.Empty<string>(), new[] { ex.Message }); }
+        finally { RecuperacaoFalhaStore.Padrao.DefinirOperacaoEmCurso(null); }
+
+        AtualizarGrupo(gv);
+        AtualizarContador();
+        int restantes = gv.Tweaks.Count(_motor.Aplicado);
+        var detalhe = $"{gv.Grupo.Titulo}: {restantes} de {gv.Tweaks.Count} ajustes ativos." + DetalheProblemas(r);
+        if (r.TudoOk && restantes == 0)
+        {
+            NotificacoesStore.Padrao.Adicionar("Ajustes", $"Grupo '{gv.Grupo.Titulo}' desfeito", detalhe);
+            Toasts.Mostrar(this, TipoToast.Sucesso, "Grupo restaurado", detalhe);
+        }
+        else
+        {
+            NotificacoesStore.Padrao.Adicionar("Ajustes", $"Grupo '{gv.Grupo.Titulo}' restaurado parcialmente", detalhe);
+            Toasts.Mostrar(this, r.Erros.Count > 0 ? TipoToast.Erro : TipoToast.Aviso, "Grupo restaurado parcialmente", detalhe);
+        }
     }
 
     Border CartaoRedeAvancada()
@@ -330,23 +594,6 @@ public partial class AjustesView : UserControl
         }
     }
 
-    static Border Cartao(IEnumerable<(UIElement Linha, string Busca)> linhas)
-    {
-        var sp = new StackPanel();
-        bool primeiro = true;
-        foreach (var (l, busca) in linhas)
-        {
-            // a divisória é a borda de cima da própria linha: some junto quando a busca esconde a linha
-            sp.Children.Add(new Border
-            {
-                Child = l, Tag = busca, BorderBrush = (Brush)Application.Current.Resources["BorderDefaultBrush"],
-                BorderThickness = new Thickness(0, primeiro ? 0 : 1, 0, 0), Padding = new Thickness(0, 4, 0, 4),
-            });
-            primeiro = false;
-        }
-        return new Border { Style = CardStyle, Padding = new Thickness(18, 4, 18, 4), Margin = new Thickness(0, 0, 0, 24), Child = sp };
-    }
-
     // Filtra as linhas pelo texto; seção sem resultado some com o título. Os cartões de rede/memória buscam pelo título.
     void Busca_Changed(object sender, TextChangedEventArgs e)
     {
@@ -371,11 +618,31 @@ public partial class AjustesView : UserControl
             titulo.Visibility = cartao.Visibility = visivel ? Visibility.Visible : Visibility.Collapsed;
             algum |= visivel;
         }
+        // Dentro dos grupos: filtra os ajustes individuais e abre o grupo quando o termo só casa com um item interno.
+        foreach (var gv in _grupos)
+        {
+            bool casaTitulo = Bate($"{gv.Grupo.Titulo} {gv.Grupo.Descricao} {gv.Grupo.Secao}");
+            bool casaInterno = gv.Tweaks.Any(t => Bate(TextoBuscaTweak(t)));
+            if (termo.Length > 0 && !casaTitulo && casaInterno && !gv.Expandido)
+            {
+                gv.Expandido = true;
+                gv.Detalhes.Visibility = Visibility.Visible;
+                gv.VerAjustes.Content = $"Ocultar ajustes ({gv.Tweaks.Count})";
+            }
+            bool primeiroVisivel = true;
+            foreach (var rb in gv.Detalhes.Children.OfType<Border>())
+            {
+                bool v = casaTitulo || Bate((string?)rb.Tag ?? "");
+                rb.Visibility = v ? Visibility.Visible : Visibility.Collapsed;
+                rb.BorderThickness = new Thickness(0, v && !primeiroVisivel ? 1 : 0, 0, 0);
+                if (v) primeiroVisivel = false;
+            }
+        }
         SemResultado.Text = $"Nenhum ajuste corresponde a \"{termo}\".";
         SemResultado.Visibility = algum ? Visibility.Collapsed : Visibility.Visible;
     }
 
-    UIElement LinhaTweak(Tweak t)
+    UIElement LinhaTweak(Tweak t, GrupoVisual grupo)
     {
         var desc = t.ExigeAdmin ? t.Descricao + "  ·  requer administrador" : t.Descricao;
         if (t.ExigeConfirmacao) desc += $"  ·  risco: {t.Risco}";
@@ -384,7 +651,7 @@ public partial class AjustesView : UserControl
         var sw = new ToggleButton { Style = Switch, VerticalAlignment = VerticalAlignment.Center, IsChecked = _motor.Aplicado(t) };
         System.Windows.Automation.AutomationProperties.SetName(sw, t.Nome);
         var chip = ChipAplicado(sw, t);
-        sw.Tag = new LinhaRef(t, chip);
+        sw.Tag = new LinhaRef(t, chip, () => AtualizarGrupo(grupo));
         sw.Click += Toggle_Click;
 
         var direita = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
@@ -455,7 +722,7 @@ public partial class AjustesView : UserControl
                 NotificacoesStore.Padrao.Adicionar("Ajustes", $"'{t.Nome}' aplicado", $"Novo valor: {(t.Tipo == TipoValor.String ? t.ValorTexto : t.ValorOtimizado.ToString())}. Desfazer restaura o anterior.");
                 Toasts.Mostrar(this, confirmado ? TipoToast.Sucesso : TipoToast.Aviso, confirmado ? "Ajuste aplicado" : "Ajuste não confirmado",
                     confirmado ? t.Nome : $"Não foi possível confirmar '{t.Nome}' no registro — verifique permissões.",
-                    confirmado ? (Action?)(() => { if (_motor.Desativar(t)) { sw.IsChecked = false; AtualizarLinha(r); AtualizarContador(); } }) : null);
+                    confirmado ? (Action?)(() => { if (_motor.Desativar(t)) { sw.IsChecked = false; AtualizarLinha(r); AtualizarContador(); r.Depois?.Invoke(); } }) : null);
             }
             else if (!_motor.Desativar(t))
             {
@@ -491,6 +758,7 @@ public partial class AjustesView : UserControl
         }
         AtualizarLinha(r);
         AtualizarContador();
+        r.Depois?.Invoke();
     }
 
     void AtualizarLinha(LinhaRef r) =>
@@ -500,9 +768,11 @@ public partial class AjustesView : UserControl
     {
         int total = CatalogoTweaks.Todos.Count;
         int ativos = CatalogoTweaks.Todos.Count(_motor.Aplicado);
-        bool tudo = ativos == total && total > 0;
-        ResumoTxt.Text = (tudo ? "Otimizado · " : "") + $"{ativos} de {total} ajustes ativos";
+        int totalGrupos = _grupos.Count;
+        int gruposAtivos = _grupos.Count(g => g.Tweaks.All(t => _motor.Aplicado(t)));
+        bool tudo = gruposAtivos == totalGrupos && totalGrupos > 0;
+        ResumoTxt.Text = (tudo ? "Otimizado · " : "") + $"{gruposAtivos} de {totalGrupos} grupos ativos";
         ResumoTxt.Foreground = tudo ? Success : Secondary;
-        Contador.Text = "Reversível e auditado · máquina (HKLM) pede admin · meça A/B antes de confiar no ganho";
+        Contador.Text = $"{ativos} de {total} ajustes aplicados · cada grupo liga ou desliga o conjunto · reversível e auditado · máquina (HKLM) pede admin";
     }
 }

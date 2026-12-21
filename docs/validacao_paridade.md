@@ -233,3 +233,11 @@ Ledger completo em [`ledger_original_honest.md`](ledger_original_honest.md).
 - Ledger (`ledger_original_honest.md`): 400 chaves → ① **377 implementadas** · ③ **23 dinâmicas/estado interno
   sem literal** (documentadas) · ② **0** · **pendente 0**. Comandos: 348 → implementados + helpers.
 - **`CatalogoTweaks.Todos` = 416** itens · **`dotnet test` 385/385** · build 0/0.
+
+
+## 15. Tela Ajustes em 40 grupos (21/12/2026)
+
+- 416 tweaks do catálogo reorganizados em **40 grupos** (~90,4% menos controles) via `GruposAjustes` +
+  `OperacaoGrupo`; cada grupo tem toggle único, "Ver ajustes (N)" com os 416 toggles individuais e confirmação
+  resumida de risco/administrador. Busca cobre grupos e itens internos.
+- `GruposAjustesTests` (4) → **`dotnet test` 389/389** · build 0/0 · `CatalogoTweaks.Todos` continua 416.

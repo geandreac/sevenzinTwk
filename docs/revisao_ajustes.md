@@ -792,3 +792,23 @@ Por ordem do dono, todos os itens restantes do ledger foram implementados (não 
 svchost, WmiPrvSE, winlogon, csrss) — corrigido de 2 itens de raiz para 12 itens por processo
 (`orig-ifeo-<proc>-mitigation*`); `TweaksOriginaisRestantes` = **114**, `CatalogoTweaks.Todos` = **416**;
 teste atualizado (6 processos × 2) → 385/385.
+
+
+## §23. Tela Ajustes reorganizada: 416 tweaks em 40 grupos (21/12/2026)
+
+- **Pedido do dono:** reduzir em ~90% a quantidade de itens para ativar na tela Ajustes.
+- **`GruposAjustes.cs` (Diagnostics):** mapa curado de **40 grupos** cobrindo os **416 tweaks** exatamente uma vez
+  (redução de 90,4% nos controles), em 12 seções: Visual (7), Segurança (5), Desempenho (4), GPU (3), Telemetria (2),
+  Energia (2), Áudio (2), Jogos (2), Privacidade (3), Kernel e rede (2), Sistema e dispositivos (6), Estado do app
+  original (2). `priority-separation` (38) e `priority-separation-26` (26) ficam em grupos separados por serem
+  presets alternativos da mesma chave.
+- **`OperacaoGrupo.cs`:** aplica/desfaz um grupo via `MotorTweaks` relendo o estado real de cada tweak, ignorando
+  itens já no estado desejado e devolvendo bloqueados/erros sem interromper os demais.
+- **`AjustesView.xaml.cs`:** cada grupo tem um único toggle (liga tudo/desliga tudo) + chip "Aplicado/Parcial" +
+  "Desfazer" + link "Ver ajustes (N)" que expande os toggles individuais (os mesmos já existentes). Confirmação
+  com resumo de riscos (ALTO/CRÍTICO/Médio) antes de aplicar grupo com itens `ExigeConfirmacao`; elevação para
+  HKLM; busca filtra grupos e ajustes internos, abrindo o grupo quando o termo casa só com um item interno.
+  Cabeçalho passa a mostrar "X de 40 grupos ativos" + "Y de 416 ajustes aplicados". Cartões dinâmicos de
+  rede/MMAgent/Defender continuam abaixo.
+- **Testes:** `GruposAjustesTests` (4: cobertura 416→40 e redução ≥90%; sem chaves repetidas por grupo e presets
+  separados; aplicar/desfazer grupo em lote; bloqueio parcial) → **389/389**; `dotnet build` 0/0.
