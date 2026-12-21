@@ -228,8 +228,8 @@ Ledger completo em [`ledger_original_honest.md`](ledger_original_honest.md).
 
 ## 14. Estados ② e ③ implementados (21/12/2026)
 
-- `TweaksOriginaisRestantes.cs` (104), suporte a `Colmeia.Usuarios` (HKEY_USERS) e `TipoValor.Binary`
+- `TweaksOriginaisRestantes.cs` (114), suporte a `Colmeia.Usuarios` (HKEY_USERS) e `TipoValor.Binary`
   no motor, Defender agressivo (`ScriptDefenderAgressivo`/restaurar) e exclusões (`Add-/Remove-MpPreference`).
 - Ledger (`ledger_original_honest.md`): 400 chaves → ① **377 implementadas** · ③ **23 dinâmicas/estado interno
   sem literal** (documentadas) · ② **0** · **pendente 0**. Comandos: 348 → implementados + helpers.
-- **`CatalogoTweaks.Todos` = 406** itens · **`dotnet test` 385/385** · build 0/0.
+- **`CatalogoTweaks.Todos` = 416** itens · **`dotnet test` 385/385** · build 0/0.

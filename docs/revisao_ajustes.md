@@ -769,7 +769,7 @@ Por ordem do dono, todos os itens restantes do ledger foram implementados (não 
   (`Discord CpuPriorityClass=2`, `lsass=4` CRÍTICO), IFEO `MitigationOptions`/`MitigationAuditOptions`
   (0x22×16 do original), associações do Photo Viewer (11), ConsentStore (Allow), estado interno do app
   (`FpsApp\Tweaking` 37), Desktop, 7-Zip, Sensor, PolicyManager, PushNotifications, etc.
-  `CatalogoTweaks.Todos` = 84 + 218 + 104 = **406 itens**.
+  `CatalogoTweaks.Todos` = 84 + 218 + 114 = **416 itens**.
 - **Defender agressivo + exclusões (`OtimizacoesSistema.cs`):** `ScriptDefenderAgressivo` literal
   (`sc.exe stop MDCoreSvc/WinDefend/WdNisSvc` + `reg add … Start=4` em WinDefend, WdNisSvc, MDCoreSvc,
   WdNisDrv, WdBoot, WdFilter) e `ScriptDefenderRestaurar` (Start de fábrica: 2/3/3/3/0/0);
@@ -786,3 +786,9 @@ Por ordem do dono, todos os itens restantes do ledger foram implementados (não 
 
 > Pendência de campo: execução real (aplicar → reler → desfazer) em máquina controlada; os 23 dinâmicos
 > não têm constante literal no binário (estado interno/cálculo), documentados no ledger.
+
+### Correção do IFEO Mitigation (21/12/2026)
+`MitigationOptions`/`MitigationAuditOptions` (0x22×16) são gravados por processo no original (6: dwm, lsass,
+svchost, WmiPrvSE, winlogon, csrss) — corrigido de 2 itens de raiz para 12 itens por processo
+(`orig-ifeo-<proc>-mitigation*`); `TweaksOriginaisRestantes` = **114**, `CatalogoTweaks.Todos` = **416**;
+teste atualizado (6 processos × 2) → 385/385.

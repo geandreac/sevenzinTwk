@@ -22,7 +22,7 @@ public class TweaksHonestTests
         });
         foreach (var c in new[] { "Áudio", "Kernel", "Energia", "Telemetria", "Visual", "GPU", "Segurança" })
             Assert.Contains(TweaksHonest.Todos, t => t.Categoria == c);
-        Assert.Equal(84 + 218 + 104, CatalogoTweaks.Todos.Count);
+        Assert.Equal(84 + 218 + 114, CatalogoTweaks.Todos.Count);
     }
 
     [Fact]

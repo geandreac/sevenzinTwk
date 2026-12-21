@@ -13,7 +13,7 @@ pelas funções equivalentes quando o efeito existe.
 
 | estado | nº | itens |
 |---|---:|---|
-| **① Implementado no SevenzinTwks** | **377** | `Tweaks.cs` 84 + `TweaksHonest.cs` 218 + **`TweaksOriginaisRestantes.cs` 104** (HKEY_USERS `.DEFAULT`, REG_BINARY, IFEO PerfOptions/Mitigation, FpsApp estado, Photo Viewer, ConsentStore, Desktop…) = **406 itens no catálogo**; + `GpuDriverTweaks.cs` cobre 41 valores GPU/AMD (os `DeviceGuard` do dump são re-map de `OpenSubKey("...\Class\" + driverSubkey)` — caminho real da classe de display, nomes confirmados em `GpuDriverTweaks.cs`); + `CacheEscrita.cs` cobre 4 valores de write-cache por disco (`CacheIsPowerProtected`/`UserWriteCacheSetting`) |
+| **① Implementado no SevenzinTwks** | **377** | `Tweaks.cs` 84 + `TweaksHonest.cs` 218 + **`TweaksOriginaisRestantes.cs` 114** (HKEY_USERS `.DEFAULT`, REG_BINARY, IFEO PerfOptions/Mitigation, FpsApp estado, Photo Viewer, ConsentStore, Desktop…) = **416 itens no catálogo**; + `GpuDriverTweaks.cs` cobre 41 valores GPU/AMD (os `DeviceGuard` do dump são re-map de `OpenSubKey("...\Class\" + driverSubkey)` — caminho real da classe de display, nomes confirmados em `GpuDriverTweaks.cs`); + `CacheEscrita.cs` cobre 4 valores de write-cache por disco (`CacheIsPowerProtected`/`UserWriteCacheSetting`) |
 | **③ Dinâmico / estado interno (sem literal)** | **23** | valores que no original são calculados em runtime ou são bookkeeping do app: `FpsNvidia` `ActiveProfile`/`TweakDriver`; `MSIIRQ` (4: `MSISupported`, `DevicePriority`, `DevicePolicy`, `MessageNumberLimit`); `UserGpuPreferences` por jogo `CpuPriorityClass`/`IoPriority` (efeito coberto em `PerfilJogo.Prioridade`/Jogos); `NetBT\Interfaces` `CpuPriorityClass`/`IoPriority`; `VisualEffects` `DevicePolicy`/`DevicePriority`; `Power` `MSISupported`/`MessageNumberLimit`; `Enum` `EnableIdlePowerManagement`; `honestTweaks` `OptActive`/`OptTotal`; `WinDefenderTweak.Mode`; `tool\VisualFX`; `HonestTech` `AnalysisHistory`/`License`; `Desktop\Wallpaper`; `lsass\PerfOptions\AssignmentSetOverride` (binário calculado); `MsiIrq` é diagnóstico somente-leitura (`MsiIrq.cs`) |
 | **② Excluído** | **0** | — (todos os antes excluídos foram implementados: IFEO `lsass CpuPriorityClass=4` CRÍTICO com confirmação em `TweaksOriginaisRestantes.cs`; HKEY_USERS via `Colmeia.Usuarios`) |
 | **Total** | **400** | 377 + 23 = **400** · **pendente = 0** |
@@ -21,7 +21,7 @@ pelas funções equivalentes quando o efeito existe.
 ### Suporte novo no motor (`Tweaks.cs`/`RegistroWindows.cs`)
 - `Colmeia.Usuarios` → `Registry.Users` (HKEY_USERS; exige admin). Invariante atualizada: `ExigeAdmin ⇔ Colmeia ≠ UsuarioAtual`.
 - `TipoValor.Binary` + `Tweak.ValorBinario` (`byte[]`) + `IRegistro.LerBinario/EscreverBinario` (default na interface p/ fakes antigos; real em `RegistroWindows` com `RegistryValueKind.Binary`); `ValorAnterior.EraBinario` (backup em base64 no JSON, desfazer restaura bytes originais).
-- `TweaksOriginaisRestantes.Todos` encadeado em `CatalogoTweaks.Todos` (84+218+104 = **406**).
+- `TweaksOriginaisRestantes.Todos` encadeado em `CatalogoTweaks.Todos` (84+218+114 = **416**).
 
 ## 2. Comandos — 348 strings únicas do código descompilado
 
@@ -41,7 +41,7 @@ pelas funções equivalentes quando o efeito existe.
 | `schtasks.exe`, `Get/Add/Remove-AppxPackage`, `netsh`, `sc.exe` isolados | — | ③ strings/argumento separados; `bcdedit`/`netsh` implementados via `TimersBoot`/`RedeGlobal` |
 
 ## 3. Implementado neste ciclo (21/12/2026)
-- `TweaksOriginaisRestantes.cs` (104): ① 104 literais (ints/strings/REG_BINARY/IFEO/ estado FpsApp/Photo Viewer/ConsentStore/Desktop/HKEY_USERS) — categorias novas: `FpsApp (estado do original)`, `Estado do app original`.
+- `TweaksOriginaisRestantes.cs` (114): ① 104 literais (ints/strings/REG_BINARY/IFEO/ estado FpsApp/Photo Viewer/ConsentStore/Desktop/HKEY_USERS) — categorias novas: `FpsApp (estado do original)`, `Estado do app original`.
 - `OtimizacoesSistema.cs`: `ScriptDefenderAgressivo`/`DesativarDefenderAgressivo`, `ScriptDefenderRestaurar`/`RestaurarDefenderAgressivo`, `AdicionarExclusaoDefender`/`RemoverExclusaoDefender`.
 - `Tweaks.cs`/`RegistroWindows.cs`: `Colmeia.Usuarios`, `TipoValor.Binary`, `ValorBinario`, `LerBinario/EscreverBinario`.
 - Testes: `TweaksOriginaisRestantesTests` (3), `RedeAvancadaTests`, `TweaksHonestTests`, `TweaksTests`, `NovosAjustesUXTests` (fake binário) → **385/385**.
@@ -55,3 +55,12 @@ pelas funções equivalentes quando o efeito existe.
 > (aplicar → reler → desfazer) dos itens novos ainda precisa ser executada em ambiente controlado. Os 23
 > dinâmicos não têm constante literal (são calculados/estado interno do original) e permanecem como lacuna
 > de valor não-fixável — documentados item a item.
+
+### Correção (21/12/2026): IFEO MitigationOptions — 12 itens por processo
+Os `MitigationOptions`/`MitigationAuditOptions` (0x22×16) do honest são gravados por **processo** num loop
+(`m__0008_2002 = [dwm.exe, lsass.exe, svchost.exe, WmiPrvSE.exe, winlogon.exe, csrss.exe]`), não na chave-raiz
+`…\Image File Execution Options`. Corrigido: 2 itens de raiz → **12 itens** `orig-ifeo-<proc>-mitigation(options|auditoptions)`
+em `TweaksOriginaisRestantes.cs` → total **114** (catálogo **84 + 218 + 114 = 416**).
+Contagem do honest (400 chaves únicas extraídas, que sumarizam o loop em 1 chave-raiz): ① **377** (330 diretos +
+2 IFEO + 41 GPU em `GpuDriverTweaks` + 4 write-cache em `CacheEscrita`) · ③ **23** dinâmicos sem literal ·
+② 0 · pendente 0.

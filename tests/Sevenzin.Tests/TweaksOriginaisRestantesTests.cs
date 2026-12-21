@@ -24,8 +24,8 @@ public class TweaksOriginaisRestantesTests
     [Fact]
     public void Catalogo_restante_tem_104_itens_unicos_e_invariantes()
     {
-        Assert.Equal(104, TweaksOriginaisRestantes.Todos.Count);
-        Assert.Equal(104, TweaksOriginaisRestantes.Todos.Select(t => t.Id).Distinct(StringComparer.OrdinalIgnoreCase).Count());
+        Assert.Equal(114, TweaksOriginaisRestantes.Todos.Count);
+        Assert.Equal(114, TweaksOriginaisRestantes.Todos.Select(t => t.Id).Distinct(StringComparer.OrdinalIgnoreCase).Count());
         Assert.All(TweaksOriginaisRestantes.Todos, t =>
         {
             Assert.False(string.IsNullOrWhiteSpace(t.Descricao));
@@ -65,10 +65,12 @@ public class TweaksOriginaisRestantesTests
             Assert.True(motor.Aplicado(beep));
             Assert.True(motor.Desfazer(beep));
 
-            // IFEO MitigationOptions (16 bytes 0x22 do original)
-            var mit = TweaksOriginaisRestantes.Todos.Single(t => t.NomeValor == "MitigationOptions" && t.Tipo == TipoValor.Binary);
-            Assert.All(mit.ValorBinario!, b => Assert.Equal(0x22, b));
-            Assert.Equal(16, mit.ValorBinario!.Length);
+            // IFEO MitigationOptions/MitigationAuditOptions: 6 processos x 2 = 12 itens, 16 bytes 0x22 do original
+            var mits = TweaksOriginaisRestantes.Todos.Where(t => t.NomeValor is "MitigationOptions" or "MitigationAuditOptions" && t.Tipo == TipoValor.Binary).ToList();
+            Assert.Equal(12, mits.Count);
+            foreach (var proc in new[] { "dwm.exe", "lsass.exe", "svchost.exe", "WmiPrvSE.exe", "winlogon.exe", "csrss.exe" })
+                Assert.Equal(2, mits.Count(t => t.Caminho.EndsWith("Image File Execution Options\\" + proc)));
+            Assert.All(mits, t => { Assert.All(t.ValorBinario!, b => Assert.Equal(0x22, b)); Assert.Equal(16, t.ValorBinario!.Length); });
         }
         finally { try { Directory.Delete(pasta, true); } catch { } }
     }
