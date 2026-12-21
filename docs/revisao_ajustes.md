@@ -735,3 +735,23 @@ Evidência: render `v6_admin` (scrollbar escura, sem barra branca).
 
 **Testes:** `dotnet build` 0/0 · `dotnet test` **380/380** (+4 `TweaksHonestTests`; `GuiasENotificacoesTests`
 atualizado para 5 itens de Mouse).
+
+## §21. Fechamento 100% do honest.exe — comandos restantes + ledger (20/12/2026)
+
+- **Rede avançada (`OtimizacoesSistema`):** `AplicarTcpInternet/RestaurarTcpInternet` (`Set-NetTCPSetting internet
+  -MinRto 300 -ScalingHeuristics disabled/enabled`); `ScriptKeywordsAdaptador` e `ScriptKeywordsAdaptadorRestaurar`
+  (scripts literais `$n=Get-NetAdapter…Set-NetAdapterAdvancedProperty` — RSS/InterruptModeration/FlowControl/
+  RscIPv4/6/UdpRsc/EEE/JumboPacket=1514); `ComandosDesativarRedeOriginal` (21 comandos `Disable-NetAdapter*`:
+  7 offloads/QoS/PowerMgmt + 14 bindings `ms_*`) e `ComandosRestaurarRedeOriginal` (`Enable-*`).
+- **Defender privacidade:** `AplicarDefenderPrivacidade` (`Set-MpPreference -SubmitSamplesConsent 2` e
+  `-MAPSReporting 0`) e `RestaurarDefenderPrivacidade` (1 / 2 — literais de reversão do original).
+- **UI:** cartões novos na `AjustesView` — "Rede avançada: perfil TCP Internet e palavras-chave do adaptador" e
+  "Defender: privacidade (Set-MpPreference)", com confirmação, checagem de admin e toast.
+- **Ledger de fechamento:** `docs/ledger_original_honest.md` — 400 chaves de registro + 348 comandos do honest.exe,
+  todos em estado terminal: ① implementado · ② excluído por decisão (IFEO Discord/lsass, HKEY_USERS .DEFAULT,
+  desligar Defender via serviços/tarefa, exclusões de antivírus) · ③ não aplicável (estado interno/dinâmico/helper).
+  **Pendente = 0 → fechamento contábil 100%.**
+- **Testes:** `RedeAvancadaTests` (2) novos → **382/382**; `dotnet build` 0/0.
+
+> Pendência de campo: aplicar/reler/desfazer em máquina real os comandos novos (grupo de rede avançada e
+> Set-MpPreference) e os 218 tweaks — o roteiro P0 cobre os grupos; a cobertura é 100% contábil.

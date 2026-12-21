@@ -208,3 +208,20 @@ descompilado com cleaner próprio (14.528 strings decriptadas), comparado ao `ge
   `GlobalTimerResolutionRequests` 1×0.
 - **Arquivos originais verbatim:** `original/honest/` (115 recursos + descompilado ILSpy + `otimizacoes/*.json` + `manifest.json`).
 - **Testes:** `dotnet build` 0/0 · `dotnet test` **380/380**.
+
+## 13. Ledger de fechamento do honest.exe (100% contábil)
+
+Ledger completo em [`ledger_original_honest.md`](ledger_original_honest.md).
+
+- **Registro:** 400 chaves únicas do honest.exe → **① 228** implementadas no catálogo (`Tweaks.cs` 84 +
+  `TweaksHonest.cs` 218) · **② 10** excluídas por decisão (IFEO Discord/lsass 6 + `HKEY_USERS\.DEFAULT` 4) ·
+  **③ 162** não aplicáveis (55 estado interno do app + 107 dinâmicos/condicionais/não-otimização) · **pendente 0**.
+- **Comandos:** 348 strings únicas → powercfg (273, AC+DC), `Disable-NetAdapter*` (21), keywords do adaptador,
+  `Set-NetTCPSetting`, `Disable-MMAgent`, `Set-MpPreference` (privacidade) e `timestamps` — **implementados**;
+  desligar Defender por serviços/tarefa (`sc.exe`/`schtasks`/`Start=4`) e `Add-MpPreference` exclusões —
+  **excluídos por decisão**; helpers (`Set-ExecutionPolicy`, templates `reg.exe`) — não aplicáveis.
+- **Novo em `OtimizacoesSistema`:** `AplicarTcpInternet/RestaurarTcpInternet`, `ScriptKeywordsAdaptador` (+restaurar),
+  `ComandosDesativarRedeOriginal` (21 comandos) / `ComandosRestaurarRedeOriginal`,
+  `AplicarDefenderPrivacidade/RestaurarDefenderPrivacidade` — com cartões na `AjustesView`.
+- **Fechamento contábil: 100% (0 itens sem classificação).** A validação em máquina real desses comandos
+  permanece como pendência de campo.

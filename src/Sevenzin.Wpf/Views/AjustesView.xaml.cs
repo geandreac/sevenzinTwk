@@ -41,7 +41,73 @@ public partial class AjustesView : UserControl
         // Offloads e economia de energia da placa de rede (NetAdapter cmdlets) — reversível.
         Lista.Children.Add(new TextBlock { Text = "Rede avançada: offloads e economia do adaptador", Style = SectionStyle });
         Lista.Children.Add(CartaoOffloadsRede());
+        Lista.Children.Add(new TextBlock { Text = "Rede avançada: perfil TCP Internet e palavras-chave do adaptador", Style = SectionStyle });
+        Lista.Children.Add(CartaoRedeAvancada());
+        Lista.Children.Add(new TextBlock { Text = "Defender: privacidade (Set-MpPreference)", Style = SectionStyle });
+        Lista.Children.Add(CartaoDefenderPrivacidade());
         AtualizarContador();
+    }
+
+    Border CartaoRedeAvancada()
+    {
+        var sp = new StackPanel();
+        sp.Children.Add(new TextBlock
+        {
+            Text = "Comandos literais do original (honest.exe): perfil TCP 'internet' (Set-NetTCPSetting -MinRto 300 -ScalingHeuristics disabled), palavras-chave avançadas do 1º adaptador físico (RSS, InterruptModeration, FlowControl, RscIPv4/6, UdpRsc, EEE, JumboPacket=1514) e offloads/QoS/bindings (Disable-NetAdapter*). Exige administrador; reversível. Desligar bindings ms_msclient/ms_server pode interromper compartilhamento de arquivos.",
+            Foreground = Muted, FontSize = 12, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 8),
+        });
+        var botoes = new WrapPanel();
+        var aplicar = new Button { Style = (Style)Application.Current.Resources["PrimaryButton"], Content = "Aplicar rede avançada (Internet + keywords + bindings)", Padding = new Thickness(12, 7, 12, 7), Margin = new Thickness(0, 0, 8, 6) };
+        aplicar.Click += async (_, _) =>
+        {
+            if (!Elevacao.EhAdmin()) { if (MessageBox.Show("Aplicar os comandos de rede exige administrador.\n\nReabrir como administrador?", "Elevação", MessageBoxButton.OKCancel, MessageBoxImage.Information) == MessageBoxResult.OK) Elevacao.ReabrirComoAdmin(); return; }
+            if (MessageBox.Show("Aplicar o grupo de rede avançada do original?\n\n• Set-NetTCPSetting internet: MinRto 300 e ScalingHeuristics disabled\n• Set-NetAdapterAdvancedProperty: RSS/InterruptModeration/FlowControl/RscIPv4/RscIPv6/UdpRsc/EEE = 0, JumboPacket = 1514\n• Disable-NetAdapter* e 14 bindings ms_*\n\nReversível pelos botões de restaurar.", "Confirmação — Rede avançada", MessageBoxButton.YesNo, MessageBoxImage.Warning) != MessageBoxResult.Yes) return;
+            var res = await Task.Run(() => (OtimizacoesSistema.AplicarTcpInternet(), OtimizacoesSistema.AplicarKeywordsAdaptador(), OtimizacoesSistema.DesativarRedeAvancadaOriginal()));
+            var ok = res.Item1.Ok && res.Item2.Ok && res.Item3.Ok;
+            if (ok) NotificacoesStore.Padrao.Adicionar("Rede", "Rede avançada aplicada", "Set-NetTCPSetting + keywords + bindings do original.");
+            Toasts.Mostrar(this, ok ? TipoToast.Sucesso : TipoToast.Erro, ok ? "Rede avançada aplicada" : "Falha parcial na rede avançada", $"{res.Item1.Mensagem} {res.Item2.Mensagem} {res.Item3.Mensagem}");
+        };
+        var restaurar = new Button { Style = (Style)Application.Current.Resources["SecondaryButton"], Content = "Restaurar rede avançada", Padding = new Thickness(12, 7, 12, 7), Margin = new Thickness(0, 0, 8, 6) };
+        restaurar.Click += async (_, _) =>
+        {
+            if (!Elevacao.EhAdmin()) { MessageBox.Show("Execute como administrador para restaurar.", "Elevação", MessageBoxButton.OK, MessageBoxImage.Information); return; }
+            var res = await Task.Run(() => (OtimizacoesSistema.RestaurarTcpInternet(), OtimizacoesSistema.RestaurarKeywordsAdaptador(), OtimizacoesSistema.RestaurarRedeAvancadaOriginal()));
+            var ok = res.Item1.Ok && res.Item2.Ok && res.Item3.Ok;
+            Toasts.Mostrar(this, ok ? TipoToast.Sucesso : TipoToast.Erro, ok ? "Rede avançada restaurada" : "Falha ao restaurar", $"{res.Item1.Mensagem} {res.Item2.Mensagem} {res.Item3.Mensagem}");
+        };
+        botoes.Children.Add(aplicar); botoes.Children.Add(restaurar);
+        sp.Children.Add(botoes);
+        return new Border { Style = CardStyle, Margin = new Thickness(0, 0, 0, 20), Child = sp };
+    }
+
+    Border CartaoDefenderPrivacidade()
+    {
+        var sp = new StackPanel();
+        sp.Children.Add(new TextBlock
+        {
+            Text = "Valores literais do original via Set-MpPreference: SubmitSamplesConsent=2 e MAPSReporting=0 (não desliga a proteção; exige administrador; reversível).",
+            Foreground = Muted, FontSize = 12, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 8),
+        });
+        var botoes = new WrapPanel();
+        var aplicar = new Button { Style = (Style)Application.Current.Resources["PrimaryButton"], Content = "Aplicar privacidade Defender", Padding = new Thickness(12, 7, 12, 7), Margin = new Thickness(0, 0, 8, 6) };
+        aplicar.Click += async (_, _) =>
+        {
+            if (!Elevacao.EhAdmin()) { if (MessageBox.Show("Alterar o Defender exige administrador.\n\nReabrir como administrador?", "Elevação", MessageBoxButton.OKCancel, MessageBoxImage.Information) == MessageBoxResult.OK) Elevacao.ReabrirComoAdmin(); return; }
+            if (MessageBox.Show("Aplicar Set-MpPreference do original?\n\n• -SubmitSamplesConsent 2\n• -MAPSReporting 0\n\nReversível por 'Restaurar privacidade'.", "Confirmação — Defender", MessageBoxButton.YesNo, MessageBoxImage.Information) != MessageBoxResult.Yes) return;
+            var r = await Task.Run(OtimizacoesSistema.AplicarDefenderPrivacidade);
+            if (r.Ok) NotificacoesStore.Padrao.Adicionar("Proteção", "Privacidade Defender aplicada", r.Mensagem);
+            Toasts.Mostrar(this, r.Ok ? TipoToast.Sucesso : TipoToast.Erro, "Defender privacidade", r.Mensagem);
+        };
+        var restaurar = new Button { Style = (Style)Application.Current.Resources["SecondaryButton"], Content = "Restaurar privacidade", Padding = new Thickness(12, 7, 12, 7), Margin = new Thickness(0, 0, 8, 6) };
+        restaurar.Click += async (_, _) =>
+        {
+            if (!Elevacao.EhAdmin()) { MessageBox.Show("Execute como administrador para restaurar.", "Elevação", MessageBoxButton.OK, MessageBoxImage.Information); return; }
+            var r = await Task.Run(OtimizacoesSistema.RestaurarDefenderPrivacidade);
+            Toasts.Mostrar(this, r.Ok ? TipoToast.Sucesso : TipoToast.Erro, "Defender restaurado", r.Mensagem);
+        };
+        botoes.Children.Add(aplicar); botoes.Children.Add(restaurar);
+        sp.Children.Add(botoes);
+        return new Border { Style = CardStyle, Margin = new Thickness(0, 0, 0, 20), Child = sp };
     }
 
     Border CartaoMmAgent()

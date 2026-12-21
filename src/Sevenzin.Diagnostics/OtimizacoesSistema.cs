@@ -111,6 +111,109 @@ public static class OtimizacoesSistema
         catch (Exception ex) { return new(false, ex.Message); }
     }
 
+    // ─────────────────────────── Grupo "Internet" / rede avançada (honest.exe, 02/12/2026) ───────────────────────────
+
+    /// <summary>Perfil TCP "Internet" do original (comandos literais Set-NetTCPSetting): MinRto 300 e
+    /// ScalingHeuristics disabled. Exige administrador; reversível.</summary>
+    public static ResultadoOtimizacaoSistema AplicarTcpInternet()
+    {
+        try
+        {
+            RodarPowerShell("Set-NetTCPSetting -SettingName internet -MinRto 300 -ScalingHeuristics disabled -ErrorAction SilentlyContinue");
+            return new(true, "Perfil TCP 'internet' ajustado: MinRto=300 e ScalingHeuristics=disabled (valores do original).");
+        }
+        catch (Exception ex) { return new(false, ex.Message); }
+    }
+
+    public static ResultadoOtimizacaoSistema RestaurarTcpInternet()
+    {
+        try
+        {
+            RodarPowerShell("Set-NetTCPSetting -SettingName internet -ScalingHeuristics enabled -ErrorAction SilentlyContinue");
+            return new(true, "Perfil TCP 'internet' restaurado (ScalingHeuristics=enabled).");
+        }
+        catch (Exception ex) { return new(false, ex.Message); }
+    }
+
+    /// <summary>Script LITERAL do honest.exe: zera as palavras-chave avançadas do 1º adaptador físico ativo
+    /// (RSS, InterruptModeration, FlowControl, RscIPv4/IPv6, UdpRsc, EEE; JumboPacket=1514).</summary>
+    public const string ScriptKeywordsAdaptador =
+        "$n=Get-NetAdapter -Physical -EA 0 | Where-Object {$_.Status -eq 'Up'} | Select-Object -First 1;if($n){  foreach($kw in '*RSS','*InterruptModeration','*FlowControl','*RscIPv4','*RscIPv6','*UdpRsc','*EEE','*JumboPacket'){    $v=0; if($kw -eq '*JumboPacket'){$v=1514};    Set-NetAdapterAdvancedProperty -Name $n.Name -RegistryKeyword $kw -RegistryValue $v -NoRestart -EA 0  }}";
+
+    /// <summary>Script LITERAL de reversão do honest.exe: reset das palavras-chave + Restart-NetAdapter.</summary>
+    public const string ScriptKeywordsAdaptadorRestaurar =
+        "$n=Get-NetAdapter -Physical -EA 0 | Where-Object {$_.Status -eq 'Up'} | Select-Object -First 1;if($n){  foreach($kw in '*RSS','*InterruptModeration','*FlowControl','*RscIPv4','*RscIPv6','*UdpRsc','*EEE','*JumboPacket'){    Reset-NetAdapterAdvancedProperty -Name $n.Name -RegistryKeyword $kw -NoRestart -EA 0  };  Restart-NetAdapter -Name $n.Name -EA 0}";
+
+    public static ResultadoOtimizacaoSistema AplicarKeywordsAdaptador()
+    {
+        try { RodarPowerShell(ScriptKeywordsAdaptador); return new(true, "Palavras-chave avançadas do adaptador ajustadas (valores literais do original)."); }
+        catch (Exception ex) { return new(false, ex.Message); }
+    }
+
+    public static ResultadoOtimizacaoSistema RestaurarKeywordsAdaptador()
+    {
+        try { RodarPowerShell(ScriptKeywordsAdaptadorRestaurar); return new(true, "Palavras-chave avançadas do adaptador restauradas (reset literal do original)."); }
+        catch (Exception ex) { return new(false, ex.Message); }
+    }
+
+    /// <summary>Componentes de binding desligados pelo original (lista literal).</summary>
+    public static readonly IReadOnlyList<string> BindingsDesativadosOriginal = new[]
+    {
+        "ms_pacer", "ms_lldp", "ms_lltdio", "ms_msclient", "ms_rspndr", "ms_server", "ms_implat",
+        "ms_pppoe", "ms_rdma_ndk", "ms_ndisuio", "ms_wfplwf_upper", "ms_wfplwf_lower", "ms_netbt", "ms_netbios",
+    };
+
+    /// <summary>Comandos LITERAIS do honest.exe para desligar offloads, QoS e bindings (todos os adaptadores).</summary>
+    public static readonly IReadOnlyList<string> ComandosDesativarRedeOriginal = new[]
+    {
+        "Disable-NetAdapterEncapsulatedPacketTaskOffload -Name \"*\" -ErrorAction SilentlyContinue",
+        "Disable-NetAdapterIPsecOffload -Name \"*\" -ErrorAction SilentlyContinue",
+        "Disable-NetAdapterChecksumOffload -Name \"*\" -ErrorAction SilentlyContinue",
+        "Disable-NetAdapterLso -Name \"*\" -ErrorAction SilentlyContinue",
+        "Disable-NetAdapterRsc -Name \"*\" -ErrorAction SilentlyContinue",
+        "Disable-NetAdapterPowerManagement -Name \"*\" -ErrorAction SilentlyContinue",
+        "Disable-NetAdapterQos -Name \"*\" -ErrorAction SilentlyContinue",
+    }.Concat(BindingsDesativadosOriginal.Select(b => $"Disable-NetAdapterBinding -Name \"*\" -ComponentID {b} -ErrorAction SilentlyContinue")).ToArray();
+
+    /// <summary>Reversão (Enable-*) dos mesmos comandos.</summary>
+    public static readonly IReadOnlyList<string> ComandosRestaurarRedeOriginal =
+        ComandosDesativarRedeOriginal.Select(c => c.Replace("Disable-", "Enable-")).ToArray();
+
+    public static ResultadoOtimizacaoSistema DesativarRedeAvancadaOriginal()
+    {
+        try { RodarPowerShell(string.Join("; ", ComandosDesativarRedeOriginal)); return new(true, "Offloads, QoS e bindings de rede desativados (comandos literais do original)."); }
+        catch (Exception ex) { return new(false, ex.Message); }
+    }
+
+    public static ResultadoOtimizacaoSistema RestaurarRedeAvancadaOriginal()
+    {
+        try { RodarPowerShell(string.Join("; ", ComandosRestaurarRedeOriginal)); return new(true, "Offloads, QoS e bindings de rede restaurados (comandos Enable-*)."); }
+        catch (Exception ex) { return new(false, ex.Message); }
+    }
+
+    // ─────────────────────────── Defender: privacidade via Set-MpPreference (honest.exe) ───────────────────────────
+
+    /// <summary>Valores do original: Set-MpPreference -SubmitSamplesConsent 2 e -MAPSReporting 0.</summary>
+    public static ResultadoOtimizacaoSistema AplicarDefenderPrivacidade()
+    {
+        try
+        {
+            RodarPowerShell("Set-MpPreference -SubmitSamplesConsent 2; Set-MpPreference -MAPSReporting 0");
+            return new(true, "Defender: envio de amostras (SubmitSamplesConsent=2) e MAPSReporting=0 aplicados (valores do original).");
+        }
+        catch (Exception ex) { return new(false, ex.Message); }
+    }
+
+    public static ResultadoOtimizacaoSistema RestaurarDefenderPrivacidade()
+    {
+        try
+        {
+            RodarPowerShell("Set-MpPreference -SubmitSamplesConsent 1 -ErrorAction SilentlyContinue; Set-MpPreference -MAPSReporting 2 -ErrorAction SilentlyContinue");
+            return new(true, "Defender: SubmitSamplesConsent=1 e MAPSReporting=2 restaurados (valores de reversão do original).");
+        }
+        catch (Exception ex) { return new(false, ex.Message); }
+    }
+
     static string RodarPowerShell(string comando)
     {
         try
