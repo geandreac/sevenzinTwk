@@ -3,7 +3,7 @@ using Microsoft.Win32;
 
 namespace Sevenzin.Diagnostics;
 
-/// <summary>Ajuste "Tarefas agendadas" do honest.exe (02/12/2026): desativa 71 tarefas do Task Scheduler
+/// <summary>Ajuste "Tarefas agendadas" do modo original (02/12/2026): desativa 71 tarefas do Task Scheduler
 /// via Schedule.Service (COM) dentro do PowerShell oculto, guardando em HKCU quais estavam ativas antes
 /// (snapshot) para restaurar exatamente — mesma chave e nomes do original.</summary>
 public static class TarefasAgendadasOriginais

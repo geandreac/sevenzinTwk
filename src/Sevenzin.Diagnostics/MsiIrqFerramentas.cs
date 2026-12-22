@@ -30,7 +30,7 @@ public sealed record BackupInterrupcaoDispositivo(
     Dictionary<string, ValorRegistroBackup> Valores);
 
 /// <summary>
-/// Equivalentes nativos dos utilitarios externos que o honest.exe baixa e abre:
+/// Equivalentes nativos dos utilitarios externos que o modo original baixa e abre:
 /// - MSI_util_v3.exe: para qualquer dispositivo PCI com "Interrupt Management", liga/desliga MSISupported,
 ///   define/apaga MessageNumberLimit e define/apaga DevicePriority (0=Undefined/remover, 1=Low, 2=Normal, 3=High)
 ///   em Device Parameters\\Interrupt Management\\MessageSignaledInterruptProperties e \\Affinity Policy.

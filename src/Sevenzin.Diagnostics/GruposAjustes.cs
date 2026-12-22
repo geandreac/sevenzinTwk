@@ -16,37 +16,37 @@ public static class GruposAjustes
             "Botões e painéis da barra de tarefas (Widgets, Visão de Tarefas, Cortana, Copilot, busca) e menu Iniciar. Itens HKCU e HKLM; reversível.",
             new[] {
                 "taskbar-animations-off", "widgets-barra-off", "botao-taskview-off", "botao-cortana-off",
-                "honest-showcopilotbutton", "honest-searchboxtaskbarmode", "honest-enableautotray", "honest-showfirstsigninexperience",
-                "honest-hidescameetnow", "honest-hidescamicrophone", "honest-hidescatouch", "honest-hidescawindowsinkworkspace",
-                "honest-hidescavirtualkeyboard", "honest-hidescacenteraction", "honest-hidescalocation", "honest-hidescainputindicator",
+                "sevenzin-showcopilotbutton", "sevenzin-searchboxtaskbarmode", "sevenzin-enableautotray", "sevenzin-showfirstsigninexperience",
+                "sevenzin-hidescameetnow", "sevenzin-hidescamicrophone", "sevenzin-hidescatouch", "sevenzin-hidescawindowsinkworkspace",
+                "sevenzin-hidescavirtualkeyboard", "sevenzin-hidescacenteraction", "sevenzin-hidescalocation", "sevenzin-hidescainputindicator",
             }),
 
         new("g-visual-animacoes", "Visual", "Animações e resposta da interface",
             "Desliga animações da barra de tarefas, minimizar/maximizar, Aero Peek, atraso de menus e efeitos de janela; inclui ajustes de DWM em HKCU e HKLM. Reversível.",
             new[] {
                 "aero-peek-off", "arrastar-janela-off", "menu-delay-0", "min-animate-off",
-                "honest-enableaeropeek", "honest-animationsshiftkey", "honest-mousewheelanimationdurationms", "honest-blur",
-                "honest-hkcu-dwm-blur", "honest-animations", "honest-alwayshibernatethumbnails", "honest-visualfxsetting",
+                "sevenzin-enableaeropeek", "sevenzin-animationsshiftkey", "sevenzin-mousewheelanimationdurationms", "sevenzin-blur",
+                "sevenzin-hkcu-dwm-blur", "sevenzin-animations", "sevenzin-alwayshibernatethumbnails", "sevenzin-visualfxsetting",
                 "orig-fontsmoothing", "orig-userpreferencesmask", "orig-useoledtaskbartransparency",
             }),
 
         new("g-visual-dwm", "Visual", "Efeitos e composição do DWM",
             "Ajustes de composição do Windows (transparência, DPI, cache de desenho, sombras e sincronização) do build de 02/12. Médio — meça A/B e reverta se notar artefatos.",
             new[] {
-                "transparencia-off", "taskbar-transparencia-off", "honest-usedpiscaling", "honest-parallelmodepolicy",
-                "honest-resamplemodeoverride", "honest-enableresizeoptimization", "honest-disableprojectedshadowsrendering", "honest-disabledrawlistcaching",
-                "honest-enablecommonsupersets", "honest-enablecpuclipping", "honest-enableeffectcaching", "honest-enableimageprocessing",
-                "honest-enablemegarects", "honest-enableprimitivereordering", "honest-enableshadow", "honest-forcedesktoptreefulldirty",
-                "honest-enablefrontbufferrenderchecks", "honest-gammablendpencil", "honest-gammablendwithfp16", "honest-listviewalphaselect",
-                "honest-listviewshadow",
+                "transparencia-off", "taskbar-transparencia-off", "sevenzin-usedpiscaling", "sevenzin-parallelmodepolicy",
+                "sevenzin-resamplemodeoverride", "sevenzin-enableresizeoptimization", "sevenzin-disableprojectedshadowsrendering", "sevenzin-disabledrawlistcaching",
+                "sevenzin-enablecommonsupersets", "sevenzin-enablecpuclipping", "sevenzin-enableeffectcaching", "sevenzin-enableimageprocessing",
+                "sevenzin-enablemegarects", "sevenzin-enableprimitivereordering", "sevenzin-enableshadow", "sevenzin-forcedesktoptreefulldirty",
+                "sevenzin-enablefrontbufferrenderchecks", "sevenzin-gammablendpencil", "sevenzin-gammablendwithfp16", "sevenzin-listviewalphaselect",
+                "sevenzin-listviewshadow",
             }),
 
         new("g-visual-explorer", "Visual", "Explorer: arquivos, pastas e busca",
             "Extensões de arquivo, recomendações de pastas, atalhos de rede e backups de busca do Explorer. Reversível.",
             new[] {
-                "honest-hidefileext", "honest-desktopbackgroundaccesspolicy", "honest-troubleshooterprefs", "honest-nolowdiskspacechecks",
-                "honest-linkresolveignorelinkinfo", "honest-noresolvesearch", "honest-noresolvetrack", "honest-nointernetopenwith",
-                "honest-automaticfoldertypediscovery", "orig-showsyncprovidernotifications", "orig-hidden",
+                "sevenzin-hidefileext", "sevenzin-desktopbackgroundaccesspolicy", "sevenzin-troubleshooterprefs", "sevenzin-nolowdiskspacechecks",
+                "sevenzin-linkresolveignorelinkinfo", "sevenzin-noresolvesearch", "sevenzin-noresolvetrack", "sevenzin-nointernetopenwith",
+                "sevenzin-automaticfoldertypediscovery", "orig-showsyncprovidernotifications", "orig-hidden",
             }),
 
         new("g-visual-fotos", "Visual", "Visualizador de Fotos do Windows",
@@ -60,15 +60,15 @@ public static class GruposAjustes
         new("g-visual-tema", "Visual", "Tema, papel de parede e menu de energia",
             "Tema escuro, cores de destaque, papel de parede e opções do menu de energia (hibernar, bloquear, suspender). Reversível.",
             new[] {
-                "tema-escuro", "honest-systemuseslighttheme", "honest-showcolorinstart", "honest-showcolorintaskbar",
-                "honest-accentcolorintitlebars", "honest-background", "orig-wallpaperstyle", "orig-tilewallpaper",
-                "orig-backgroundtype", "honest-showhibernateoption", "honest-showlockoption", "honest-showsleepoption",
+                "tema-escuro", "sevenzin-systemuseslighttheme", "sevenzin-showcolorinstart", "sevenzin-showcolorintaskbar",
+                "sevenzin-accentcolorintitlebars", "sevenzin-background", "orig-wallpaperstyle", "orig-tilewallpaper",
+                "orig-backgroundtype", "sevenzin-showhibernateoption", "sevenzin-showlockoption", "sevenzin-showsleepoption",
             }),
 
         new("g-visual-logon-sons", "Visual", "Tela de logon e sons do sistema",
             "Desliga o som de inicialização e ajusta o papel de parede de logon e os sons do Windows. Inclui chaves do perfil padrão (HKEY_USERS). Reversível.",
             new[] {
-                "som-inicializacao-off", "honest-disablestartupsound", "honest-oembackground", "orig-sistema-sound-beep",
+                "som-inicializacao-off", "sevenzin-disablestartupsound", "sevenzin-oembackground", "orig-sistema-sound-beep",
                 "orig-sistema-sound-extendedsounds", "orig-beep", "orig-extendedsounds",
             }),
 
@@ -77,7 +77,7 @@ public static class GruposAjustes
             new[] {
                 "uac-off", "uac-consent-admin", "uac-consent-user", "uac-default-consent",
                 "uac-filter-token", "uac-secure-desktop", "uac-validate-signatures", "uac-uiadesktop",
-                "uac-secureuia", "honest-enablevirtualization", "honest-enableinstallerdetection", "honest-dontdisplayfirsttimeuserexperience",
+                "uac-secureuia", "sevenzin-enablevirtualization", "sevenzin-enableinstallerdetection", "sevenzin-dontdisplayfirsttimeuserexperience",
             }),
 
         new("g-seg-defender", "Segurança", "Defender e SmartScreen",
@@ -89,8 +89,8 @@ public static class GruposAjustes
         new("g-seg-mitigacoes", "Segurança", "Mitigações de CPU e kernel (HVCI/Spectre)",
             "Desliga o isolamento de núcleo (HVCI) e mitigações Spectre/Meltdown e do kernel. Risco ALTO/CRÍTICO — reduz a segurança; exige confirmação e reinício.",
             new[] {
-                "hvci-off", "mitigacoes-off", "mitigacoes-mask", "honest-driveremappingmitigation",
-                "honest-disableexceptionchainvalidation", "honest-disablecontrolflowguardexportsuppression",
+                "hvci-off", "mitigacoes-off", "mitigacoes-mask", "sevenzin-driveremappingmitigation",
+                "sevenzin-disableexceptionchainvalidation", "sevenzin-disablecontrolflowguardexportsuppression",
             }),
 
         new("g-seg-ifeo", "Segurança", "IFEO: mitigações por processo do sistema",
@@ -112,7 +112,7 @@ public static class GruposAjustes
             "Resposta multimídia MMCSS, prioridade de primeiro plano (preset 38), prioridade de jogos e limite do svchost. Exige administrador; reversível.",
             new[] {
                 "mmcss-responsiveness", "priority-separation", "mmcss-games-gpu", "mmcss-games-prio",
-                "mmcss-games-sfio", "mmcss-games-sched", "honest-threadpriority", "honest-svchostsplitthresholdinkb",
+                "mmcss-games-sfio", "mmcss-games-sched", "sevenzin-threadpriority", "sevenzin-svchostsplitthresholdinkb",
             }),
 
         new("g-perf-prioridade-26", "Desempenho", "Prioridade de primeiro plano — preset alternativo (26)",
@@ -125,15 +125,15 @@ public static class GruposAjustes
             "Desliga inicialização rápida, power throttling e apps em segundo plano e ajusta temporizadores do sistema; inclui timer global de 1 ms (risco ALTO, pede confirmação).",
             new[] {
                 "fast-startup-off", "timer-global-1ms", "power-throttling-off", "apps-segundo-plano-off",
-                "honest-ritdemontimerpowersaveelapse", "honest-ritdemontimerpowersavecoalescing", "honest-processdcesinusethreshold", "honest-desktopheaplogging",
-                "honest-autochecktimeout", "honest-nolazymode",
+                "sevenzin-ritdemontimerpowersaveelapse", "sevenzin-ritdemontimerpowersavecoalescing", "sevenzin-processdcesinusethreshold", "sevenzin-desktopheaplogging",
+                "sevenzin-autochecktimeout", "sevenzin-nolazymode",
             }),
 
         new("g-perf-wer-mapas", "Desempenho", "Relatórios de erros (WER) e mapas offline",
             "Desliga relatórios de erros do Windows, envio de dados e download automático de mapas offline. Reversível.",
             new[] {
-                "honest-disabled", "honest-defaultconsent", "honest-defaultoverridebehavior", "honest-dontsendadditionaldata",
-                "honest-loggingdisabled", "honest-allowuntriggerednetworktrafficonsettingspage", "honest-autodownloadandupdatemapdata",
+                "sevenzin-disabled", "sevenzin-defaultconsent", "sevenzin-defaultoverridebehavior", "sevenzin-dontsendadditionaldata",
+                "sevenzin-loggingdisabled", "sevenzin-allowuntriggerednetworktrafficonsettingspage", "sevenzin-autodownloadandupdatemapdata",
             }),
 
         new("g-gpu-amd", "GPU", "AMD: Radeon Chill e power gating",
@@ -147,85 +147,85 @@ public static class GruposAjustes
         new("g-gpu-driver", "GPU", "Drivers de vídeo: TDR, HAGS e DirectX",
             "Ajustes de driver de vídeo (TDR delay, agendamento de GPU por hardware, DirectX, verificações e vsync). Médio — meça A/B e reverta se a tela piscar.",
             new[] {
-                "tdr-delay", "hags", "honest-directxuserglobalsettings", "honest-hwschtreatexperimentalasstable",
-                "honest-disableversionmismatchcheck", "honest-enableignorewin32processstatus", "honest-disablebaddrivercheckforhwprotection", "honest-disableboostedvsyncvirtualization",
-                "honest-disableindependentvidpnvsync", "honest-disablemultisourcempocheck", "honest-enablefbrvalidation", "honest-knownprocessboostmode",
-                "honest-disablelddmspriteteardown", "honest-miracastforcedisable",
+                "tdr-delay", "hags", "sevenzin-directxuserglobalsettings", "sevenzin-hwschtreatexperimentalasstable",
+                "sevenzin-disableversionmismatchcheck", "sevenzin-enableignorewin32processstatus", "sevenzin-disablebaddrivercheckforhwprotection", "sevenzin-disableboostedvsyncvirtualization",
+                "sevenzin-disableindependentvidpnvsync", "sevenzin-disablemultisourcempocheck", "sevenzin-enablefbrvalidation", "sevenzin-knownprocessboostmode",
+                "sevenzin-disablelddmspriteteardown", "sevenzin-miracastforcedisable",
             }),
 
         new("g-gpu-agendador", "GPU", "Agendador de GPU (prioridades e vsync)",
             "Prioridades do agendador de GPU e limites de apresentação/vsync. Médio — meça A/B.",
             new[] {
-                "honest-adjustworkerthreadpriority", "honest-audiodgautoboostpriority", "honest-autosynctocpupriority", "honest-debuglargesmoothenedduration",
-                "honest-foregroundpriorityboost", "honest-frameserverautoboostpriority", "honest-queuedpresentlimit", "honest-vsyncidletimeout",
+                "sevenzin-adjustworkerthreadpriority", "sevenzin-audiodgautoboostpriority", "sevenzin-autosynctocpupriority", "sevenzin-debuglargesmoothenedduration",
+                "sevenzin-foregroundpriorityboost", "sevenzin-frameserverautoboostpriority", "sevenzin-queuedpresentlimit", "sevenzin-vsyncidletimeout",
             }),
 
         new("g-telem-dados", "Telemetria", "Coleta de dados, histórico e Copilot",
             "Telemetria mínima, desliga linha do tempo, WER, Copilot e dados de diagnóstico. Reversível.",
             new[] {
                 "telemetria-minima", "historico-atividades-off", "wer-off", "copilot-off",
-                "dados-adicionais-off", "honest-disablediagnostictracing", "honest-disabletaggedenergylogging", "honest-telemetrymaxapplication",
-                "honest-telemetrymaxtagperapplication",
+                "dados-adicionais-off", "sevenzin-disablediagnostictracing", "sevenzin-disabletaggedenergylogging", "sevenzin-telemetrymaxapplication",
+                "sevenzin-telemetrymaxtagperapplication",
             }),
 
         new("g-telem-wmi", "Telemetria", "Logs de telemetria (WMI Autologger)",
             "Desliga os autologgers de WMI/diagnóstico (DiagTrack, ReadyBoot, NtfsLog, WMI_Traces etc. — 23 chaves). Reversível.",
             new[] {
-                "honest-start", "honest-lm-circular-kernel-context-logger-start", "honest-lm-cloudexperiencehostoobe-start", "honest-lm-diaglog-start",
-                "honest-lm-diagtrack-listener-start", "honest-lm-eventlog-security-start", "honest-lm-facetel-start", "honest-lm-holographicdevice-start",
-                "honest-lm-microsoft-windows-assignedaccess-trace-start", "honest-lm-microsoft-windows-setup-start", "honest-lm-nbsmlogger-start", "honest-lm-ntfslog-start",
-                "honest-lm-peauthlog-start", "honest-lm-readyboot-start", "honest-lm-refslog-start", "honest-lm-setupplatform-start",
-                "honest-lm-setupplatformtel-start", "honest-lm-spoolerlogger-start", "honest-lm-sqmlogger-start", "honest-lm-tilestore-start",
-                "honest-lm-ubpm-start", "honest-lm-wdicontextlog-start", "honest-lm-wmi-traces-start",
+                "sevenzin-start", "sevenzin-lm-circular-kernel-context-logger-start", "sevenzin-lm-cloudexperiencehostoobe-start", "sevenzin-lm-diaglog-start",
+                "sevenzin-lm-diagtrack-listener-start", "sevenzin-lm-eventlog-security-start", "sevenzin-lm-facetel-start", "sevenzin-lm-holographicdevice-start",
+                "sevenzin-lm-microsoft-windows-assignedaccess-trace-start", "sevenzin-lm-microsoft-windows-setup-start", "sevenzin-lm-nbsmlogger-start", "sevenzin-lm-ntfslog-start",
+                "sevenzin-lm-peauthlog-start", "sevenzin-lm-readyboot-start", "sevenzin-lm-refslog-start", "sevenzin-lm-setupplatform-start",
+                "sevenzin-lm-setupplatformtel-start", "sevenzin-lm-spoolerlogger-start", "sevenzin-lm-sqmlogger-start", "sevenzin-lm-tilestore-start",
+                "sevenzin-lm-ubpm-start", "sevenzin-lm-wdicontextlog-start", "sevenzin-lm-wmi-traces-start",
             }),
 
         new("g-energia-hibernacao", "Energia", "Hibernação e inicialização rápida",
             "Desliga hibernação e inicialização rápida do Windows. Reversível; requer reinício para alguns efeitos.",
             new[] {
-                "honest-allowhibernate", "honest-hibernateenabled", "honest-hibernateenableddefault", "honest-hibernatechecksummingenabled",
-                "honest-skiphibernatememorymapvalidation", "honest-hiberfilesizepercent", "honest-enableminimalhiberfile", "honest-sleepstudydisabled",
-                "honest-lm-power-hibernateenabled", "honest-hiberbootenabled", "honest-platformaoacoverride", "honest-lm-control-hibernateenabled",
+                "sevenzin-allowhibernate", "sevenzin-hibernateenabled", "sevenzin-hibernateenableddefault", "sevenzin-hibernatechecksummingenabled",
+                "sevenzin-skiphibernatememorymapvalidation", "sevenzin-hiberfilesizepercent", "sevenzin-enableminimalhiberfile", "sevenzin-sleepstudydisabled",
+                "sevenzin-lm-power-hibernateenabled", "sevenzin-hiberbootenabled", "sevenzin-platformaoacoverride", "sevenzin-lm-control-hibernateenabled",
             }),
 
         new("g-energia-timers", "Energia", "Timers e gerenciamento de energia",
             "Ajustes de timers, coalescência e gerenciamento de energia do kernel. Reversível; requer reinício.",
             new[] {
-                "honest-watchdogresumetimeout", "honest-watchdogsleeptimeout", "honest-win32calloutwatchdogbugcheckenabled", "honest-idlescaninterval",
-                "honest-ipilastclockownerdisable", "honest-coalescingtimerinterval", "honest-deepiocoalescingenabled", "honest-disableinboxpepgeneratedconstraints",
-                "honest-energyestimationenabled", "honest-enforceausteritymode", "honest-eventprocessorenabled", "honest-fxaccountingtelemetrydisabled",
-                "honest-heteromulticlassparkingenabled", "honest-idleprocessorsrequireqosmanagement", "honest-ignorecscompliancecheck", "honest-thermaltelemetryverbosity",
+                "sevenzin-watchdogresumetimeout", "sevenzin-watchdogsleeptimeout", "sevenzin-win32calloutwatchdogbugcheckenabled", "sevenzin-idlescaninterval",
+                "sevenzin-ipilastclockownerdisable", "sevenzin-coalescingtimerinterval", "sevenzin-deepiocoalescingenabled", "sevenzin-disableinboxpepgeneratedconstraints",
+                "sevenzin-energyestimationenabled", "sevenzin-enforceausteritymode", "sevenzin-eventprocessorenabled", "sevenzin-fxaccountingtelemetrydisabled",
+                "sevenzin-heteromulticlassparkingenabled", "sevenzin-idleprocessorsrequireqosmanagement", "sevenzin-ignorecscompliancecheck", "sevenzin-thermaltelemetryverbosity",
             }),
 
         new("g-audio-64", "Áudio", "Aprimoramentos de áudio (Windows 64 bits)",
             "Ajustes de áudio do Windows (aprimoramentos, áudio espacial, latência de inicialização e telemetria de áudio). Reversível.",
             new[] {
-                "honest-enablecapturemonitor", "honest-enablelogonhidcontrols", "honest-disableaudioenhancements", "honest-enableprotectedaudiodg",
-                "honest-disablespatialaudioglobal", "honest-disablespatialaudioperendpoint", "honest-disablespatialaudiovssfeature", "honest-spatialaudiohrtfonbydefault",
-                "honest-disableexemptionforbcmstartuplatency", "honest-disabletoastpolicy", "honest-disableaecstatehistory", "honest-disablepumpbackuptimer",
+                "sevenzin-enablecapturemonitor", "sevenzin-enablelogonhidcontrols", "sevenzin-disableaudioenhancements", "sevenzin-enableprotectedaudiodg",
+                "sevenzin-disablespatialaudioglobal", "sevenzin-disablespatialaudioperendpoint", "sevenzin-disablespatialaudiovssfeature", "sevenzin-spatialaudiohrtfonbydefault",
+                "sevenzin-disableexemptionforbcmstartuplatency", "sevenzin-disabletoastpolicy", "sevenzin-disableaecstatehistory", "sevenzin-disablepumpbackuptimer",
             }),
 
         new("g-audio-wow-ducking", "Áudio", "Áudio (WOW6432Node) e ducking de microfone",
             "Mais ajustes de áudio na visão 32 bits (WOW6432Node) e preferências de ducking/acessibilidade do microfone. Reversível.",
             new[] {
-                "honest-wow-audio-enablecapturemonitor", "honest-wow-audio-enablelogonhidcontrols", "honest-wow-audio-disableaudioenhancements", "honest-wow-audio-enableprotectedaudiodg",
-                "honest-wow-audio-disablespatialaudioglobal", "honest-userduckingpreference", "honest-screenreaderduckingpreference", "honest-accessibilitymonomixstate",
-                "honest-microphoneprivacytoastfired",
+                "sevenzin-wow-audio-enablecapturemonitor", "sevenzin-wow-audio-enablelogonhidcontrols", "sevenzin-wow-audio-disableaudioenhancements", "sevenzin-wow-audio-enableprotectedaudiodg",
+                "sevenzin-wow-audio-disablespatialaudioglobal", "sevenzin-userduckingpreference", "sevenzin-screenreaderduckingpreference", "sevenzin-accessibilitymonomixstate",
+                "sevenzin-microphoneprivacytoastfired",
             }),
 
         new("g-jogos-gamedvr", "Jogos", "Game DVR, Modo de Jogo e tela cheia",
             "Desliga Game DVR/captura e otimizações de tela cheia; liga o Modo de Jogo. Reversível.",
             new[] {
                 "gamedvr-off", "gamedvr-captura-off", "gamedvr-fse-off", "gamedvr-policy-off",
-                "game-mode-on", "honest-gamedvr-honoruserfsebehaviormode", "honest-gamedvr-dxgihonorfsewindowscompatible", "honest-gamedvr-efsefeatureflags",
+                "game-mode-on", "sevenzin-gamedvr-honoruserfsebehaviormode", "sevenzin-gamedvr-dxgihonorfsewindowscompatible", "sevenzin-gamedvr-efsefeatureflags",
                 "orig-jogos-allowgamedvr-value",
             }),
 
         new("g-jogos-mmc-steam", "Jogos", "MMCSS, Steam e prioridade do Discord (IFEO)",
             "Perfil MMCSS de jogos, aceleração de interface do Steam e prioridade de CPU do Discord via IFEO (estes dois pedem confirmação). Reversível.",
             new[] {
-                "honest-affinity", "honest-background-only", "honest-clock-rate", "honest-smoothscrollwebviews",
-                "honest-dwriteenable", "honest-startupmode", "honest-h264hwaccel", "honest-dpiscaling",
-                "honest-gpuaccelwebviews", "honest-gpuaccelwebviewsv3", "orig-cpupriorityclass", "orig-devicepolicy",
+                "sevenzin-affinity", "sevenzin-background-only", "sevenzin-clock-rate", "sevenzin-smoothscrollwebviews",
+                "sevenzin-dwriteenable", "sevenzin-startupmode", "sevenzin-h264hwaccel", "sevenzin-dpiscaling",
+                "sevenzin-gpuaccelwebviews", "sevenzin-gpuaccelwebviewsv3", "orig-cpupriorityclass", "orig-devicepolicy",
             }),
 
         new("g-priv-sugestoes", "Privacidade", "Sugestões, anúncios e ID de publicidade",
@@ -238,7 +238,7 @@ public static class GruposAjustes
         new("g-priv-notificacoes", "Privacidade", "Notificações, nuvem e foco",
             "Desliga notificações do Windows, sincronização do OneDrive e notificações na nuvem; ativa o Não Perturbe. Reversível.",
             new[] {
-                "notificacoes-off", "onedrive-sync-off", "honest-autoon", "honest-nocloudapplicationnotification",
+                "notificacoes-off", "onedrive-sync-off", "sevenzin-autoon", "sevenzin-nocloudapplicationnotification",
                 "orig-toastenabled",
             }),
 
@@ -252,16 +252,16 @@ public static class GruposAjustes
         new("g-kernel", "Kernel e rede", "Kernel: timers, filas e log WDF",
             "Ajustes de timers, filas e agendamento do kernel e log de drivers WDF. Médio — exige reinício; meça A/B.",
             new[] {
-                "honest-timercheckflags", "honest-serializetimerexpiration", "honest-enablepercpuclocktickscheduling", "honest-enableweruserreporting",
-                "honest-tickcountrolloverdelay", "honest-kernelworkertestflags", "honest-forceenablemutantautoboost", "honest-kernelthreadpriorityfloor",
-                "honest-maximumsharedreadyqueuesize", "honest-splitlargecaches", "honest-wdfgloballogsdisabled",
+                "sevenzin-timercheckflags", "sevenzin-serializetimerexpiration", "sevenzin-enablepercpuclocktickscheduling", "sevenzin-enableweruserreporting",
+                "sevenzin-tickcountrolloverdelay", "sevenzin-kernelworkertestflags", "sevenzin-forceenablemutantautoboost", "sevenzin-kernelthreadpriorityfloor",
+                "sevenzin-maximumsharedreadyqueuesize", "sevenzin-splitlargecaches", "sevenzin-wdfgloballogsdisabled",
             }),
 
         new("g-rede", "Kernel e rede", "Rede: TCP, NetBIOS e MMCSS",
             "Ajustes de TCP/NetBIOS por interface e throttle de rede/MMCSS; complementa os cartões de rede. Exige administrador; reversível.",
             new[] {
-                "rm-throttle-off", "rede-throttle-off", "lmhosts-off", "honest-tcptimedwaitdelay",
-                "honest-maxuserport", "honest-enablemulticast", "orig-tcpnodelay", "orig-tcpackfrequency",
+                "rm-throttle-off", "rede-throttle-off", "lmhosts-off", "sevenzin-tcptimedwaitdelay",
+                "sevenzin-maxuserport", "sevenzin-enablemulticast", "orig-tcpnodelay", "orig-tcpackfrequency",
                 "orig-tcpdelackticks", "orig-netbiosoptions",
             }),
 
@@ -275,7 +275,7 @@ public static class GruposAjustes
         new("g-sistema-restauracao", "Sistema e dispositivos", "Restauração do Sistema e idiomas",
             "Desliga a Proteção do Sistema (restauração) e a limpeza de pacotes de idioma pré-instalados. Reversível.",
             new[] {
-                "honest-disablesr", "honest-disableconfig", "honest-blockcleanupofunusedpreinstalledlangpacks",
+                "sevenzin-disablesr", "sevenzin-disableconfig", "sevenzin-blockcleanupofunusedpreinstalledlangpacks",
             }),
 
         new("g-sistema-dpc-amdkmd", "Sistema e dispositivos", "DPC, watchdog e driver AMD (amdkmdap)",
@@ -296,9 +296,9 @@ public static class GruposAjustes
             "Mouse (aceleração, limiar, sensibilidade), teclado (atraso, velocidade, fila), USB (wake, gerenciamento de energia) e armazenamento em espera moderna. Reversível.",
             new[] {
                 "mouse-aceleracao-off", "mouse-limiar1-off", "mouse-limiar2-off", "mouse-hover-off",
-                "honest-mousesensitivity", "honest-initialkeyboardindicators", "honest-keyboarddelay", "honest-keyboardspeed",
-                "honest-keyboarddataqueuesize", "honest-storaged3inmodernstandby", "honest-disablehcs0idle", "honest-allow64kloworfullspeedcontroltransfers",
-                "honest-wakeoninputdevicetypes", "honest-searchorderconfig", "honest-enhancedpowermanagementenabled",
+                "sevenzin-mousesensitivity", "sevenzin-initialkeyboardindicators", "sevenzin-keyboarddelay", "sevenzin-keyboardspeed",
+                "sevenzin-keyboarddataqueuesize", "sevenzin-storaged3inmodernstandby", "sevenzin-disablehcs0idle", "sevenzin-allow64kloworfullspeedcontroltransfers",
+                "sevenzin-wakeoninputdevicetypes", "sevenzin-searchorderconfig", "sevenzin-enhancedpowermanagementenabled",
             }),
 
         new("g-dispositivos-local-mem", "Sistema e dispositivos", "Localização e memória do sistema",

@@ -237,7 +237,23 @@ public sealed class MotorTweaks
 
     Dictionary<string, ValorAnterior> CarregarBackup()
     {
-        try { return File.Exists(_arqBackup) ? JsonSerializer.Deserialize<Dictionary<string, ValorAnterior>>(File.ReadAllText(_arqBackup)) ?? new() : new(); }
+        try
+        {
+            var d = File.Exists(_arqBackup)
+                ? JsonSerializer.Deserialize<Dictionary<string, ValorAnterior>>(File.ReadAllText(_arqBackup)) ?? new()
+                : new();
+            // Migração de builds anteriores: IDs "honest-*" passaram a ser "sevenzin-*" na marca Sevenzin.
+            bool migrou = false;
+            foreach (var chave in d.Keys.Where(k => k.StartsWith("honest-", StringComparison.OrdinalIgnoreCase)).ToList())
+            {
+                string nova = "sevenzin-" + chave["honest-".Length..];
+                if (!d.ContainsKey(nova)) d[nova] = d[chave];
+                d.Remove(chave);
+                migrou = true;
+            }
+            if (migrou) File.WriteAllText(_arqBackup, JsonSerializer.Serialize(d));
+            return d;
+        }
         catch { return new(); }
     }
     void SalvarBackup() => File.WriteAllText(_arqBackup, JsonSerializer.Serialize(_backup));
@@ -473,5 +489,5 @@ public static class CatalogoTweaks
             Colmeia.MaquinaLocal, @"SYSTEM\CurrentControlSet\Control\Power\PowerThrottling", "PowerThrottlingOff", 1, "Médio — mais consumo e calor; em notebook, menos bateria; meça A/B", true),
         new Tweak("apps-segundo-plano-off", "Desligar apps da Microsoft Store em segundo plano", "GlobalUserDisabled=1: apps da Microsoft Store deixam de rodar e atualizar sozinhos em segundo plano. Programas comuns (.exe) não são afetados.", "Desempenho",
             Colmeia.UsuarioAtual, @"Software\Microsoft\Windows\CurrentVersion\BackgroundAccessApplications", "GlobalUserDisabled", 1, "Baixo — apps da Store não atualizam nem notificam em segundo plano", false),
-    }.Concat(TweaksHonest.Todos).Concat(TweaksOriginaisRestantes.Todos).ToArray();
+    }.Concat(TweaksSevenzin.Todos).Concat(TweaksOriginaisRestantes.Todos).ToArray();
 }

@@ -400,13 +400,13 @@ public static class GpuDriverTweaks
     // (HAGS, Game DVR, TDR etc.) continuam disponiveis separadamente nos grupos de driver.
     public static readonly IReadOnlyList<PerfilGraficoGpu> PerfisGraficos = new[]
     {
-        new PerfilGraficoGpu("basic", "Básico", "Visual e desempenho", true, "honest2.nip", Array.Empty<string>()),
+        new PerfilGraficoGpu("basic", "Básico", "Visual e desempenho", true, "sevenzin2.nip", Array.Empty<string>()),
         new PerfilGraficoGpu("casual", "Casual", "Jogos do dia a dia", true, "Casual.nip", Array.Empty<string>()),
         new PerfilGraficoGpu("competitive", "Competitivo", "Foco competitivo", true, "Competitive.nip", Array.Empty<string>()),
         new PerfilGraficoGpu("fps", "FPS", "Perfil de desempenho", false, "FPS.nip", Array.Empty<string>()),
-        new PerfilGraficoGpu("fps2", "FPS 2.0", "Perfil melhorado", false, "honest.nip", Array.Empty<string>()),
+        new PerfilGraficoGpu("fps2", "FPS 2.0", "Perfil melhorado", false, "sevenzin.nip", Array.Empty<string>()),
         new PerfilGraficoGpu("latency", "Latência", "Resposta de input", false, "Latency.nip", Array.Empty<string>()),
-        new PerfilGraficoGpu("advanced", "Avançado", "Ajustes agressivos", false, "honest1.nip", Array.Empty<string>()),
+        new PerfilGraficoGpu("advanced", "Avançado", "Ajustes agressivos", false, "sevenzin1.nip", Array.Empty<string>()),
     };
 
     public static PerfilGraficoGpu? ObterPerfil(string? id) =>

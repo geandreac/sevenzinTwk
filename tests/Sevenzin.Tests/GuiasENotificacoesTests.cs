@@ -49,7 +49,7 @@ public class GuiasENotificacoesTests
     public void Catalogo_tem_tweaks_de_mouse_como_string_e_de_localizacao_confirmados()
     {
         var mouse = CatalogoTweaks.Todos.Where(t => t.Categoria == "Mouse").ToList();
-        Assert.Equal(5, mouse.Count); // 4 do catálogo + MouseSensitivity (honest.exe, 02/12/2026, valor literal "10")
+        Assert.Equal(5, mouse.Count); // 4 do catálogo + MouseSensitivity (modo original, 02/12/2026, valor literal "10")
         Assert.Contains(mouse, t => t.NomeValor == "MouseSensitivity" && t.ValorTexto == "10");
         Assert.All(mouse, t => Assert.Equal(TipoValor.String, t.Tipo)); // o original gravava REG_SZ em Control Panel\Mouse
         Assert.All(mouse, t => Assert.Equal(Colmeia.UsuarioAtual, t.Colmeia));

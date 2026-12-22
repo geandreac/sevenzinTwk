@@ -3,7 +3,7 @@ using Xunit;
 
 namespace Sevenzin.Tests;
 
-/// <summary>Itens literais restantes do honest.exe: HKEY_USERS, REG_BINARY, IFEO e estado do app original.</summary>
+/// <summary>Itens literais restantes do modo original: HKEY_USERS, REG_BINARY, IFEO e estado do app original.</summary>
 public class TweaksOriginaisRestantesTests
 {
     sealed class RegFake : IRegistro

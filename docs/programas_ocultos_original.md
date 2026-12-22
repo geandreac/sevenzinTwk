@@ -49,7 +49,7 @@
   `CreateNoWindow` + `WindowStyle.Hidden`, com timeout e saída capturada.
 - Nenhum executável de Dropbox/espelho é baixado ou executado pelo SevenzinTwks. Os ZIPs de CRU/Citizen são
   baixados das mesmas URLs do original e apenas extraídos (nunca executados); MSI/intPolicy/NVIDIA são feitos
-  nativamente (detalhes em `docs/paridade_ferramentas_honest.md`).
+  nativamente (detalhes em `docs/paridade_ferramentas_originais.md`).
 
 ## 4. Pendências reais identificadas
 1. Portar o `CorePin` nativo (isolação automática de processos de fundo durante jogos) e analisar

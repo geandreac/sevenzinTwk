@@ -111,7 +111,7 @@ public static class OtimizacoesSistema
         catch (Exception ex) { return new(false, ex.Message); }
     }
 
-    // ─────────────────────────── Grupo "Internet" / rede avançada (honest.exe, 02/12/2026) ───────────────────────────
+    // ─────────────────────────── Grupo "Internet" / rede avançada (modo original, 02/12/2026) ───────────────────────────
 
     /// <summary>Perfil TCP "Internet" do original (comandos literais Set-NetTCPSetting): MinRto 300 e
     /// ScalingHeuristics disabled. Exige administrador; reversível.</summary>
@@ -135,12 +135,12 @@ public static class OtimizacoesSistema
         catch (Exception ex) { return new(false, ex.Message); }
     }
 
-    /// <summary>Script LITERAL do honest.exe: zera as palavras-chave avançadas do 1º adaptador físico ativo
+    /// <summary>Script LITERAL do modo original: zera as palavras-chave avançadas do 1º adaptador físico ativo
     /// (RSS, InterruptModeration, FlowControl, RscIPv4/IPv6, UdpRsc, EEE; JumboPacket=1514).</summary>
     public const string ScriptKeywordsAdaptador =
         "$n=Get-NetAdapter -Physical -EA 0 | Where-Object {$_.Status -eq 'Up'} | Select-Object -First 1;if($n){  foreach($kw in '*RSS','*InterruptModeration','*FlowControl','*RscIPv4','*RscIPv6','*UdpRsc','*EEE','*JumboPacket'){    $v=0; if($kw -eq '*JumboPacket'){$v=1514};    Set-NetAdapterAdvancedProperty -Name $n.Name -RegistryKeyword $kw -RegistryValue $v -NoRestart -EA 0  }}";
 
-    /// <summary>Script LITERAL de reversão do honest.exe: reset das palavras-chave + Restart-NetAdapter.</summary>
+    /// <summary>Script LITERAL de reversão do modo original: reset das palavras-chave + Restart-NetAdapter.</summary>
     public const string ScriptKeywordsAdaptadorRestaurar =
         "$n=Get-NetAdapter -Physical -EA 0 | Where-Object {$_.Status -eq 'Up'} | Select-Object -First 1;if($n){  foreach($kw in '*RSS','*InterruptModeration','*FlowControl','*RscIPv4','*RscIPv6','*UdpRsc','*EEE','*JumboPacket'){    Reset-NetAdapterAdvancedProperty -Name $n.Name -RegistryKeyword $kw -NoRestart -EA 0  };  Restart-NetAdapter -Name $n.Name -EA 0}";
 
@@ -163,7 +163,7 @@ public static class OtimizacoesSistema
         "ms_pppoe", "ms_rdma_ndk", "ms_ndisuio", "ms_wfplwf_upper", "ms_wfplwf_lower", "ms_netbt", "ms_netbios",
     };
 
-    /// <summary>Comandos LITERAIS do honest.exe para desligar offloads, QoS e bindings (todos os adaptadores).</summary>
+    /// <summary>Comandos LITERAIS do modo original para desligar offloads, QoS e bindings (todos os adaptadores).</summary>
     public static readonly IReadOnlyList<string> ComandosDesativarRedeOriginal = new[]
     {
         "Disable-NetAdapterEncapsulatedPacketTaskOffload -Name \"*\" -ErrorAction SilentlyContinue",
@@ -191,7 +191,7 @@ public static class OtimizacoesSistema
         catch (Exception ex) { return new(false, ex.Message); }
     }
 
-    // ─────────────────────────── Defender: privacidade via Set-MpPreference (honest.exe) ───────────────────────────
+    // ─────────────────────────── Defender: privacidade via Set-MpPreference (modo original) ───────────────────────────
 
     /// <summary>Valores do original: Set-MpPreference -SubmitSamplesConsent 2 e -MAPSReporting 0.</summary>
     public static ResultadoOtimizacaoSistema AplicarDefenderPrivacidade()
@@ -216,7 +216,7 @@ public static class OtimizacoesSistema
 
     // ── Defender modo agressivo do original (antes excluído por risco; agora implementado por ordem do dono) ──
 
-    /// <summary>Comando LITERAL do honest.exe: para serviços do Defender e zera Start=4 (WinDefend, WdNisSvc,
+    /// <summary>Comando LITERAL do modo original: para serviços do Defender e zera Start=4 (WinDefend, WdNisSvc,
     /// MDCoreSvc, WdNisDrv, WdBoot, WdFilter). Requer reinício para efeito completo.</summary>
     public const string ScriptDefenderAgressivo =
         "sc.exe stop MDCoreSvc; sc.exe stop WinDefend; sc.exe stop WdNisSvc; Start-Sleep -Seconds 5;reg add HKLM\\SYSTEM\\CurrentControlSet\\Services\\WinDefend /v Start /t REG_DWORD /d 4 /f;reg add HKLM\\SYSTEM\\CurrentControlSet\\Services\\WdNisSvc /v Start /t REG_DWORD /d 4 /f;reg add HKLM\\SYSTEM\\CurrentControlSet\\Services\\MDCoreSvc /v Start /t REG_DWORD /d 4 /f;reg add HKLM\\SYSTEM\\CurrentControlSet\\Services\\WdNisDrv /v Start /t REG_DWORD /d 4 /f;reg add HKLM\\SYSTEM\\CurrentControlSet\\Services\\WdBoot /v Start /t REG_DWORD /d 4 /f;reg add HKLM\\SYSTEM\\CurrentControlSet\\Services\\WdFilter /v Start /t REG_DWORD /d 4 /f";

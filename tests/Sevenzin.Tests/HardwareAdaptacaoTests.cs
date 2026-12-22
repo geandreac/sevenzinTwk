@@ -65,7 +65,7 @@ public class HardwareAdaptacaoTests
             Assert.Equal(ComponenteHardware.GpuAmd, RequisitosHardware.ParaTweak(id));
         }
 
-        foreach (var id in new[] { "gamedvr-off", "priority-separation", "hags", "tdr-delay", "mouse-aceleracao-off", "honest-enableaeropeek" })
+        foreach (var id in new[] { "gamedvr-off", "priority-separation", "hags", "tdr-delay", "mouse-aceleracao-off", "sevenzin-enableaeropeek" })
         {
             var t = CatalogoTweaks.Todos.Single(x => x.Id == id);
             Assert.True(RequisitosHardware.EhAplicavel(t, p), $"{id} é universal e deveria aparecer");

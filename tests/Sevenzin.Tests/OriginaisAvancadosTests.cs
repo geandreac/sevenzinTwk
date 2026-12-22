@@ -4,7 +4,7 @@ using Xunit;
 
 namespace Sevenzin.Tests;
 
-/// <summary>Módulos do "Honest 2.0" embutidos no app: Serviços (49), Tarefas agendadas (71), Debloat (44),
+/// <summary>Módulos do "Sevenzin 2.0" embutidos no app: Serviços (49), Tarefas agendadas (71), Debloat (44),
 /// Windows Defender completo (Seguro/Agressivo/Restaurar) e USB Power — listas e scripts literais do original.</summary>
 public class OriginaisAvancadosTests
 {

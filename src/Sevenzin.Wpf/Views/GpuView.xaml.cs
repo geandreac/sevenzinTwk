@@ -126,8 +126,8 @@ public partial class GpuView : UserControl
         foreach (var g in _gpus) Lista.Children.Add(CartaoGpu(g));
         Lista.Children.Add(CartaoModosVideo(dados.modos));
 
-        // CRU Overclock: mesmo pacote que o honest.exe baixa e extrai na Area de Trabalho (sem executar).
-        Lista.Children.Add(Secao("Ferramentas extras (Honest)"));
+        // CRU Overclock: mesmo pacote que o modo original baixa e extrai na Area de Trabalho (sem executar).
+        Lista.Children.Add(Secao("Ferramentas extras (Sevenzin)"));
         Lista.Children.Add(CartaoCruOverclock());
     }
 
@@ -137,7 +137,7 @@ public partial class GpuView : UserControl
         sp.Children.Add(new TextBlock { Text = "CRU Overclock", FontSize = 15, FontWeight = FontWeights.SemiBold });
         sp.Children.Add(new TextBlock
         {
-            Text = "O honest.exe baixa CRU_overclock.zip (CRU.exe, reset-all.exe e restart64.exe da ToastyX) e extrai a pasta \"CRU overclock\" na Área de Trabalho; ele não executa os utilitários. O SevenzinTwks faz o mesmo download e extração segura, sem rodar nenhum executável e pedindo confirmação se a pasta já existir.",
+            Text = "O Sevenzin baixa CRU_overclock.zip (CRU.exe, reset-all.exe e restart64.exe da ToastyX) e extrai a pasta \"CRU overclock\" na Área de Trabalho; ele não executa os utilitários (mesmo fluxo do modo original). O SevenzinTwks faz o download e a extração segura, sem rodar nenhum executável e pedindo confirmação se a pasta já existir.",
             Foreground = Muted, FontSize = 12, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 6, 0, 8),
         });
         var status = new TextBlock { Text = $"Destino: {CruOverclock.CaminhoDestino()}", Foreground = Secondary, FontSize = 12, TextWrapping = TextWrapping.Wrap };
@@ -149,7 +149,7 @@ public partial class GpuView : UserControl
             if (executando) return;
             string destino = CruOverclock.CaminhoDestino();
             bool existe = Directory.Exists(destino);
-            string aviso = $"Baixar CRU_overclock.zip da origem usada pelo Honest e extrair a pasta \"CRU overclock\" em:\n{destino}\n\nOs executáveis NÃO serão executados; abra a pasta e rode o CRU manualmente se quiser."
+            string aviso = $"Baixar CRU_overclock.zip da origem usada pelo Sevenzin e extrair a pasta \"CRU overclock\" em:\n{destino}\n\nOs executáveis NÃO serão executados; abra a pasta e rode o CRU manualmente se quiser."
                 + (existe ? "\n\nA pasta já existe e será substituída." : "") + "\n\nContinuar?";
             if (MessageBox.Show(aviso, "Confirmação — CRU Overclock", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes)
                 return;

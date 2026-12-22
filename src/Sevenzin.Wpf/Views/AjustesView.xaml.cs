@@ -73,8 +73,8 @@ public partial class AjustesView : UserControl
         Lista.Children.Add(CartaoRedeAvancada());
         Lista.Children.Add(new TextBlock { Text = "Defender: privacidade (Set-MpPreference)", Style = SectionStyle });
         Lista.Children.Add(CartaoDefenderPrivacidade());
-        // Honest 2.0: grupos do original que rodam por scripts/serviços (embutidos no app; processos auxiliares ocultos).
-        Lista.Children.Add(new TextBlock { Text = "Honest 2.0 — avançado do original (embutido)", Style = SectionStyle });
+        // Sevenzin 2.0: grupos do original que rodam por scripts/serviços (embutidos no app; processos auxiliares ocultos).
+        Lista.Children.Add(new TextBlock { Text = "Sevenzin 2.0 — avançado do original (embutido)", Style = SectionStyle });
         Lista.Children.Add(CartaoAvancadoOriginal());
         AtualizarContador();
     }
@@ -84,7 +84,7 @@ public partial class AjustesView : UserControl
         var sp = new StackPanel();
         sp.Children.Add(new TextBlock
         {
-            Text = "Operações que o Honest original aplicava por scripts/serviços e que agora ficam embutidas no app (processos auxiliares ocultos, sem baixar programas externos). Exigem administrador; aplicar pede confirmação.",
+            Text = "Operações que o modo original do Sevenzin aplicava por scripts/serviços e que agora ficam embutidas no app (processos auxiliares ocultos, sem baixar programas externos). Exigem administrador; aplicar pede confirmação.",
             Foreground = Muted, FontSize = 12, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 8, 0, 6),
         });
 
@@ -559,7 +559,7 @@ public partial class AjustesView : UserControl
         var sp = new StackPanel();
         sp.Children.Add(new TextBlock
         {
-            Text = "Comandos literais do original (honest.exe): perfil TCP 'internet' (Set-NetTCPSetting -MinRto 300 -ScalingHeuristics disabled), palavras-chave avançadas do 1º adaptador físico (RSS, InterruptModeration, FlowControl, RscIPv4/6, UdpRsc, EEE, JumboPacket=1514) e offloads/QoS/bindings (Disable-NetAdapter*). Exige administrador; reversível. Desligar bindings ms_msclient/ms_server pode interromper compartilhamento de arquivos.",
+            Text = "Comandos literais do modo original (Sevenzin): perfil TCP 'internet' (Set-NetTCPSetting -MinRto 300 -ScalingHeuristics disabled), palavras-chave avançadas do 1º adaptador físico (RSS, InterruptModeration, FlowControl, RscIPv4/6, UdpRsc, EEE, JumboPacket=1514) e offloads/QoS/bindings (Disable-NetAdapter*). Exige administrador; reversível. Desligar bindings ms_msclient/ms_server pode interromper compartilhamento de arquivos.",
             Foreground = Muted, FontSize = 12, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 8),
         });
         var botoes = new WrapPanel();

@@ -3,7 +3,7 @@ using System.Diagnostics;
 namespace Sevenzin.Diagnostics;
 
 /// <summary>Allowlist do winget EXATAMENTE como confirmada na engenharia reversa
-/// (110_Honest.WindowsMedia.BuildMedia.ps1 → `$allowed=@{...}`; 05_metricas §8). Nada fora da lista
+/// (script de midia do modo original → `$allowed=@{...}`; 05_metricas §8). Nada fora da lista
 /// é instalado — e nada roda sem confirmação explícita do usuário na tela Instaladores.</summary>
 public static class WingetAllowlist
 {

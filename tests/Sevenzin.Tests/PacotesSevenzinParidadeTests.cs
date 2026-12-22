@@ -4,7 +4,7 @@ using Xunit;
 
 namespace Sevenzin.Tests;
 
-public class PacotesHonestParidadeTests
+public class PacotesSevenzinParidadeTests
 {
     static string PastaTemp()
     {
@@ -34,14 +34,14 @@ public class PacotesHonestParidadeTests
         {
             string okZip = CriarZip(Path.Combine(tmp, "ok.zip"), ("pasta/arquivo.txt", "ola"), ("pasta/sub/b.txt", "mundo"));
             string destino = Path.Combine(tmp, "destino");
-            int n = PacotesHonest.ExtrairZipSeguro(okZip, destino);
+            int n = PacotesSevenzin.ExtrairZipSeguro(okZip, destino);
             Assert.Equal(2, n);
             Assert.Equal("ola", File.ReadAllText(Path.Combine(destino, "pasta", "arquivo.txt")));
             Assert.Equal("mundo", File.ReadAllText(Path.Combine(destino, "pasta", "sub", "b.txt")));
 
             string mauZip = CriarZip(Path.Combine(tmp, "mau.zip"), ("../fora.txt", "invasao"));
             string destino2 = Path.Combine(tmp, "destino2");
-            Assert.Throws<IOException>(() => PacotesHonest.ExtrairZipSeguro(mauZip, destino2));
+            Assert.Throws<IOException>(() => PacotesSevenzin.ExtrairZipSeguro(mauZip, destino2));
             Assert.False(File.Exists(Path.Combine(tmp, "fora.txt")));
         }
         finally { try { Directory.Delete(tmp, true); } catch { } }
@@ -77,7 +77,7 @@ public class PacotesHonestParidadeTests
     }
 
     [Fact]
-    public void CitizenFiveM_xml_potato_e_clean_reproduzem_os_settings_do_honest()
+    public void CitizenFiveM_xml_potato_e_clean_reproduzem_os_settings_do_original()
     {
         string potato = CitizenFiveM.GerarXmlPcPotato("NVIDIA GeForce RTX 4070");
         string clean = CitizenFiveM.GerarXmlPcClean("NVIDIA GeForce RTX 4070");

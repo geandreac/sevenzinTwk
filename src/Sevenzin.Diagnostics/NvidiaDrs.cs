@@ -67,8 +67,8 @@ public static partial class NvidiaDrs
 
     /// <summary>
     /// Retorna a tabela exata de parametros DRS do perfil: os mesmos SettingIDs, ordem e valores dos
-    /// arquivos .nip distribuidos pelo honest.exe (honest2.nip, Casual.nip, Competitive.nip, FPS.nip,
-    /// honest.nip, Latency.nip e honest1.nip). O parametro gpu e mantido por compatibilidade;
+    /// arquivos .nip do modo original (sevenzin2.nip, Casual.nip, Competitive.nip, FPS.nip,
+    /// sevenzin.nip, Latency.nip e sevenzin1.nip). O parametro gpu e mantido por compatibilidade;
     /// o .nip original nao varia por modelo de GPU.
     /// </summary>
     public static IReadOnlyList<ParametroDrsNvidia> ObterParametrosPerfil(string perfilId) =>

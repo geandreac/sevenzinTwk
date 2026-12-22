@@ -1,7 +1,7 @@
 namespace Sevenzin.Diagnostics;
 
 /// <summary>
-/// Tabelas literais dos 7 perfis .nip distribuídos pelo honest.exe (honest2/Casual/Competitive/FPS/honest/Latency/honest1.nip).
+/// Tabelas literais dos 7 perfis .nip do modo original .
 /// Valores e SettingIDs extraídos estaticamente dos arquivos .nip referenciados pelo original; nenhum valor foi inventado.
 /// </summary>
 public static partial class NvidiaDrs
@@ -26,7 +26,7 @@ public static partial class NvidiaDrs
         var id = (perfilId ?? "").Trim().ToLowerInvariant();
         return id switch
         {
-            // Básico honest2.nip
+            // Básico sevenzin2.nip
             "basic" => new List<ParametroDrsNvidia>
             {
                 new(0x0064B541u, "Preferred refresh rate", 1u),
@@ -218,7 +218,7 @@ public static partial class NvidiaDrs
                 new(0x20FDD1F9u, "Triple buffering", 1u),
                 new(0x50166C5Eu, "", 0u),
             },
-            // FPS 2.0 honest.nip
+            // FPS 2.0 sevenzin.nip
             "fps2" => new List<ParametroDrsNvidia>
             {
                 new(0x1057EB71u, "PREFERRED_PSTATE", 1u),
@@ -278,7 +278,7 @@ public static partial class NvidiaDrs
                 new(0x20F2E572u, "", 1u),
                 new(0x50166C5Eu, "", 0u),
             },
-            // Avançado honest1.nip
+            // Avançado modo original1.nip
             "advanced" => new List<ParametroDrsNvidia>
             {
                 new(0x0064B541u, "Preferred refresh rate", 1u),
@@ -315,7 +315,7 @@ public static partial class NvidiaDrs
                 new(0x20FDD1F9u, "Triple buffering", 0u),
                 new(0x50166C5Eu, "", 0u),
             },
-            // Qualquer id desconhecido cai no perfil básico (honest2.nip), como no switch original.
+            // Qualquer id desconhecido cai no perfil básico (sevenzin2.nip), como no switch original.
             _ => new List<ParametroDrsNvidia>
             {
                 new(0x0064B541u, "Preferred refresh rate", 1u),

@@ -424,7 +424,7 @@ public partial class WindowsView : UserControl
     Border CartaoMsiIrq()
     {
         var sp = new StackPanel();
-        sp.Children.Add(new TextBlock { Text = "Estado real de MSI Mode (Message Signaled Interrupts) nos dispositivos PCI/PCIe e linhas de IRQ (somente leitura) + ferramentas nativas equivalentes ao MSI_util_v3.exe e ao intPolicy_x64.exe que o honest.exe baixa e abre.", Foreground = Muted, FontSize = 11, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 8) });
+        sp.Children.Add(new TextBlock { Text = "Estado real de MSI Mode (Message Signaled Interrupts) nos dispositivos PCI/PCIe e linhas de IRQ (somente leitura) + ferramentas nativas equivalentes ao MSI_util_v3.exe e ao intPolicy_x64.exe do modo original.", Foreground = Muted, FontSize = 11, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 8) });
         var hostLista = new StackPanel();
         hostLista.Children.Add(new TextBlock { Text = "Lendo dispositivos PCI e IRQs...", Foreground = Secondary, FontSize = 12 });
         sp.Children.Add(hostLista);
@@ -464,7 +464,7 @@ public partial class WindowsView : UserControl
         sp.Children.Add(new TextBlock { Text = "Ferramentas nativas (MSI_util_v3 + intPolicy)", FontWeight = FontWeights.SemiBold, FontSize = 13, Margin = new Thickness(0, 14, 0, 4) });
         sp.Children.Add(new TextBlock
         {
-            Text = "Equivalem aos utilitários que o Honest baixa e abre, sem executar binários externos: MSI_util_v3 grava MSISupported, MessageNumberLimit (vazio remove) e DevicePriority (0=Undefined/remover, 1=Low, 2=Normal, 3=High); intPolicy grava DevicePolicy (0..5) e, para 4=Specified processors, a máscara AssignmentSetOverride. O estado original dos 5 valores é salvo em %LOCALAPPDATA%\\Sevenzin\\interrupcao-backup.json antes da primeira alteração. Reinicie o dispositivo/PC para efetivar. Risco: combinação errada pode travar dispositivos.",
+            Text = "Equivalem aos utilitários do modo original, sem executar binários externos: MSI_util_v3 grava MSISupported, MessageNumberLimit (vazio remove) e DevicePriority (0=Undefined/remover, 1=Low, 2=Normal, 3=High); intPolicy grava DevicePolicy (0..5) e, para 4=Specified processors, a máscara AssignmentSetOverride. O estado original dos 5 valores é salvo em %LOCALAPPDATA%\\Sevenzin\\interrupcao-backup.json antes da primeira alteração. Reinicie o dispositivo/PC para efetivar. Risco: combinação errada pode travar dispositivos.",
             Foreground = Muted, FontSize = 11.5, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 8),
         });
 

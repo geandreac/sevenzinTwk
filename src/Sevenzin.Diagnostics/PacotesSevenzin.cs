@@ -7,14 +7,14 @@ namespace Sevenzin.Diagnostics;
 public sealed record ProgressoPacote(string Etapa, int? Percentual = null);
 
 /// <summary>Resultado de uma operacao de pacote externo (CRU, Citizen etc.).</summary>
-public sealed record ResultadoPacoteHonest(bool Ok, string Mensagem, string? Caminho = null, int Arquivos = 0);
+public sealed record ResultadoPacoteSevenzin(bool Ok, string Mensagem, string? Caminho = null, int Arquivos = 0);
 
 /// <summary>
-/// Utilitarios compartilhados para os pacotes que o honest.exe baixa em runtime (CRU_overclock.zip e
+/// Utilitarios compartilhados para os pacotes que o modo original baixa em runtime (CRU_overclock.zip e
 /// pacotes Citizen FPS/Priv/Clean). Mantem o mesmo User-Agent do original ("Other"), TLS 1.2+,
 /// extracao segura contra zip-slip e nunca executa nenhum binario baixado.
 /// </summary>
-public static class PacotesHonest
+public static class PacotesSevenzin
 {
     static readonly HttpClient Http = CriarCliente();
 

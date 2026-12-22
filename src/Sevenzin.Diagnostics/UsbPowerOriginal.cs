@@ -8,7 +8,7 @@ namespace Sevenzin.Diagnostics;
 public sealed record ValorUsbBackup(string CaminhoRelativo, string Nome, string Tipo, string Dado);
 
 /// <summary>
-/// "Dispositivos USB" ("USB Power Management") do honest.exe (02/12/2026): zera (DWORD 0) os valores
+/// "Dispositivos USB" ("USB Power Management") do modo original (02/12/2026): zera (DWORD 0) os valores
 /// <c>EnhancedPowerManagementEnabled</c> (chave do dispositivo) e <c>AllowIdleIrpInD3</c>,
 /// <c>EnableSelectiveSuspend</c>, <c>SelectiveSuspendEnabled</c>, <c>SelectiveSuspendOn</c>
 /// (chave Device Parameters) em cada dispositivo em <c>HKLM\SYSTEM\CurrentControlSet\Enum\USB</c>,

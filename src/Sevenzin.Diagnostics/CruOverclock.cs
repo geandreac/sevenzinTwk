@@ -1,7 +1,7 @@
 namespace Sevenzin.Diagnostics;
 
 /// <summary>
-/// CRU Overclock do honest.exe: o original baixa CRU_overclock.zip (CRU.exe, reset-all.exe e restart64.exe
+/// CRU Overclock do modo original: o original baixa CRU_overclock.zip (CRU.exe, reset-all.exe e restart64.exe
 /// da ToastyX), extrai para a Area de Trabalho e avisa que o arquivo foi extraido; nao executa nada.
 /// Aqui repetimos o mesmo fluxo (mesma URL, mesma pasta "CRU overclock" na Area de Trabalho), com extracao
 /// segura contra zip-slip e confirmacao previa quando a pasta ja existe. Nenhum executavel e iniciado.
@@ -18,7 +18,7 @@ public static class CruOverclock
         Path.Combine(string.IsNullOrWhiteSpace(pastaDesktop) ? PastaDesktopPadrao : pastaDesktop!, PastaExtraida);
 
     /// <summary>Versao local (testavel, sem rede) da extracao do CRU na pasta escolhida.</summary>
-    public static ResultadoPacoteHonest ExtrairZipLocal(string caminhoZip, string pastaDesktop, bool sobrescrever = false)
+    public static ResultadoPacoteSevenzin ExtrairZipLocal(string caminhoZip, string pastaDesktop, bool sobrescrever = false)
     {
         string destino = Path.Combine(pastaDesktop, PastaExtraida);
         try
@@ -27,7 +27,7 @@ public static class CruOverclock
                 return new(false, $"A pasta '{PastaExtraida}' ja existe. Confirme a substituicao para extrair novamente.", destino);
             if (Directory.Exists(destino)) Directory.Delete(destino, recursive: true);
             Directory.CreateDirectory(pastaDesktop);
-            int arquivos = PacotesHonest.ExtrairZipSeguro(caminhoZip, pastaDesktop, sobrescrever: true);
+            int arquivos = PacotesSevenzin.ExtrairZipSeguro(caminhoZip, pastaDesktop, sobrescrever: true);
             return new(true, $"CRU_overclock extraido para '{destino}' ({arquivos} arquivo(s)).", destino, arquivos);
         }
         catch (Exception ex)
@@ -38,10 +38,10 @@ public static class CruOverclock
 
     /// <summary>
     /// Baixa o CRU_overclock.zip na pasta temporaria e extrai para a Area de Trabalho (mesmo resultado do
-    /// botao do honest.exe). Se a pasta de destino ja existir e <paramref name="sobrescrever"/> for false,
+    /// botao do modo original). Se a pasta de destino ja existir e <paramref name="sobrescrever"/> for false,
     /// retorna Ok=false sem apagar nada.
     /// </summary>
-    public static async Task<ResultadoPacoteHonest> BaixarEExtrairAsync(
+    public static async Task<ResultadoPacoteSevenzin> BaixarEExtrairAsync(
         string? pastaDesktop = null,
         bool sobrescrever = false,
         IProgress<ProgressoPacote>? progresso = null,
@@ -56,7 +56,7 @@ public static class CruOverclock
                 return new(false, $"A pasta '{PastaExtraida}' ja existe na Area de Trabalho. Confirme a substituicao para extrair novamente.", destino);
 
             progresso?.Report(new("Baixando CRU_overclock.zip...", 0));
-            long bytes = await PacotesHonest.BaixarArquivoAsync(UrlZip, tempZip,
+            long bytes = await PacotesSevenzin.BaixarArquivoAsync(UrlZip, tempZip,
                 pct => progresso?.Report(new("Baixando CRU_overclock.zip...", pct)), ct).ConfigureAwait(false);
             if (bytes < 1000)
                 return new(false, "Arquivo CRU_overclock.zip corrompido ou incompleto.", destino);

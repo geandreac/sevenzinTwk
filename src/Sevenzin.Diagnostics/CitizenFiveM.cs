@@ -3,11 +3,11 @@ using System.Xml;
 
 namespace Sevenzin.Diagnostics;
 
-/// <summary>Um dos tres pacotes Citizen (FPS/Priv/Clean) que o honest.exe baixa e aplica em %LocalAppData%\\FiveM\\FiveM.app.</summary>
+/// <summary>Um dos tres pacotes Citizen (FPS/Priv/Clean) que o modo original baixa e aplica em %LocalAppData%\\FiveM\\FiveM.app.</summary>
 public sealed record PacoteCitizen(string Id, string Nome, string Descricao, string Url, string ChaveArquivo);
 
 /// <summary>
-/// Paridade com os "FiveM Custom Configurations" do honest.exe:
+/// Paridade com os "FiveM Custom Configurations" do modo original:
 /// - Citizen Priv/FPS/Clean: baixa 2.zip/1.zip/4.zip, limpa FiveM.app\\citizen e extrai o pacote (raiz citizen/) em FiveM.app.
 ///   Diferenca de seguranca: antes de limpar, move a pasta citizen atual para um backup em %LocalAppData%\\Sevenzin\\Backups\\FiveM,
 ///   com botao de restauracao (o original apagava sem backup).
@@ -38,7 +38,7 @@ public static class CitizenFiveM
     static string PastaCitizen(string pastaFiveM) => Path.Combine(pastaFiveM, "citizen");
 
     /// <summary>Baixa o pacote da mesma URL do original e aplica em FiveM.app (com backup da pasta citizen).</summary>
-    public static async Task<ResultadoPacoteHonest> AplicarAsync(
+    public static async Task<ResultadoPacoteSevenzin> AplicarAsync(
         PacoteCitizen pacote,
         string? pastaFiveM = null,
         string? pastaBackups = null,
@@ -54,7 +54,7 @@ public static class CitizenFiveM
         try
         {
             progresso?.Report(new($"Baixando {pacote.Nome}...", 0));
-            long bytes = await PacotesHonest.BaixarArquivoAsync(pacote.Url, tempZip,
+            long bytes = await PacotesSevenzin.BaixarArquivoAsync(pacote.Url, tempZip,
                 pct => progresso?.Report(new($"Baixando {pacote.Nome}...", pct)), ct).ConfigureAwait(false);
             if (bytes < 1000)
                 return new(false, $"Arquivo do {pacote.Nome} corrompido ou incompleto.");
@@ -79,7 +79,7 @@ public static class CitizenFiveM
     /// Versao local (testavel, sem rede): valida o ZIP, move citizen atual para backup, extrai o ZIP em
     /// FiveM.app (o pacote contem a pasta citizen/ na raiz) e restaura o backup automaticamente se a extracao falhar.
     /// </summary>
-    public static ResultadoPacoteHonest AplicarZipLocal(
+    public static ResultadoPacoteSevenzin AplicarZipLocal(
         string caminhoZip,
         string pastaFiveM,
         string pastaBackups,
@@ -129,13 +129,13 @@ public static class CitizenFiveM
             }
             else if (Directory.Exists(citizen))
             {
-                var (_, travados) = PacotesHonest.LimparPasta(citizen);
+                var (_, travados) = PacotesSevenzin.LimparPasta(citizen);
                 if (travados.Count > 0)
                     return new(false, "Arquivos travados pelo FiveM: " + string.Join(", ", travados.Take(5)));
             }
 
             progresso?.Report(new("Extraindo pacote...", null));
-            int arquivos = PacotesHonest.ExtrairZipSeguro(caminhoZip, pastaFiveM, sobrescrever: true);
+            int arquivos = PacotesSevenzin.ExtrairZipSeguro(caminhoZip, pastaFiveM, sobrescrever: true);
             progresso?.Report(new("Pacote aplicado.", 100));
             PodarBackups(pastaBackups);
             string msg = backup is null
@@ -187,7 +187,7 @@ public static class CitizenFiveM
     }
 
     /// <summary>Restaura o backup mais recente da pasta citizen (o citizen atual e guardado como removido_*).</summary>
-    public static ResultadoPacoteHonest RestaurarUltimoBackup(string? pastaFiveM = null, string? pastaBackups = null)
+    public static ResultadoPacoteSevenzin RestaurarUltimoBackup(string? pastaFiveM = null, string? pastaBackups = null)
     {
         string fiveM = pastaFiveM ?? PastaFiveM;
         string backups = pastaBackups ?? PastaBackupsPadrao;
@@ -231,7 +231,7 @@ public static class CitizenFiveM
         return "Unknown";
     }
 
-    // Template literal extraido do honest.exe (linha 355032): graficos no minimo; apenas os 4 campos de video
+    // Template literal extraido do modo original (linha 355032): graficos no minimo; apenas os 4 campos de video
     // (Largura/Altura/Hz/VSync) e a descricao da GPU mudam entre PC Potato e PC Clean.
     const string TemplateSettings = """
 <?xml version="1.0" encoding="UTF-8"?>
@@ -326,7 +326,7 @@ public static class CitizenFiveM
         return xml;
     }
 
-    static ResultadoPacoteHonest CriarXml(string nomeArquivo, string xml, string? pastaFiveM, string? appDataRoaming)
+    static ResultadoPacoteSevenzin CriarXml(string nomeArquivo, string xml, string? pastaFiveM, string? appDataRoaming)
     {
         if (!Directory.Exists(pastaFiveM ?? PastaFiveM))
             return new(false, "FiveM nao instalado (pasta FiveM.app nao encontrada).");
@@ -344,11 +344,11 @@ public static class CitizenFiveM
         }
     }
 
-    /// <summary>Cria %AppData%\CitizenFX\PC Potato.xml (1280x1024@75, VSync ligado) como o botao do honest.exe.</summary>
-    public static ResultadoPacoteHonest CriarPcPotato(string? pastaFiveM = null, string? appDataRoaming = null, string? videoCardDescription = null) =>
+    /// <summary>Cria %AppData%\CitizenFX\PC Potato.xml (1280x1024@75, VSync ligado) como o botao do modo original.</summary>
+    public static ResultadoPacoteSevenzin CriarPcPotato(string? pastaFiveM = null, string? appDataRoaming = null, string? videoCardDescription = null) =>
         CriarXml("PC Potato.xml", GerarXmlPcPotato(videoCardDescription ?? DescricaoVideoCard()), pastaFiveM, appDataRoaming);
 
-    /// <summary>Cria %AppData%\CitizenFX\PC Clean.xml (1920x1080@60, VSync desligado) como o botao do honest.exe.</summary>
-    public static ResultadoPacoteHonest CriarPcClean(string? pastaFiveM = null, string? appDataRoaming = null, string? videoCardDescription = null) =>
+    /// <summary>Cria %AppData%\CitizenFX\PC Clean.xml (1920x1080@60, VSync desligado) como o botao do modo original.</summary>
+    public static ResultadoPacoteSevenzin CriarPcClean(string? pastaFiveM = null, string? appDataRoaming = null, string? videoCardDescription = null) =>
         CriarXml("PC Clean.xml", GerarXmlPcClean(videoCardDescription ?? DescricaoVideoCard()), pastaFiveM, appDataRoaming);
 }

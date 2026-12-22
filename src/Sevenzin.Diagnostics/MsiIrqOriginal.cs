@@ -4,13 +4,13 @@ using Microsoft.Win32;
 
 namespace Sevenzin.Diagnostics;
 
-/// <summary>Um dispositivo do "MSI/IRQ Features" do honest.exe e o valor original das 4 chaves (null = ausente).</summary>
+/// <summary>Um dispositivo do "MSI/IRQ Features" do modo original e o valor original das 4 chaves (null = ausente).</summary>
 public sealed record DispositivoMsiIrq(
     string DeviceName, string DeviceType, string RegistryPath,
     [property: JsonPropertyName("MSISupported")] int? MsiSupported, int? MessageNumberLimit, int? DevicePriority, int? DevicePolicy);
 
 /// <summary>
-/// "MSI/IRQ Features" do honest.exe (02/12/2026): ativa MSI (MSISupported=1), remove MessageNumberLimit e
+/// "MSI/IRQ Features" do modo original (02/12/2026): ativa MSI (MSISupported=1), remove MessageNumberLimit e
 /// DevicePriority e define DevicePolicy=0 (removendo AssignmentSetOverride) numa GPU dedicada (NVIDIA/AMD),
 /// nos controladores USB (xHCI/EHCI) e nos dispositivos de áudio — filtros e ordem literais do original.
 /// Backup JSON (mesmo formato/campos do original) antes de aplicar; restauração usa o backup ou, sem ele,
@@ -29,7 +29,7 @@ public static class MsiIrqOriginal
     internal static string ArquivoBackupPadrao => Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Sevenzin", "msi-irq-backup.json");
 
-    /// <summary>Caminho de backup usado pelo honest.exe original (lido como fallback na restauração).</summary>
+    /// <summary>Caminho de backup usado pelo modo original original (lido como fallback na restauração).</summary>
     internal static string ArquivoBackupOriginal => Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "honestTweaks", "msi_backup.json");
 

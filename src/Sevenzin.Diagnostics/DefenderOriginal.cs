@@ -4,14 +4,14 @@ namespace Sevenzin.Diagnostics;
 
 public enum TipoEscritaDefender { Dword, String, Apagar }
 
-/// <summary>Uma escrita/remoção de registro do "Win Defender" do honest.exe (Hive: HKLM ou HKCU).</summary>
+/// <summary>Uma escrita/remoção de registro do "Win Defender" do modo original (Hive: HKLM ou HKCU).</summary>
 public sealed record EscritaDefender(string Hive, string Caminho, string Nome, TipoEscritaDefender Tipo, int Dword = 0, string Texto = "");
 
 /// <summary>
-/// "Windows Defender" do honest.exe (02/12/2026): modos Seguro e Agressivo, com restauração completa.
+/// "Windows Defender" do modo original (02/12/2026): modos Seguro e Agressivo, com restauração completa.
 /// Valores literais do código descompilado (<c>_0005_2008</c>, <c>_000F_2008</c>, <c>_0008_2003</c>).
 /// Única divergência: a tarefa de persistência chama-se <c>Sevenzin-DefenderDisable</c> e o script fica em
-/// <c>%ProgramData%\Sevenzin\defender-disable.ps1</c> (o original usava "Honest Programs"/"honestOS-…");
+/// <c>%ProgramData%\Sevenzin\defender-disable.ps1</c> (o original usava "Programas do modo original"/"honestOS-…");
 /// não baixamos o MinSudo externo do original — as gravações usam a elevação do próprio app.
 /// </summary>
 public static class DefenderOriginal

@@ -8,7 +8,7 @@ namespace Sevenzin.Tests;
 
 public class NvidiaModoImagemTests
 {
-    // Hash SHA-256 canonico (id|tipo|valor|nome, na ordem do .nip) dos 7 arquivos .nip distribuidos pelo honest.exe.
+    // Hash SHA-256 canonico (id|tipo|valor|nome, na ordem do .nip) dos 7 arquivos .nip do modo original.
     static readonly (string Id, int Count, string Sha256)[] PerfisOriginais =
     {
         ("basic", 20, "fec25629e398204dae7ad3ea5acc5e713759fbfd203f7803b604c43507cbbd1c"),
@@ -25,7 +25,7 @@ public class NvidiaModoImagemTests
             $"{p.SettingId}|{(p.EhBinario ? "Binary" : "Dword")}|{(p.ValorBinario is { } b ? Convert.ToBase64String(b) : p.Valor.ToString(System.Globalization.CultureInfo.InvariantCulture))}|{p.Nome}"));
 
     [Fact]
-    public void Os_7_perfis_sao_identicos_aos_nip_originais_do_honest()
+    public void Os_7_perfis_sao_identicos_aos_nip_originais_do_original()
     {
         foreach (var (id, count, hash) in PerfisOriginais)
         {
@@ -34,7 +34,7 @@ public class NvidiaModoImagemTests
             string sha = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(Canonico(ps)))).ToLowerInvariant();
             Assert.Equal(hash, sha);
         }
-        // ID desconhecido cai no honest2.nip (basico), como no switch original.
+        // ID desconhecido cai no sevenzin2.nip (basico), como no switch original.
         Assert.Equal(20, NvidiaDrs.ObterParametrosPerfil("nao-existe").Count);
         Assert.Equal(66, NvidiaDrs.TodosSettingIdsGerenciados.Distinct().Count());
     }

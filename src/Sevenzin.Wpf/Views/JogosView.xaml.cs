@@ -213,10 +213,10 @@ public partial class JogosView : UserControl
     Border CartaoFiveMCitizen()
     {
         var sp = new StackPanel();
-        sp.Children.Add(new TextBlock { Text = "FiveM e GTA V — extras do Honest (Citizen e settings.xml)", Style = SectionLabel });
+        sp.Children.Add(new TextBlock { Text = "FiveM e GTA V — extras do Sevenzin (Citizen e settings.xml)", Style = SectionLabel });
         sp.Children.Add(new TextBlock
         {
-            Text = "Mesmos pacotes e configurações que o Honest aplica na tela do FiveM: Citizen Priv (2.zip), Citizen FPS (1.zip) e Citizen Clean (4.zip) baixam e substituem %LOCALAPPDATA%\\FiveM\\FiveM.app\\citizen; PC Potato e PC Clean criam %APPDATA%\\CitizenFX\\PC Potato.xml / PC Clean.xml. Feche o FiveM antes de aplicar um pacote Citizen. O SevenzinTwks guarda backup da pasta citizen atual e permite restaurar.",
+            Text = "Pacotes e configurações do Sevenzin para FiveM (mesmo fluxo do modo original): Citizen Priv (2.zip), Citizen FPS (1.zip) e Citizen Clean (4.zip) baixam e substituem %LOCALAPPDATA%\\FiveM\\FiveM.app\\citizen; PC Potato e PC Clean criam %APPDATA%\\CitizenFX\\PC Potato.xml / PC Clean.xml. Feche o FiveM antes de aplicar um pacote Citizen. O SevenzinTwks guarda backup da pasta citizen atual e permite restaurar.",
             Foreground = Muted, FontSize = 12, Margin = new Thickness(0, 2, 0, 8), TextWrapping = TextWrapping.Wrap,
         });
 

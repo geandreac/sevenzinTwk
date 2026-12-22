@@ -3,7 +3,7 @@ using Xunit;
 
 namespace Sevenzin.Tests;
 
-/// <summary>Comandos literais do honest.exe (02/12/2026) para rede avançada e privacidade do Defender.</summary>
+/// <summary>Comandos literais do modo original (02/12/2026) para rede avançada e privacidade do Defender.</summary>
 public class RedeAvancadaTests
 {
     [Fact]

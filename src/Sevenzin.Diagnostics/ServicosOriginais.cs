@@ -3,7 +3,7 @@ using Microsoft.Win32;
 
 namespace Sevenzin.Diagnostics;
 
-/// <summary>Ajuste "Serviços" do honest.exe (02/12/2026): desativa 49 serviços não essenciais via
+/// <summary>Ajuste "Serviços" do modo original (02/12/2026): desativa 49 serviços não essenciais via
 /// <c>sc config … start= disabled</c> e a tarefa agendada UCPD velocity, com backup dos valores Start
 /// atuais em JSON local para restaurar exatamente. Lista literal do código descompilado.</summary>
 public static class ServicosOriginais

@@ -2,10 +2,10 @@ using System.Text;
 
 namespace Sevenzin.Diagnostics;
 
-/// <summary>Um app do Debloat do honest.exe: Id do pacote Appx, nome exibido e StoreId (quando havia).</summary>
+/// <summary>Um app do Debloat do modo original: Id do pacote Appx, nome exibido e StoreId (quando havia).</summary>
 public sealed record AppDebloatOriginal(string Id, string Nome, string? StoreId = null);
 
-/// <summary>Ajuste "Debloat" do honest.exe (02/12/2026): remove 44 apps pré-instalados (pacote provisionado +
+/// <summary>Ajuste "Debloat" do modo original (02/12/2026): remove 44 apps pré-instalados (pacote provisionado +
 /// pacote de todos os usuários) via PowerShell oculto, sem baixar binário externo (o MinSudo do original não é
 /// usado; roda com a elevação do próprio SevenzinTwks). Lista literal do código descompilado.</summary>
 public static class DebloatAppxOriginal
