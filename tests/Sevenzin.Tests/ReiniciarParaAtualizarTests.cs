@@ -69,12 +69,13 @@ public class ReiniciarParaAtualizarTests(ITestOutputHelper saida)
     }
 
     [Fact]
-    public void Perfil_casual_respeita_notebook()
+    public void Perfis_seguem_os_nip_originais_sem_variacao_por_notebook()
     {
         static uint Energia(string gpu) => NvidiaDrs.ObterParametrosPerfil("casual",
             new InfoGpu(gpu, null, null, null, null, FabricanteGpu.Nvidia, null, false)).First(p => p.SettingId == NvidiaDrs.IdPowerManagementMode).Valor;
+        // O Casual.nip original usa Power management mode = 1 (Prefer maximum performance) em qualquer GPU.
         Assert.Equal(1u, Energia("NVIDIA GeForce RTX 4060 Ti"));
-        Assert.Equal(0u, Energia("NVIDIA GeForce RTX 4060 Laptop GPU"));
+        Assert.Equal(1u, Energia("NVIDIA GeForce RTX 4060 Laptop GPU"));
     }
 
     // Só leitura no driver real; em máquina sem NVIDIA não verifica nada.

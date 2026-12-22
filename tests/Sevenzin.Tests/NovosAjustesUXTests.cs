@@ -192,9 +192,9 @@ public class NovosAjustesUXTests
             var drs = NvidiaDrs.ObterParametrosPerfil(p.Id);
             Assert.NotEmpty(drs);
             Assert.Contains(drs, x => x.SettingId == NvidiaDrs.IdPowerManagementMode);
-            Assert.Contains(drs, x => x.SettingId == NvidiaDrs.IdTextureFilteringQuality);
+            if (p.Id != "fps2") Assert.Contains(drs, x => x.SettingId == NvidiaDrs.IdTextureFilteringQuality); // honest.nip nao tem Quality
             Assert.Contains(drs, x => x.SettingId == NvidiaDrs.IdMaxPrerenderedFrames);
-            Assert.Contains(drs, x => x.SettingId == NvidiaDrs.IdVerticalSync);
+            if (p.Id is "basic" or "latency" or "advanced") Assert.Contains(drs, x => x.SettingId == NvidiaDrs.IdVerticalSync);
 
             var resumo = string.Join("|", drs.Select(x => $"{x.SettingId:X8}={x.Valor:X8}")) + $"|RT={p.RayTracingDisponivel}";
             assinaturas.Add(resumo);

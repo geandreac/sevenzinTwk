@@ -7,8 +7,12 @@ public sealed record ParametroDrsNvidia(
     uint SettingId,
     string Nome,
     uint Valor,
-    string DescricaoValor,
-    bool OpcionalNoDriver = false);
+    string DescricaoValor = "",
+    bool OpcionalNoDriver = false,
+    byte[]? ValorBinario = null)
+{
+    public bool EhBinario => ValorBinario is not null;
+}
 
 /// <summary>Resultado da aplicação ou restauração de perfil direto no banco DRS do driver NVIDIA (`nvapi64.dll`).</summary>
 public sealed record ResultadoDrsNvidia(
@@ -31,7 +35,7 @@ public sealed record VerificacaoDrsNvidia(
 /// Altera de verdade o *Base Profile* (Global Profile) lido pelo Painel da NVIDIA e pelo NVIDIA Profile Inspector,
 /// sem baixar nenhum binário externo e permitindo restaurar os padrões de fábrica com 1 clique.
 /// </summary>
-public static class NvidiaDrs
+public static partial class NvidiaDrs
 {
     // IDs oficiais NvApiDriverSettings.h + CustomSettingNames.xml (NVIDIA Profile Inspector)
     public const uint IdPowerManagementMode = 0x1057EB71;         // PREFERRED_PSTATE_ID (0 = Normal/Adaptive, 1 = Prefer Max Performance)
@@ -51,176 +55,28 @@ public static class NvidiaDrs
     // Painel NVIDIA › "Ajustar as configurações da imagem com a Visualização" (achado comparando o Base Profile nas três
     // opções da página): 0 = "Use as configurações de imagens avançadas em 3D"; 1 = modos guiados ("Deixar que o aplicativo
     // 3D decida" e "Usar minhas preferências"), que ao aplicar sobrescrevem V-Sync, filtragem e antisserrilhamento.
-    public const uint IdModoImagemPainel = 0x1094F1F7;
+    public const uint IdModoImagemPainel = 0x1094F1F7; // 0x1094F1F7 = "VRR requested state" nos .nip originais
+    public const uint IdVrrRequestedState = 0x1094F1F7;
     public const uint ModoImagemAvancado = 0u;
 
     public const uint VsyncPadraoAplicativo = 0x60925292;
     public const uint VsyncForcarDesligado = 0x08416747;
 
-    /// <summary>Todos os SettingIDs gerenciados pelo Sevenzin para restauração limpa ao remover o perfil.</summary>
-    public static readonly IReadOnlyList<uint> TodosSettingIdsGerenciados = new uint[]
-    {
-        IdPowerManagementMode,
-        IdTextureFilteringQuality,
-        IdAnisoSampleOptimization,
-        IdTrilinearOptimization,
-        IdNegativeLodBias,
-        IdMaxPrerenderedFrames,
-        IdLowLatencyCpl,
-        IdUltraLowLatencyEnabled,
-        IdVerticalSync,
-        IdThreadedOptimization,
-        IdShaderDiskCache,
-        IdPreferredRefreshRate,
-        IdTripleBuffering,
-        IdMaximumFramesAllowed,
-        IdModoImagemPainel,
-    };
+    /// <summary>Todos os SettingIDs dos 7 perfis originais (66 IDs unicos) para restauracao limpa ao remover o perfil.</summary>
+    public static IReadOnlyList<uint> TodosSettingIdsGerenciados => TodosSettingIdsOriginais;
 
     /// <summary>
-    /// Retorna a tabela exata de parâmetros DRS para cada um dos 7 perfis gráficos exclusivos.
-    /// Cada perfil possui combinação própria de P-State, filtragem de textura, fila de quadros, Low Latency, VSync e Threading.
+    /// Retorna a tabela exata de parametros DRS do perfil: os mesmos SettingIDs, ordem e valores dos
+    /// arquivos .nip distribuidos pelo honest.exe (honest2.nip, Casual.nip, Competitive.nip, FPS.nip,
+    /// honest.nip, Latency.nip e honest1.nip). O parametro gpu e mantido por compatibilidade;
+    /// o .nip original nao varia por modelo de GPU.
     /// </summary>
     public static IReadOnlyList<ParametroDrsNvidia> ObterParametrosPerfil(string perfilId) =>
         ObterParametrosPerfil(perfilId, null);
 
-    /// <summary>
-    /// Retorna os parâmetros DRS adaptados à configuração real da GPU detectada (Desktop vs Notebook / série).
-    /// </summary>
-    public static IReadOnlyList<ParametroDrsNvidia> ObterParametrosPerfil(string perfilId, InfoGpu? gpu)
-    {
-        var id = (perfilId ?? "").Trim().ToLowerInvariant();
-        bool ehNotebook = NvidiaDebloat.EhNotebookGpu(gpu?.Adaptador);
-
-        var baseLista = id switch
-        {
-            "basic" => new List<ParametroDrsNvidia>
-            {
-                new(IdPowerManagementMode, "Power management mode", 0u, "Normal / Adaptive"),
-                new(IdTextureFilteringQuality, "Texture filtering - Quality", 0x00000000u, "Quality"),
-                new(IdAnisoSampleOptimization, "Texture filtering - Anisotropic sample optimization", 0u, "Off"),
-                new(IdTrilinearOptimization, "Texture filtering - Trilinear optimization", 0u, "On"),
-                new(IdNegativeLodBias, "Texture filtering - Negative LOD bias", 1u, "Clamp"),
-                new(IdMaxPrerenderedFrames, "Maximum pre-rendered frames", 0u, "Use the 3D application setting"),
-                new(IdMaximumFramesAllowed, "Maximum frames allowed", 0u, "Default", OpcionalNoDriver: true),
-                new(IdLowLatencyCpl, "Low Latency Mode", 0u, "Off"),
-                new(IdUltraLowLatencyEnabled, "Ultra-Low Latency", 0u, "Off"),
-                new(IdVerticalSync, "Vertical Sync", VsyncPadraoAplicativo, "Use the 3D application setting"),
-                new(IdThreadedOptimization, "Threaded optimization", 0u, "Auto"),
-                new(IdShaderDiskCache, "Shader Cache", 1u, "On", OpcionalNoDriver: true),
-                new(IdPreferredRefreshRate, "Preferred refresh rate", 0u, "Application-controlled"),
-                new(IdTripleBuffering, "Triple buffering", 0u, "Off"),
-            },
-            "casual" => new List<ParametroDrsNvidia>
-            {
-                // Em notebook no perfil Casual preserva economia térmica/bateria; em desktop usa Max Performance
-                new(IdPowerManagementMode, "Power management mode", ehNotebook ? 0u : 1u, ehNotebook ? "Normal / Adaptive (Notebook)" : "Prefer maximum performance"),
-                new(IdTextureFilteringQuality, "Texture filtering - Quality", 0x00000000u, "Quality"),
-                new(IdAnisoSampleOptimization, "Texture filtering - Anisotropic sample optimization", 0u, "Off"),
-                new(IdTrilinearOptimization, "Texture filtering - Trilinear optimization", 0u, "On"),
-                new(IdNegativeLodBias, "Texture filtering - Negative LOD bias", 1u, "Clamp"),
-                new(IdMaxPrerenderedFrames, "Maximum pre-rendered frames", 2u, "2 frames"),
-                new(IdMaximumFramesAllowed, "Maximum frames allowed", 2u, "2 frames", OpcionalNoDriver: true),
-                new(IdLowLatencyCpl, "Low Latency Mode", 1u, "On"),
-                new(IdUltraLowLatencyEnabled, "Ultra-Low Latency", 0u, "Off"),
-                new(IdVerticalSync, "Vertical Sync", VsyncPadraoAplicativo, "Use the 3D application setting"),
-                new(IdThreadedOptimization, "Threaded optimization", 1u, "On"),
-                new(IdShaderDiskCache, "Shader Cache", 1u, "On", OpcionalNoDriver: true),
-                new(IdPreferredRefreshRate, "Preferred refresh rate", 1u, "Highest available"),
-                new(IdTripleBuffering, "Triple buffering", 0u, "Off"),
-            },
-            "competitive" => new List<ParametroDrsNvidia>
-            {
-                new(IdPowerManagementMode, "Power management mode", 1u, "Prefer maximum performance"),
-                new(IdTextureFilteringQuality, "Texture filtering - Quality", 0x0000000Au, "Performance"),
-                new(IdAnisoSampleOptimization, "Texture filtering - Anisotropic sample optimization", 1u, "On"),
-                new(IdTrilinearOptimization, "Texture filtering - Trilinear optimization", 0u, "On"),
-                new(IdNegativeLodBias, "Texture filtering - Negative LOD bias", 1u, "Clamp"),
-                new(IdMaxPrerenderedFrames, "Maximum pre-rendered frames", 1u, "1 frame"),
-                new(IdMaximumFramesAllowed, "Maximum frames allowed", 1u, "1 frame", OpcionalNoDriver: true),
-                new(IdLowLatencyCpl, "Low Latency Mode", 1u, "On"),
-                new(IdUltraLowLatencyEnabled, "Ultra-Low Latency", 0u, "Off"),
-                new(IdVerticalSync, "Vertical Sync", VsyncForcarDesligado, "Force off"),
-                new(IdThreadedOptimization, "Threaded optimization", 1u, "On"),
-                new(IdShaderDiskCache, "Shader Cache", 1u, "On", OpcionalNoDriver: true),
-                new(IdPreferredRefreshRate, "Preferred refresh rate", 1u, "Highest available"),
-                new(IdTripleBuffering, "Triple buffering", 0u, "Off"),
-            },
-            "fps" => new List<ParametroDrsNvidia>
-            {
-                new(IdPowerManagementMode, "Power management mode", 1u, "Prefer maximum performance"),
-                new(IdTextureFilteringQuality, "Texture filtering - Quality", 0x00000014u, "High performance"),
-                new(IdAnisoSampleOptimization, "Texture filtering - Anisotropic sample optimization", 1u, "On"),
-                new(IdTrilinearOptimization, "Texture filtering - Trilinear optimization", 0u, "On"),
-                new(IdNegativeLodBias, "Texture filtering - Negative LOD bias", 0u, "Allow"),
-                new(IdMaxPrerenderedFrames, "Maximum pre-rendered frames", 2u, "2 frames"),
-                new(IdMaximumFramesAllowed, "Maximum frames allowed", 2u, "2 frames", OpcionalNoDriver: true),
-                new(IdLowLatencyCpl, "Low Latency Mode", 1u, "On"),
-                new(IdUltraLowLatencyEnabled, "Ultra-Low Latency", 0u, "Off"),
-                new(IdVerticalSync, "Vertical Sync", VsyncForcarDesligado, "Force off"),
-                new(IdThreadedOptimization, "Threaded optimization", 1u, "On"),
-                new(IdShaderDiskCache, "Shader Cache", 1u, "On", OpcionalNoDriver: true),
-                new(IdPreferredRefreshRate, "Preferred refresh rate", 1u, "Highest available"),
-                new(IdTripleBuffering, "Triple buffering", 0u, "Off"),
-            },
-            "fps2" => new List<ParametroDrsNvidia>
-            {
-                new(IdPowerManagementMode, "Power management mode", 1u, "Prefer maximum performance"),
-                new(IdTextureFilteringQuality, "Texture filtering - Quality", 0x00000014u, "High performance"),
-                new(IdAnisoSampleOptimization, "Texture filtering - Anisotropic sample optimization", 1u, "On"),
-                new(IdTrilinearOptimization, "Texture filtering - Trilinear optimization", 0u, "On"),
-                new(IdNegativeLodBias, "Texture filtering - Negative LOD bias", 0u, "Allow"),
-                new(IdMaxPrerenderedFrames, "Maximum pre-rendered frames", 1u, "1 frame"),
-                new(IdMaximumFramesAllowed, "Maximum frames allowed", 1u, "1 frame", OpcionalNoDriver: true),
-                new(IdLowLatencyCpl, "Low Latency Mode", 1u, "On"),
-                new(IdUltraLowLatencyEnabled, "Ultra-Low Latency", 1u, "On"),
-                new(IdVerticalSync, "Vertical Sync", VsyncForcarDesligado, "Force off"),
-                new(IdThreadedOptimization, "Threaded optimization", 1u, "On"),
-                new(IdShaderDiskCache, "Shader Cache", 1u, "On", OpcionalNoDriver: true),
-                new(IdPreferredRefreshRate, "Preferred refresh rate", 1u, "Highest available"),
-                new(IdTripleBuffering, "Triple buffering", 0u, "Off"),
-            },
-            "latency" => new List<ParametroDrsNvidia>
-            {
-                new(IdPowerManagementMode, "Power management mode", 1u, "Prefer maximum performance"),
-                new(IdTextureFilteringQuality, "Texture filtering - Quality", 0x00000014u, "High performance"),
-                new(IdAnisoSampleOptimization, "Texture filtering - Anisotropic sample optimization", 1u, "On"),
-                new(IdTrilinearOptimization, "Texture filtering - Trilinear optimization", 0u, "On"),
-                new(IdNegativeLodBias, "Texture filtering - Negative LOD bias", 1u, "Clamp"),
-                new(IdMaxPrerenderedFrames, "Maximum pre-rendered frames", 1u, "1 frame"),
-                new(IdMaximumFramesAllowed, "Maximum frames allowed", 1u, "1 frame", OpcionalNoDriver: true),
-                new(IdLowLatencyCpl, "Low Latency Mode", 2u, "Ultra"),
-                new(IdUltraLowLatencyEnabled, "Ultra-Low Latency", 1u, "Ultra"),
-                new(IdVerticalSync, "Vertical Sync", VsyncForcarDesligado, "Force off"),
-                new(IdThreadedOptimization, "Threaded optimization", 1u, "On"),
-                new(IdShaderDiskCache, "Shader Cache", 1u, "On", OpcionalNoDriver: true),
-                new(IdPreferredRefreshRate, "Preferred refresh rate", 1u, "Highest available"),
-                new(IdTripleBuffering, "Triple buffering", 0u, "Off"),
-            },
-            _ => new List<ParametroDrsNvidia> // "advanced"
-            {
-                new(IdPowerManagementMode, "Power management mode", 1u, "Prefer maximum performance"),
-                new(IdTextureFilteringQuality, "Texture filtering - Quality", 0x00000014u, "High performance"),
-                new(IdAnisoSampleOptimization, "Texture filtering - Anisotropic sample optimization", 1u, "On"),
-                new(IdTrilinearOptimization, "Texture filtering - Trilinear optimization", 0u, "On"),
-                new(IdNegativeLodBias, "Texture filtering - Negative LOD bias", 0u, "Allow"),
-                new(IdMaxPrerenderedFrames, "Maximum pre-rendered frames", 1u, "1 frame"),
-                new(IdMaximumFramesAllowed, "Maximum frames allowed", 1u, "1 frame", OpcionalNoDriver: true),
-                new(IdLowLatencyCpl, "Low Latency Mode", 2u, "Ultra"),
-                new(IdUltraLowLatencyEnabled, "Ultra-Low Latency", 1u, "Ultra"),
-                new(IdVerticalSync, "Vertical Sync", VsyncForcarDesligado, "Force off"),
-                new(IdThreadedOptimization, "Threaded optimization", 1u, "On"),
-                new(IdShaderDiskCache, "Shader Cache", 1u, "On", OpcionalNoDriver: true),
-                new(IdPreferredRefreshRate, "Preferred refresh rate", 1u, "Highest available"),
-                new(IdTripleBuffering, "Triple buffering", 0u, "Off"),
-            },
-        };
-
-        // Todo perfil deixa o Painel em "configurações avançadas": assim o que o perfil gravou é o que vale, e abrir a
-        // página de visualização no Painel não troca os valores pelos de um modo guiado.
-        baseLista.Add(new(IdModoImagemPainel, "Adjust image settings with preview", ModoImagemAvancado, "Use the advanced 3D image settings"));
-        return baseLista;
-    }
+    /// <summary>Idem; os valores sao fixos como nos arquivos .nip do original (independentes de Desktop/Notebook).</summary>
+    public static IReadOnlyList<ParametroDrsNvidia> ObterParametrosPerfil(string perfilId, InfoGpu? gpu) =>
+        ObterParametrosPerfilOriginal(perfilId);
 
     // ─────────────────────────── Interop NvAPI_DRS (`nvapi64.dll`) ───────────────────────────
 
@@ -394,7 +250,10 @@ public static class NvidiaDrs
             int aplicados = 0, ignorados = 0;
             foreach (var p in parametros)
             {
-                PreencherStructDword(buf, p.SettingId, p.Valor);
+                if (p.ValorBinario is { } binario)
+                    PreencherStructBinario(buf, p.SettingId, binario);
+                else
+                    PreencherStructDword(buf, p.SettingId, p.Valor);
                 int rcSet = api.SetSetting(hSession, hProfile, buf, 0, 0);
                 if (rcSet == 0) aplicados++;
                 else ignorados++;
@@ -449,9 +308,24 @@ public static class NvidiaDrs
                 Marshal.WriteInt32(buf, 0, unchecked((int)VersaoNvdrsSettingV1));
                 if (api.GetSetting(hSession, hProfile, p.SettingId, buf, out _) == 0)
                 {
-                    uint atual = unchecked((uint)Marshal.ReadInt32(buf, OffsetU32CurrentValue));
-                    if (atual == p.Valor)
-                        confirmados++;
+                    if (p.ValorBinario is { } esperadoBin)
+                    {
+                        int len = Marshal.ReadInt32(buf, OffsetU32CurrentValue);
+                        bool igual = len == esperadoBin.Length && len <= 4096;
+                        if (igual)
+                        {
+                            var lido = new byte[len];
+                            Marshal.Copy(IntPtr.Add(buf, OffsetU32CurrentValue + 4), lido, 0, len);
+                            igual = lido.AsSpan().SequenceEqual(esperadoBin);
+                        }
+                        if (igual) confirmados++;
+                    }
+                    else
+                    {
+                        uint atual = unchecked((uint)Marshal.ReadInt32(buf, OffsetU32CurrentValue));
+                        if (atual == p.Valor)
+                            confirmados++;
+                    }
                 }
             }
 
@@ -548,6 +422,21 @@ public static class NvidiaDrs
         {
             if (hSession != IntPtr.Zero) { try { api.DestroySession(hSession); } catch { } }
         }
+    }
+
+    /// <summary>Preenche NVDRS_SETTING_V1 para valor binario (NVDRS_BINARY_SETTING: tamanho + dados no union).</summary>
+    public static void PreencherStructBinario(IntPtr buf, uint settingId, byte[] dados)
+    {
+        if (dados.Length > 4096) throw new ArgumentOutOfRangeException(nameof(dados), "Valor binario excede 4096 bytes do NVDRS_SETTING_V1.");
+        LimparMemoria(buf, TamanhoNvdrsSettingV1);
+        Marshal.WriteInt32(buf, 0, unchecked((int)VersaoNvdrsSettingV1));
+        Marshal.WriteInt32(buf, OffsetSettingId, unchecked((int)settingId));
+        Marshal.WriteInt32(buf, OffsetSettingType, 1);          // NVDRS_BINARY_TYPE = 1
+        Marshal.WriteInt32(buf, OffsetSettingLocation, 0);      // NVDRS_CURRENT_PROFILE_LOCATION = 0
+        Marshal.WriteInt32(buf, OffsetIsCurrentPredefined, 0);
+        Marshal.WriteInt32(buf, OffsetIsPredefinedValid, 0);
+        Marshal.WriteInt32(buf, OffsetU32CurrentValue, dados.Length);
+        Marshal.Copy(dados, 0, IntPtr.Add(buf, OffsetU32CurrentValue + 4), dados.Length);
     }
 
     public static void PreencherStructDword(IntPtr buf, uint settingId, uint valor)

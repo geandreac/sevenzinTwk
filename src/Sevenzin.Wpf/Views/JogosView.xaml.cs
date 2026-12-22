@@ -43,7 +43,7 @@ public partial class JogosView : UserControl
     {
         InitializeComponent();
         _gestor = new GestorJogos(_catalogo, _controle);
-        _timer.Tick += (_, _) => { _gestor.Sincronizar(); Montar(); };
+        _timer.Tick += (_, _) => { _gestor.Sincronizar(); if (!_aplicandoCitizen) Montar(); };
         Unloaded += (_, _) => _timer.Stop();
         Montar();
     }
@@ -81,6 +81,7 @@ public partial class JogosView : UserControl
         foreach (var j in jogos) Lista.Children.Add(Cartao(j));
         Lista.Children.Add(CartaoDetectados());
         Lista.Children.Add(CartaoPrioridadeProcesso());
+        Lista.Children.Add(CartaoFiveMCitizen());
     }
 
     Border CartaoDetectados()
@@ -204,6 +205,131 @@ public partial class JogosView : UserControl
         }));
         sp.Children.Add(wrap);
 
+        return new Border { Style = CardStyle, Margin = new Thickness(0, 0, 0, 14), Child = sp };
+    }
+
+    bool _aplicandoCitizen;
+
+    Border CartaoFiveMCitizen()
+    {
+        var sp = new StackPanel();
+        sp.Children.Add(new TextBlock { Text = "FiveM e GTA V — extras do Honest (Citizen e settings.xml)", Style = SectionLabel });
+        sp.Children.Add(new TextBlock
+        {
+            Text = "Mesmos pacotes e configurações que o Honest aplica na tela do FiveM: Citizen Priv (2.zip), Citizen FPS (1.zip) e Citizen Clean (4.zip) baixam e substituem %LOCALAPPDATA%\\FiveM\\FiveM.app\\citizen; PC Potato e PC Clean criam %APPDATA%\\CitizenFX\\PC Potato.xml / PC Clean.xml. Feche o FiveM antes de aplicar um pacote Citizen. O SevenzinTwks guarda backup da pasta citizen atual e permite restaurar.",
+            Foreground = Muted, FontSize = 12, Margin = new Thickness(0, 2, 0, 8), TextWrapping = TextWrapping.Wrap,
+        });
+
+        var estado = new TextBlock
+        {
+            Text = CitizenFiveM.Instalado()
+                ? $"FiveM detectado em {CitizenFiveM.PastaFiveM}"
+                : "FiveM não instalado (pasta FiveM.app não encontrada) — os pacotes Citizen ficam indisponíveis; PC Potato/Clean também exigem o FiveM instalado.",
+            Foreground = CitizenFiveM.Instalado() ? Success : Warning, FontSize = 12, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 6),
+        };
+        sp.Children.Add(estado);
+
+        var backup = CitizenFiveM.UltimoBackup();
+        var status = new TextBlock { Foreground = Secondary, FontSize = 12, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 8, 0, 0) };
+        var barra = new ProgressBar { Height = 4, Minimum = 0, Maximum = 100, Visibility = Visibility.Collapsed, Margin = new Thickness(0, 6, 0, 0) };
+        var botoes = new List<Button>();
+
+        async Task AplicarCitizenAsync(PacoteCitizen pacote)
+        {
+            if (_aplicandoCitizen) return;
+            if (!CitizenFiveM.Instalado())
+            {
+                Toasts.Mostrar(this, TipoToast.Erro, "FiveM não instalado", "Instale o FiveM antes de aplicar pacotes Citizen.");
+                return;
+            }
+            if (MessageBox.Show($"Aplicar {pacote.Nome} ({pacote.Descricao})?\n\nIsso vai substituir a pasta:\n{CitizenFiveM.PastaFiveM}\\citizen\n\nFeche o FiveM antes. A pasta citizen atual será movida para um backup em %LOCALAPPDATA%\\Sevenzin\\Backups\\FiveM (restaurável depois). Continuar?",
+                    $"Confirmação — {pacote.Nome}", MessageBoxButton.YesNo, MessageBoxImage.Warning) != MessageBoxResult.Yes)
+                return;
+
+            _aplicandoCitizen = true;
+            foreach (var b in botoes) b.IsEnabled = false;
+            barra.Visibility = Visibility.Visible;
+            barra.Value = 0;
+            status.Foreground = Secondary;
+            status.Text = $"▶ Aplicando {pacote.Nome}...";
+            try
+            {
+                var prog = new Progress<ProgressoPacote>(p =>
+                {
+                    status.Text = $"▶ {pacote.Nome}: {p.Etapa}" + (p.Percentual is { } pct ? $" {pct}%" : "");
+                    if (p.Percentual is { } pv) barra.Value = pv;
+                });
+                var r = await CitizenFiveM.AplicarAsync(pacote, progresso: prog);
+                status.Foreground = r.Ok ? Secondary : (Brush)Application.Current.Resources["DangerBrush"];
+                status.Text = (r.Ok ? "✓ " : "✗ ") + r.Mensagem;
+                NotificacoesStore.Padrao.Adicionar("FiveM", r.Ok ? $"{pacote.Nome} aplicado" : $"Falha em {pacote.Nome}", r.Mensagem);
+                Toasts.Mostrar(this, r.Ok ? TipoToast.Sucesso : TipoToast.Erro, r.Ok ? $"{pacote.Nome} aplicado" : $"Falha: {pacote.Nome}", r.Mensagem);
+            }
+            finally
+            {
+                _aplicandoCitizen = false;
+                barra.Visibility = Visibility.Collapsed;
+                foreach (var b in botoes) b.IsEnabled = true;
+            }
+        }
+
+        void CriarSettings(bool potato)
+        {
+            var r = potato ? CitizenFiveM.CriarPcPotato() : CitizenFiveM.CriarPcClean();
+            status.Foreground = r.Ok ? Secondary : (Brush)Application.Current.Resources["DangerBrush"];
+            status.Text = (r.Ok ? "✓ " : "✗ ") + r.Mensagem;
+            NotificacoesStore.Padrao.Adicionar("FiveM", r.Ok ? (potato ? "PC Potato criado" : "PC Clean criado") : "Falha ao criar settings.xml", r.Mensagem);
+            Toasts.Mostrar(this, r.Ok ? TipoToast.Sucesso : TipoToast.Erro, potato ? "PC Potato" : "PC Clean", r.Mensagem);
+        }
+
+        var wrap = new WrapPanel();
+        foreach (var pacote in CitizenFiveM.Pacotes)
+        {
+            var pLocal = pacote;
+            var b = Botao(Secundario, pacote.Nome, () => _ = AplicarCitizenAsync(pLocal));
+            b.ToolTip = pacote.Descricao + " — baixa de " + pacote.Url;
+            botoes.Add(b);
+            wrap.Children.Add(b);
+        }
+        var bPotato = Botao(Secundario, "GTA V — PC Potato", () => CriarSettings(true));
+        bPotato.ToolTip = "Cria %APPDATA%\\CitizenFX\\PC Potato.xml com gráficos no mínimo (1280x1024@75, VSync ligado).";
+        var bClean = Botao(Secundario, "GTA V — PC Clean", () => CriarSettings(false));
+        bClean.ToolTip = "Cria %APPDATA%\\CitizenFX\\PC Clean.xml com gráficos limpos (1920x1080@60, VSync desligado).";
+        botoes.Add(bPotato);
+        botoes.Add(bClean);
+        wrap.Children.Add(bPotato);
+        wrap.Children.Add(bClean);
+
+        var bRestaurar = Botao(Secundario, "Restaurar backup do Citizen", () =>
+        {
+            if (_aplicandoCitizen) return;
+            var ultimo = CitizenFiveM.UltimoBackup();
+            if (ultimo is null)
+            {
+                Toasts.Mostrar(this, TipoToast.Aviso, "Sem backup", "Nenhum backup da pasta citizen foi encontrado.");
+                return;
+            }
+            if (MessageBox.Show($"Restaurar o backup '{Path.GetFileName(ultimo)}' em FiveM.app\\citizen?\n\nA pasta citizen atual será guardada como removido_* em %LOCALAPPDATA%\\Sevenzin\\Backups\\FiveM. Feche o FiveM antes. Continuar?",
+                    "Confirmação — Restaurar Citizen", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes)
+                return;
+            var r = CitizenFiveM.RestaurarUltimoBackup();
+            status.Foreground = r.Ok ? Secondary : (Brush)Application.Current.Resources["DangerBrush"];
+            status.Text = (r.Ok ? "✓ " : "✗ ") + r.Mensagem;
+            Toasts.Mostrar(this, r.Ok ? TipoToast.Sucesso : TipoToast.Erro, r.Ok ? "Backup restaurado" : "Falha ao restaurar", r.Mensagem);
+        });
+        bRestaurar.IsEnabled = backup is not null;
+        bRestaurar.ToolTip = backup is not null ? $"Backup mais recente: {Path.GetFileName(backup)}" : "Nenhum backup de citizen salvo ainda.";
+        botoes.Add(bRestaurar);
+        wrap.Children.Add(bRestaurar);
+
+        sp.Children.Add(wrap);
+        sp.Children.Add(barra);
+        sp.Children.Add(status);
+        sp.Children.Add(new TextBlock
+        {
+            Text = backup is not null ? $"Backup mais recente do Citizen: {backup}" : "Nenhum backup do Citizen salvo ainda.",
+            Foreground = Muted, FontSize = 11.5, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 6, 0, 0),
+        });
         return new Border { Style = CardStyle, Margin = new Thickness(0, 0, 0, 14), Child = sp };
     }
 

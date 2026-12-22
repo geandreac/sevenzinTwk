@@ -424,12 +424,12 @@ public partial class WindowsView : UserControl
     Border CartaoMsiIrq()
     {
         var sp = new StackPanel();
-        sp.Children.Add(new TextBlock { Text = "Estado real de MSI Mode (Message Signaled Interrupts) nos dispositivos PCI/PCIe e linhas de IRQ — somente leitura. Não altera MSISupported/DevicePriority (risco de BSOD/travamento sem teste por dispositivo).", Foreground = Muted, FontSize = 11, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 8) });
+        sp.Children.Add(new TextBlock { Text = "Estado real de MSI Mode (Message Signaled Interrupts) nos dispositivos PCI/PCIe e linhas de IRQ (somente leitura) + ferramentas nativas equivalentes ao MSI_util_v3.exe e ao intPolicy_x64.exe que o honest.exe baixa e abre.", Foreground = Muted, FontSize = 11, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 8) });
         var hostLista = new StackPanel();
-        hostLista.Children.Add(new TextBlock { Text = "Lendo dispositivos PCI e IRQs…", Foreground = Secondary, FontSize = 12 });
+        hostLista.Children.Add(new TextBlock { Text = "Lendo dispositivos PCI e IRQs...", Foreground = Secondary, FontSize = 12 });
         sp.Children.Add(hostLista);
 
-        async void CarregarAsync()
+        async void CarregarListaAsync()
         {
             var (pciMsi, irqs) = await System.Threading.Tasks.Task.Run(() => (MsiIrq.ListarPciMsi(), MsiIrq.Listar()));
             hostLista.Children.Clear();
@@ -439,7 +439,7 @@ public partial class WindowsView : UserControl
                 foreach (var d in pciMsi.Take(25))
                 {
                     var msiTxt = d.Msi switch { true => "MSI: Ativo", false => "MSI: Desativado (Line-based)", _ => "MSI: Padrão" };
-                    var drv = string.IsNullOrEmpty(d.Driver) ? "" : $" · driver {d.Driver}";
+                    var drv = string.IsNullOrEmpty(d.Driver) ? "" : $" — driver {d.Driver}";
                     hostLista.Children.Add(new TextBlock
                     {
                         Text = $"• {d.Nome} — {msiTxt} · Prioridade: {d.PrioridadeIrq ?? "Padrão"}{drv}",
@@ -459,7 +459,159 @@ public partial class WindowsView : UserControl
             if (pciMsi.Count == 0 && irqs.Count == 0)
                 hostLista.Children.Add(new TextBlock { Text = "Nenhum dispositivo de interrupção listado.", Foreground = Secondary, FontSize = 12 });
         }
-        CarregarAsync();
+        CarregarListaAsync();
+
+        sp.Children.Add(new TextBlock { Text = "Ferramentas nativas (MSI_util_v3 + intPolicy)", FontWeight = FontWeights.SemiBold, FontSize = 13, Margin = new Thickness(0, 14, 0, 4) });
+        sp.Children.Add(new TextBlock
+        {
+            Text = "Equivalem aos utilitários que o Honest baixa e abre, sem executar binários externos: MSI_util_v3 grava MSISupported, MessageNumberLimit (vazio remove) e DevicePriority (0=Undefined/remover, 1=Low, 2=Normal, 3=High); intPolicy grava DevicePolicy (0..5) e, para 4=Specified processors, a máscara AssignmentSetOverride. O estado original dos 5 valores é salvo em %LOCALAPPDATA%\\Sevenzin\\interrupcao-backup.json antes da primeira alteração. Reinicie o dispositivo/PC para efetivar. Risco: combinação errada pode travar dispositivos.",
+            Foreground = Muted, FontSize = 11.5, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 8),
+        });
+
+        var estiloCombo = (Style)Application.Current.Resources["DarkCombo"];
+        var estiloCaixa = (Style)Application.Current.Resources["DarkBox"];
+        ComboBox NovoCombo(params (string Texto, object? Tag)[] itens)
+        {
+            var c = new ComboBox { Style = estiloCombo, MinWidth = 270, Margin = new Thickness(0, 0, 8, 8) };
+            foreach (var it in itens) c.Items.Add(new ComboBoxItem { Content = it.Texto, Tag = it.Tag });
+            c.SelectedIndex = 0;
+            return c;
+        }
+
+        var comboDev = new ComboBox { Style = estiloCombo, MinWidth = 560, Margin = new Thickness(0, 0, 0, 6) };
+        var txtEstadoDev = new TextBlock { Foreground = Secondary, FontSize = 12, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 6) };
+        var comboMsi = NovoCombo(("Manter MSI como está", null), ("Ativar MSI (MSISupported=1)", true), ("Desativar MSI (MSISupported=0)", false));
+        var chkLimite = new CheckBox { Content = "Alterar MessageNumberLimit (vazio = remover)", Foreground = Secondary, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 8, 8) };
+        var txtLimite = new TextBox { Style = estiloCaixa, Width = 110, Margin = new Thickness(0, 0, 8, 8), ToolTip = "Número máximo de mensagens MSI; deixe vazio para remover o valor." };
+        var comboPrio = NovoCombo(("Manter DevicePriority", null), ("Undefined (remover)", 0), ("Low (1)", 1), ("Normal (2)", 2), ("High (3)", 3));
+        var comboPol = NovoCombo(("Manter DevicePolicy", null), ("0 - Machine default", 0), ("1 - All close processors", 1), ("2 - One close processor", 2), ("3 - All processors in machine", 3), ("4 - Specified processors (máscara)", 4), ("5 - Spread messages", 5));
+        var txtMascara = new TextBox { Style = estiloCaixa, Width = 170, Margin = new Thickness(0, 0, 8, 8), ToolTip = "Máscara de CPUs em hexadecimal (ex.: 0xFF) ou decimal; obrigatória para DevicePolicy=4." };
+
+        void AtualizarEstadoDev()
+        {
+            if (comboDev.SelectedItem is ComboBoxItem { Tag: DispositivoPciInterrupcao d })
+            {
+                var atual = MsiIrqFerramentas.LerEstado(d.CaminhoRelativo) ?? d;
+                txtEstadoDev.Text = $"Atual: MSISupported={(atual.MsiSupported?.ToString() ?? "ausente")} · MessageNumberLimit={(atual.MessageNumberLimit?.ToString() ?? "ausente")} · DevicePriority={(atual.DevicePriority?.ToString() ?? "ausente")} · DevicePolicy={(atual.DevicePolicy?.ToString() ?? "ausente")} · AssignmentSetOverride={(atual.MascaraAfinidade is { } m ? "0x" + m.ToString("X") : "ausente")}";
+            }
+            else txtEstadoDev.Text = "Selecione um dispositivo PCI com Interrupt Management.";
+            txtMascara.IsEnabled = comboPol.SelectedItem is ComboBoxItem { Tag: int pol } && pol == 4;
+        }
+        comboDev.SelectionChanged += (_, _) => AtualizarEstadoDev();
+        comboPol.SelectionChanged += (_, _) => AtualizarEstadoDev();
+
+        async void CarregarDispositivosAsync()
+        {
+            comboDev.IsEnabled = false;
+            comboDev.Items.Clear();
+            comboDev.Items.Add(new ComboBoxItem { Content = "Lendo dispositivos PCI...", IsEnabled = false });
+            comboDev.SelectedIndex = 0;
+            var lista = await System.Threading.Tasks.Task.Run(MsiIrqFerramentas.Listar);
+            comboDev.Items.Clear();
+            foreach (var d in lista)
+                comboDev.Items.Add(new ComboBoxItem { Content = $"{d.Nome} — {d.DeviceId}", Tag = d });
+            if (comboDev.Items.Count > 0) comboDev.SelectedIndex = 0;
+            else comboDev.Items.Add(new ComboBoxItem { Content = "Nenhum dispositivo PCI com Interrupt Management", IsEnabled = false });
+            comboDev.IsEnabled = true;
+            AtualizarEstadoDev();
+        }
+        CarregarDispositivosAsync();
+
+        var wrap = new WrapPanel();
+        wrap.Children.Add(comboDev);
+        var linMsi = new WrapPanel();
+        linMsi.Children.Add(comboMsi);
+        linMsi.Children.Add(chkLimite);
+        linMsi.Children.Add(txtLimite);
+        wrap.Children.Add(linMsi);
+        var linPol = new WrapPanel();
+        linPol.Children.Add(comboPrio);
+        linPol.Children.Add(comboPol);
+        linPol.Children.Add(txtMascara);
+        wrap.Children.Add(linPol);
+        sp.Children.Add(wrap);
+        sp.Children.Add(txtEstadoDev);
+
+        var botoes = new WrapPanel { Margin = new Thickness(0, 4, 0, 0) };
+        var btnAplicar = new Button { Style = Primario, Content = "Aplicar MSI/IRQ", Padding = new Thickness(12, 7, 12, 7), Margin = new Thickness(0, 0, 10, 0) };
+        btnAplicar.Click += (_, _) =>
+        {
+            if (comboDev.SelectedItem is not ComboBoxItem { Tag: DispositivoPciInterrupcao d })
+            {
+                Toasts.Mostrar(this, TipoToast.Aviso, "Selecione um dispositivo", "Nenhum dispositivo PCI com Interrupt Management selecionado.");
+                return;
+            }
+            bool? msi = (comboMsi.SelectedItem as ComboBoxItem)?.Tag is bool bm ? bm : (bool?)null;
+            bool alterarLimite = chkLimite.IsChecked == true;
+            string? limiteArg = alterarLimite ? txtLimite.Text : null;
+            int? prio = (comboPrio.SelectedItem as ComboBoxItem)?.Tag is int p ? p : (int?)null;
+            int? pol = (comboPol.SelectedItem as ComboBoxItem)?.Tag is int q ? q : (int?)null;
+            if (msi is null && !alterarLimite && prio is null && pol is null)
+            {
+                Toasts.Mostrar(this, TipoToast.Aviso, "Nada para aplicar", "Escolha ao menos uma alteração de MSI, limite, prioridade ou política.");
+                return;
+            }
+            if (pol == 4 && !MsiIrqFerramentas.ParseMascaraAfinidade(txtMascara.Text, out _, out string? erroMascara))
+            {
+                Toasts.Mostrar(this, TipoToast.Erro, "Máscara inválida", erroMascara ?? "Informe a máscara de CPUs.");
+                return;
+            }
+            if (!Elevacao.EhAdmin())
+            {
+                if (MessageBox.Show("Alterar MSI/IRQ exige administrador.\n\nReabrir o SevenzinTwks como administrador?", "Elevação", MessageBoxButton.OKCancel, MessageBoxImage.Information) == MessageBoxResult.OK)
+                    Elevacao.ReabrirComoAdmin();
+                return;
+            }
+            var resumo = new List<string>();
+            if (msi is true) resumo.Add("MSISupported=1");
+            else if (msi is false) resumo.Add("MSISupported=0");
+            if (alterarLimite) resumo.Add(string.IsNullOrWhiteSpace(limiteArg) ? "remover MessageNumberLimit" : $"MessageNumberLimit={limiteArg!.Trim()}");
+            if (prio is { } pv) resumo.Add(pv == 0 ? "remover DevicePriority" : $"DevicePriority={pv}");
+            if (pol is { } pl) resumo.Add($"DevicePolicy={pl}" + (pl == 4 ? $" (máscara {txtMascara.Text.Trim()})" : ""));
+            if (MessageBox.Show($"Aplicar em {d.Nome} ({d.DeviceId}):\n• {string.Join("\n• ", resumo)}\n\nO estado atual dos 5 valores será salvo em backup antes. A alteração só vale após reiniciar o dispositivo/PC; combinações incorretas podem travar o dispositivo.\n\nContinuar?",
+                    "Confirmação — MSI/IRQ", MessageBoxButton.YesNo, MessageBoxImage.Warning) != MessageBoxResult.Yes)
+                return;
+            var rMsi = (msi is not null || alterarLimite || prio is not null)
+                ? System.Threading.Tasks.Task.Run(() => MsiIrqFerramentas.AplicarMsiUtil(d.CaminhoRelativo, msi, limiteArg, prio)).Result
+                : new ResultadoFerramentaInterrupcao(true, "");
+            var rPol = pol is { } pval
+                ? System.Threading.Tasks.Task.Run(() => MsiIrqFerramentas.AplicarPoliticaInterrupcao(d.CaminhoRelativo, pval, txtMascara.Text)).Result
+                : new ResultadoFerramentaInterrupcao(true, "");
+            bool ok = rMsi.Ok && rPol.Ok;
+            string msg = string.Join(" ", new[] { rMsi.Mensagem, rPol.Mensagem }.Where(x => !string.IsNullOrWhiteSpace(x)));
+            if (ok) NotificacoesStore.Padrao.Adicionar("Windows", $"MSI/IRQ em {d.Nome}", msg);
+            Toasts.Mostrar(this, ok ? TipoToast.Sucesso : TipoToast.Erro, ok ? "MSI/IRQ aplicado" : "Falha ao aplicar MSI/IRQ", msg);
+            if (comboDev.SelectedItem is ComboBoxItem ci && MsiIrqFerramentas.LerEstado(d.CaminhoRelativo) is { } novo) ci.Tag = novo;
+            AtualizarEstadoDev();
+        };
+        botoes.Children.Add(btnAplicar);
+
+        var btnRestaurar = new Button { Style = Secundario, Content = "Restaurar backup de interrupção", Padding = new Thickness(12, 7, 12, 7), Margin = new Thickness(0, 0, 10, 0) };
+        btnRestaurar.Click += (_, _) =>
+        {
+            if (!MsiIrqFerramentas.TemBackup())
+            {
+                Toasts.Mostrar(this, TipoToast.Aviso, "Sem backup", "Nenhum backup de interrupção salvo.");
+                return;
+            }
+            if (!Elevacao.EhAdmin())
+            {
+                if (MessageBox.Show("Restaurar MSI/IRQ exige administrador.\n\nReabrir o SevenzinTwks como administrador?", "Elevação", MessageBoxButton.OKCancel, MessageBoxImage.Information) == MessageBoxResult.OK)
+                    Elevacao.ReabrirComoAdmin();
+                return;
+            }
+            if (MessageBox.Show("Restaurar todos os dispositivos salvos no backup de interrupção e apagar o arquivo de backup?\n\nReinicie o dispositivo/PC para efetivar.", "Confirmação — Restaurar interrupção", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes)
+                return;
+            var r = System.Threading.Tasks.Task.Run(() => MsiIrqFerramentas.RestaurarBackup()).Result;
+            Toasts.Mostrar(this, r.Ok ? TipoToast.Sucesso : TipoToast.Erro, r.Ok ? "Backup restaurado" : "Falha ao restaurar", r.Mensagem);
+            CarregarDispositivosAsync();
+        };
+        botoes.Children.Add(btnRestaurar);
+        var btnAtualizar = new Button { Style = Secundario, Content = "Atualizar dispositivos", Padding = new Thickness(12, 7, 12, 7) };
+        btnAtualizar.Click += (_, _) => CarregarDispositivosAsync();
+        botoes.Children.Add(btnAtualizar);
+        sp.Children.Add(botoes);
+
         return new Border { Style = CardStyle, Margin = new Thickness(0, 0, 0, 24), Child = sp };
     }
 

@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using System.Globalization;
+using System.IO;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
@@ -124,6 +125,64 @@ public partial class GpuView : UserControl
         Lista.Children.Add(Secao("Adaptadores e modos de vídeo"));
         foreach (var g in _gpus) Lista.Children.Add(CartaoGpu(g));
         Lista.Children.Add(CartaoModosVideo(dados.modos));
+
+        // CRU Overclock: mesmo pacote que o honest.exe baixa e extrai na Area de Trabalho (sem executar).
+        Lista.Children.Add(Secao("Ferramentas extras (Honest)"));
+        Lista.Children.Add(CartaoCruOverclock());
+    }
+
+    Border CartaoCruOverclock()
+    {
+        var sp = new StackPanel();
+        sp.Children.Add(new TextBlock { Text = "CRU Overclock", FontSize = 15, FontWeight = FontWeights.SemiBold });
+        sp.Children.Add(new TextBlock
+        {
+            Text = "O honest.exe baixa CRU_overclock.zip (CRU.exe, reset-all.exe e restart64.exe da ToastyX) e extrai a pasta \"CRU overclock\" na Área de Trabalho; ele não executa os utilitários. O SevenzinTwks faz o mesmo download e extração segura, sem rodar nenhum executável e pedindo confirmação se a pasta já existir.",
+            Foreground = Muted, FontSize = 12, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 6, 0, 8),
+        });
+        var status = new TextBlock { Text = $"Destino: {CruOverclock.CaminhoDestino()}", Foreground = Secondary, FontSize = 12, TextWrapping = TextWrapping.Wrap };
+        var barra = new ProgressBar { Height = 4, Minimum = 0, Maximum = 100, Visibility = Visibility.Collapsed, Margin = new Thickness(0, 6, 0, 6) };
+        var btn = new Button { Style = PriButton, Content = "Baixar e extrair para a Área de Trabalho", Padding = new Thickness(14, 7, 14, 7), HorizontalAlignment = HorizontalAlignment.Left, Margin = new Thickness(0, 4, 0, 0) };
+        bool executando = false;
+        btn.Click += async (_, _) =>
+        {
+            if (executando) return;
+            string destino = CruOverclock.CaminhoDestino();
+            bool existe = Directory.Exists(destino);
+            string aviso = $"Baixar CRU_overclock.zip da origem usada pelo Honest e extrair a pasta \"CRU overclock\" em:\n{destino}\n\nOs executáveis NÃO serão executados; abra a pasta e rode o CRU manualmente se quiser."
+                + (existe ? "\n\nA pasta já existe e será substituída." : "") + "\n\nContinuar?";
+            if (MessageBox.Show(aviso, "Confirmação — CRU Overclock", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes)
+                return;
+            executando = true;
+            btn.IsEnabled = false;
+            barra.Visibility = Visibility.Visible;
+            barra.Value = 0;
+            status.Foreground = Secondary;
+            status.Text = "Baixando CRU_overclock.zip...";
+            try
+            {
+                var prog = new Progress<ProgressoPacote>(p =>
+                {
+                    status.Text = p.Etapa + (p.Percentual is { } pct ? $" {pct}%" : "");
+                    if (p.Percentual is { } pv) barra.Value = pv;
+                });
+                var r = await CruOverclock.BaixarEExtrairAsync(sobrescrever: existe, progresso: prog);
+                status.Foreground = r.Ok ? Success : Warning;
+                status.Text = (r.Ok ? "✓ " : "✗ ") + r.Mensagem;
+                NotificacoesStore.Padrao.Adicionar("GPU", r.Ok ? "CRU Overclock extraído" : "Falha no CRU Overclock", r.Mensagem);
+                Toasts.Mostrar(this, r.Ok ? TipoToast.Sucesso : TipoToast.Erro, r.Ok ? "CRU Overclock extraído" : "Falha ao baixar CRU", r.Mensagem);
+            }
+            finally
+            {
+                executando = false;
+                btn.IsEnabled = true;
+                barra.Visibility = Visibility.Collapsed;
+            }
+        };
+        sp.Children.Add(status);
+        sp.Children.Add(barra);
+        sp.Children.Add(btn);
+        return new Border { Style = CardStyle, Margin = new Thickness(0, 0, 0, 24), Child = sp };
     }
 
     void AtualizarCabecalhoTopo(IReadOnlyList<InfoGpu> gpus, IReadOnlyList<PlacaVideoPci> semDriver)
@@ -659,15 +718,18 @@ public partial class GpuView : UserControl
         bool temNvidia = gpuNvidia is not null;
         var drsParams = NvidiaDrs.ObterParametrosPerfil(perfil.Id, gpuNvidia);
         var resumoDrs = temNvidia
-            ? $"• Aplica {drsParams.Count} parâmetros 3D adaptados à GPU ({gpuNvidia!.Adaptador}) direto no Base Profile (visível no NVIDIA Profile Inspector)\n"
+            ? $"• Aplica os {drsParams.Count} parâmetros do perfil .nip original direto no Base Profile ({gpuNvidia!.Adaptador}) via NvAPI — visível no NVIDIA Profile Inspector\n"
+            : "";
+        var resumoTweaks = tweaks.Count > 0
+            ? $"• {tweaks.Count} ajuste(s) de sistema aplicados com backup automático\n"
             : "";
 
         var msg = $"Aplicar o perfil gráfico '{perfil.Nome}' ({perfil.Subtitulo})?\n\n"
                 + $"• {perfil.StatusRayTracing}\n"
                 + resumoDrs
-                + $"• {tweaks.Count} ajuste(s) de sistema aplicados com backup automático\n"
+                + resumoTweaks
                 + $"• Manifesto .nip salvo em %LOCALAPPDATA%\\Sevenzin\\PerfisGpu\\{perfil.ArquivoNip}\n\n"
-                + "O perfil anterior será revertido antes de aplicar o novo. Continuar?";
+                + "O perfil anterior será restaurado antes de aplicar o novo. Continuar?";
         if (MessageBox.Show(msg, $"Confirmação — Perfil {perfil.Nome}", MessageBoxButton.YesNo, MessageBoxImage.Information) != MessageBoxResult.Yes)
             return;
 

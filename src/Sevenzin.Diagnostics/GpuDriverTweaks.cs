@@ -394,43 +394,41 @@ public static class GpuDriverTweaks
 
     // ─────────────────────────── 7 Perfis Gráficos Exclusivos ───────────────────────────
 
+    // Os .nip originais aplicam somente parametros do driver NVIDIA (Base Profile) via NVIDIA Profile
+    // Inspector; nao trazem tweaks de sistema extras. Por isso TweakIds fica vazio e a acao do perfil
+    // reproduz exatamente o .nip (via NvAPI DRS nativo + exportacao do manifesto). Os ajustes de sistema
+    // (HAGS, Game DVR, TDR etc.) continuam disponiveis separadamente nos grupos de driver.
     public static readonly IReadOnlyList<PerfilGraficoGpu> PerfisGraficos = new[]
     {
-        new PerfilGraficoGpu("basic", "Básico", "Visual e desempenho", true, "honest2.nip",
-            new[] { "gamedvr-off" }),
-        new PerfilGraficoGpu("casual", "Casual", "Jogos do dia a dia", true, "Casual.nip",
-            new[] { "gamedvr-off", "gamedvr-captura-off", "transparencia-off" }),
-        new PerfilGraficoGpu("competitive", "Competitivo", "Foco competitivo", true, "Competitive.nip",
-            new[] { "hags", "gamedvr-off", "gamedvr-captura-off", "mmcss-responsiveness" }),
-        new PerfilGraficoGpu("fps", "FPS", "Perfil de desempenho", false, "FPS.nip",
-            new[] { "hags", "tdr-delay", "gamedvr-off", "gamedvr-captura-off" }),
-        new PerfilGraficoGpu("fps2", "FPS 2.0", "Perfil melhorado", false, "honest.nip",
-            new[] { "hags", "tdr-delay", "gamedvr-off", "gamedvr-captura-off", "mmcss-responsiveness", "mmcss-games-gpu", "mmcss-games-prio" }),
-        new PerfilGraficoGpu("latency", "Latência", "Resposta de input", false, "Latency.nip",
-            new[] { "hags", "tdr-delay", "gamedvr-off", "gamedvr-captura-off", "mouse-aceleracao-off", "mouse-limiar1-off", "mouse-limiar2-off" }),
-        new PerfilGraficoGpu("advanced", "Avançado", "Ajustes agressivos", false, "honest1.nip",
-            new[] { "hags", "tdr-delay", "gamedvr-off", "gamedvr-captura-off", "mmcss-responsiveness", "mouse-aceleracao-off", "mouse-limiar1-off", "mouse-limiar2-off", "transparencia-off", "aero-peek-off" }),
+        new PerfilGraficoGpu("basic", "Básico", "Visual e desempenho", true, "honest2.nip", Array.Empty<string>()),
+        new PerfilGraficoGpu("casual", "Casual", "Jogos do dia a dia", true, "Casual.nip", Array.Empty<string>()),
+        new PerfilGraficoGpu("competitive", "Competitivo", "Foco competitivo", true, "Competitive.nip", Array.Empty<string>()),
+        new PerfilGraficoGpu("fps", "FPS", "Perfil de desempenho", false, "FPS.nip", Array.Empty<string>()),
+        new PerfilGraficoGpu("fps2", "FPS 2.0", "Perfil melhorado", false, "honest.nip", Array.Empty<string>()),
+        new PerfilGraficoGpu("latency", "Latência", "Resposta de input", false, "Latency.nip", Array.Empty<string>()),
+        new PerfilGraficoGpu("advanced", "Avançado", "Ajustes agressivos", false, "honest1.nip", Array.Empty<string>()),
     };
 
     public static PerfilGraficoGpu? ObterPerfil(string? id) =>
         string.IsNullOrWhiteSpace(id) ? null : PerfisGraficos.FirstOrDefault(p => p.Id.Equals(id.Trim(), StringComparison.OrdinalIgnoreCase));
 
-    /// <summary>Gera um manifesto `.nip` (XML compatível com NVIDIA Profile Inspector) sincronizado 1:1 com os parâmetros DRS reais do perfil.</summary>
+    /// <summary>Gera um manifesto `.nip` idêntico em estrutura ao do original (ArrayOfProfile/Base Profile/Settings), com os mesmos SettingIDs, valores e tipos.</summary>
     public static XDocument GerarNipXml(PerfilGraficoGpu perfil, InfoGpu? gpu = null)
     {
         var drsParams = NvidiaDrs.ObterParametrosPerfil(perfil.Id, gpu);
-        int dxr = perfil.RayTracingDisponivel ? 1 : 0;
-
-        XElement Setting(string name, uint id, uint val) => new("ProfileSetting",
-            new XElement("SettingNameInfo", name),
-            new XElement("SettingID", id),
-            new XElement("SettingValue", val),
-            new XElement("ValueType", "Dword"));
 
         var settingsElem = new XElement("Settings");
         foreach (var p in drsParams)
-            settingsElem.Add(Setting(p.Nome, p.SettingId, p.Valor));
-        settingsElem.Add(Setting("Ray Tracing (DXR) Support", 544428297u, unchecked((uint)dxr)));
+        {
+            string valor = p.ValorBinario is { } bytes
+                ? Convert.ToBase64String(bytes)
+                : p.Valor.ToString(System.Globalization.CultureInfo.InvariantCulture);
+            settingsElem.Add(new XElement("ProfileSetting",
+                new XElement("SettingNameInfo", p.Nome ?? ""),
+                new XElement("SettingID", p.SettingId.ToString(System.Globalization.CultureInfo.InvariantCulture)),
+                new XElement("SettingValue", valor),
+                new XElement("ValueType", p.EhBinario ? "Binary" : "Dword")));
+        }
 
         return new XDocument(
             new XDeclaration("1.0", "utf-16", null),
