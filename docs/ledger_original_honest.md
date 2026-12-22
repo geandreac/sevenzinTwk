@@ -87,3 +87,15 @@ O levantamento de `SetValue` (400 chaves) não incluía os grupos que o original
 - **Pendências registradas:** MSI/IRQ por dispositivo (original ativa MSI + DevicePriority/DevicePolicy/
   AssignmentSetOverride; `MsiIrq.cs` segue só leitura), revisão do Game Mode automático e validação em máquina
   real (Windows 10/11, Intel/AMD/NVIDIA). Detalhes em [`honest2_implementacao.md`](honest2_implementacao.md).
+
+
+### MSI/IRQ + revisão do Game Mode (21/12/2026)
+- **MSI/IRQ Features** (`MsiIrqOriginal.cs`): filtros literais do original — 1 GPU dedicada (VEN_10DE/1002, classe
+  4d36e968, exclui iGPU Intel UHD/HD e Radeon Vega/APU), todos os controladores USB (classe 36fc9e60) e todos os
+  dispositivos de áudio (`DeviceDesc` contém "audio"); aplica `MSISupported=1`, apaga `MessageNumberLimit`,
+  `DevicePolicy=0`, apaga `AssignmentSetOverride`/`DevicePriority`; marcador `HKLM\SOFTWARE\MSIIRQ` (`MSIIRQ=1`).
+  Backup JSON com os mesmos campos do `msi_backup.json` original (lê também o backup original em
+  `%APPDATA%\honestTweaks\msi_backup.json` na restauração); sem backup, remove os valores dos dispositivos atuais.
+- **Game Mode (revisão):** o toggle "Game Mode" do original (`_0006_2001_2000`) é só visual — nenhum código lê seu
+  estado nem há detector de jogo/handler; o efeito real já é coberto no SevenzinTwks por `Jogos.cs`/`GestorJogos`.
+- Testes: `OriginaisAvancadosTests` agora com 7 testes → **396/396**; build 0/0.

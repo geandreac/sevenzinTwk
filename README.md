@@ -41,7 +41,7 @@ volta. O SevenzinTwks trabalha ao contrário:
   energia, áudio, privacidade, telemetria, segurança, sistema). Cada grupo liga e desliga o conjunto com um toque;
   os itens individuais ficam em "Ver ajustes", com prévia, backup e desfazer.
 - **Honest 2.0 (avançado do original):** Serviços (49), Tarefas agendadas (71), Debloat de apps (44),
-  Windows Defender completo (Seguro/Agressivo/Restaurar), USB Power e 5 presets de Win32 priority — tudo embutido
+  Windows Defender completo (Seguro/Agressivo/Restaurar), USB Power, MSI/IRQ Features e 5 presets de Win32 priority — tudo embutido
   no app, com processos auxiliares ocultos, confirmação e restauração.
 - **Jogos:** perfil por jogo, com prioridade, afinidade de núcleos (P-cores, sem o Core 0, sem SMT, 1º CCD) e modo de
   compatibilidade. Tudo é **temporário**: volta ao normal quando o jogo fecha. Também detecta os jogos instalados na

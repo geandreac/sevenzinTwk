@@ -832,3 +832,11 @@ Recuperados do descompilado (helpers/COM/`sc.exe`/`schtasks`, fora do ledger de 
 - Testes: `OriginaisAvancadosTests` (6) → **395/395**; build 0/0.
 - Pendências para 31/12: MSI/IRQ por dispositivo, revisão do Game Mode automático e validação real em
   Windows 10/11 (Intel/AMD/NVIDIA) — ver [`honest2_implementacao.md`](honest2_implementacao.md).
+
+
+### §24.1 MSI/IRQ Features + revisão do Game Mode (21/12/2026)
+- `MsiIrqOriginal.cs`: port literal do MSI/IRQ por dispositivo (GPU dedicada + controladores USB + áudio PCI),
+  backup/restauração no formato do original (também lê o backup original) e marcador `SOFTWARE\MSIIRQ`; cartão
+  "MSI/IRQ Features (original)" em `AjustesView` (Aplicar/Restaurar, confirmação, administrador).
+- Game Mode do original é um toggle sem lógica (auditado no descompilado); `Jogos.cs` já cobre o efeito real.
+- Testes: `OriginaisAvancadosTests` (7) → **396/396**; build 0/0.

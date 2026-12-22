@@ -250,3 +250,11 @@ Ledger completo em [`ledger_original_honest.md`](ledger_original_honest.md).
   `ProcessoOculto` (execução oculta). UI: cartão "Honest 2.0 — avançado do original" em Ajustes.
 - `OriginaisAvancadosTests` (6) → **395/395** · build 0/0.
 - Pendências: MSI/IRQ por dispositivo e validação em máquina real (ver [`honest2_implementacao.md`](honest2_implementacao.md)).
+
+
+## 17. MSI/IRQ Features e revisão do Game Mode (21/12/2026)
+
+- `MsiIrqOriginal.cs` (filtros literais GPU/USB/áudio, backup JSON compatível com o original, restauração sem
+  backup) + cartão em Ajustes; teste de filtros e formato de backup.
+- Game Mode do original: toggle sem lógica no descompilado; SevenzinTwks já aplica otimização real por jogo.
+- **`dotnet test` 396/396** · build 0/0.

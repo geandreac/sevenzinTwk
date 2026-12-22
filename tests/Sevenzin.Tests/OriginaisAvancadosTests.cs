@@ -120,6 +120,52 @@ public class OriginaisAvancadosTests
     }
 
     [Fact]
+    public void Msi_irq_filtros_literais_e_formato_de_backup_do_original()
+    {
+        const string classeGpu = "{4d36e968-e325-11ce-bfc1-08002be10318}";
+        const string classeUsb = "{36fc9e60-c465-11cf-8056-444553540000}";
+        const string classeRede = "{4d36e972-e325-11ce-bfc1-08002be10318}";
+
+        Assert.True(MsiIrqOriginal.EhGpuDedicada("NVIDIA GeForce RTX 4070", classeGpu));
+        Assert.True(MsiIrqOriginal.EhGpuDedicada("AMD Radeon RX 7900 XTX", classeGpu));
+        Assert.True(MsiIrqOriginal.EhGpuDedicada("NVIDIA GeForce GTX 1660 SUPER", classeGpu));
+        Assert.False(MsiIrqOriginal.EhGpuDedicada("Intel(R) UHD Graphics 630", classeGpu));
+        Assert.False(MsiIrqOriginal.EhGpuDedicada("Intel(R) HD Graphics 530", classeGpu));
+        Assert.False(MsiIrqOriginal.EhGpuDedicada("AMD Radeon(TM) Graphics", classeGpu));
+        Assert.False(MsiIrqOriginal.EhGpuDedicada("AMD Radeon Vega 8 Graphics", classeGpu));
+        Assert.False(MsiIrqOriginal.EhGpuDedicada("NVIDIA GeForce RTX 4070", classeRede));
+
+        Assert.True(MsiIrqOriginal.EhControladorUsb("Intel(R) USB 3.1 eXtensible Host Controller - 1.10", classeUsb));
+        Assert.True(MsiIrqOriginal.EhControladorUsb("AMD USB 3.10 XHCI Host Controller", classeUsb));
+        Assert.False(MsiIrqOriginal.EhControladorUsb("USB Root Hub", classeUsb));
+        Assert.False(MsiIrqOriginal.EhControladorUsb("Intel(R) USB 3.1 eXtensible Host Controller", classeGpu));
+
+        Assert.True(MsiIrqOriginal.EhAdaptadorRede("Realtek PCIe GbE Family Controller", classeRede));
+        Assert.False(MsiIrqOriginal.EhAdaptadorRede("Microsoft Wi-Fi Direct Virtual Adapter", classeRede));
+        Assert.False(MsiIrqOriginal.EhAdaptadorRede("WAN Miniport (IP)", classeRede));
+        Assert.False(MsiIrqOriginal.EhAdaptadorRede("Bluetooth Device (Personal Area Network)", classeRede));
+        Assert.False(MsiIrqOriginal.EhAdaptadorRede("TAP VPN Adapter", classeRede));
+
+        Assert.True(MsiIrqOriginal.EhAudio("Realtek High Definition Audio"));
+        Assert.False(MsiIrqOriginal.EhAudio("NVIDIA GeForce RTX 4070"));
+        Assert.Equal("NVIDIA GeForce RTX 4070", MsiIrqOriginal.NomeCurto("@oem12.inf,%nvidia_dev%;NVIDIA GeForce RTX 4070"));
+        Assert.Equal("Som", MsiIrqOriginal.NomeCurto("Som"));
+
+        // backup no mesmo formato/campos do msi_backup.json do original
+        var d = new DispositivoMsiIrq("RTX 4070", "Dedicated GPU",
+            @"HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Enum\PCI\VEN_10DE&DEV_2786\4&1", 1, null, null, 0);
+        var json = System.Text.Json.JsonSerializer.Serialize(new[] { d });
+        foreach (var campo in new[] { "DeviceName", "DeviceType", "RegistryPath", "MSISupported", "MessageNumberLimit", "DevicePriority", "DevicePolicy" })
+            Assert.Contains($"\"{campo}\"", json);
+        var lido = System.Text.Json.JsonSerializer.Deserialize<List<DispositivoMsiIrq>>(json,
+            new System.Text.Json.JsonSerializerOptions { PropertyNameCaseInsensitive = true })!;
+        Assert.Single(lido);
+        Assert.Equal(d, lido[0]);
+        Assert.Equal(@"SYSTEM\CurrentControlSet\Enum\PCI", MsiIrqOriginal.ChavePci);
+        Assert.Equal(@"SOFTWARE\MSIIRQ", MsiIrqOriginal.ChaveMarcador);
+    }
+
+    [Fact]
     public void Win32_priority_presets_literais_do_original()
     {
         Assert.Equal(5, Win32PrioridadeOriginal.Presets.Count);

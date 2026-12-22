@@ -142,6 +142,17 @@ public partial class AjustesView : UserControl
                 ("Restaurar", () => UsbPowerOriginal.Restaurar(), null, MessageBoxImage.Information),
             }));
 
+        sp.Children.Add(LinhaAvancadaOriginal(
+            "MSI/IRQ Features (original)",
+            "Ativa MSI (MSISupported=1) e zera DevicePolicy/DevicePriority/MessageNumberLimit em GPU dedicada (NVIDIA/AMD), controladores USB e áudio PCI. Backup JSON dos valores originais; reversível.",
+            () => "Estado: " + (MsiIrqOriginal.Aplicado() ? "aplicado" : "não aplicado"),
+            new (string, Func<ResultadoOtimizacaoSistema>, string?, MessageBoxImage)[]
+            {
+                ("Aplicar", () => MsiIrqOriginal.Aplicar(),
+                 "Aplicar o MSI/IRQ Features do original?\n\n• Ativa o modo MSI (MSISupported=1) na GPU dedicada, controladores USB e áudio PCI\n• Remove MessageNumberLimit e DevicePriority e define DevicePolicy=0\n• O valor original de cada dispositivo fica salvo em backup JSON para restauração\n\nExige administrador; reinicie para efeito completo. Reversível por 'Restaurar'.", MessageBoxImage.Warning),
+                ("Restaurar", () => MsiIrqOriginal.Restaurar(), null, MessageBoxImage.Information),
+            }));
+
         sp.Children.Add(LinhaWin32Original());
         return new Border { Style = CardStyle, Padding = new Thickness(18, 4, 18, 4), Margin = new Thickness(0, 0, 0, 24), Child = sp };
     }
