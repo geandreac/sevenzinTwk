@@ -99,3 +99,17 @@ O levantamento de `SetValue` (400 chaves) não incluía os grupos que o original
 - **Game Mode (revisão):** o toggle "Game Mode" do original (`_0006_2001_2000`) é só visual — nenhum código lê seu
   estado nem há detector de jogo/handler; o efeito real já é coberto no SevenzinTwks por `Jogos.cs`/`GestorJogos`.
 - Testes: `OriginaisAvancadosTests` agora com 7 testes → **396/396**; build 0/0.
+
+
+### Adaptação ao hardware do PC (21/12/2026)
+- `PerfilHardware` (novo): detecta CPU (Intel/AMD/Outro; registro `CentralProcessor\0` + fallback WMI) e todas as
+  GPUs presentes (WMI + PCI + classe de display), com `GpuPrincipal` (dedicada antes da iGPU) e `Resumo`.
+- `RequisitosHardware` (novo): classifica tweaks por `ComponenteHardware` (Nenhum/universal, CpuIntel, CpuAmd,
+  GpuNvidia, GpuAmd, GpuIntel) — 59 tweaks de GPU AMD (11 `amd-*`, 8 DVR, 3 amdkmdap, 37 grupo FpsApp); 357
+  universais. `Filtrar`/`FiltrarGrupos` escondem os de outro hardware e grupos vazios.
+- `AjustesView`: seções/grupos montados com `FiltrarGrupos(PerfilHardware.Atual)`; cabeçalho mostra perfil e
+  contagem de ocultos (Intel+NVIDIA → 37 grupos/357 tweaks; com GPU AMD → 40/416).
+- `GpuView`: seções NVIDIA e AMD independentes (ambas se houver ambas), Overclock NVIDIA só com NVIDIA, aviso
+  para GPU Intel (sem valores literais no original).
+- `InicioView`: prontidão usa `GpuPrincipal` (corrige notebook Intel iGPU + NVIDIA dGPU).
+- Testes: `HardwareAdaptacaoTests` (4) → **400/400**; build 0/0. Detalhes em [`adaptacao-hardware.md`](adaptacao-hardware.md).

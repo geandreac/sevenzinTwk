@@ -36,18 +36,20 @@ public partial class AjustesView : UserControl
     }
 
     readonly List<GrupoVisual> _grupos = new();
+    readonly PerfilHardware _perfil = PerfilHardware.Atual;
 
     public AjustesView()
     {
         InitializeComponent();
         // 416 tweaks organizados em 40 grupos (~90% menos itens): cada linha é um grupo com um único
         // toggle que liga/desliga o conjunto; os itens individuais ficam em "Ver ajustes (N)".
-        foreach (var secao in GruposAjustes.Todos.GroupBy(g => g.Secao))
+        // Adaptado ao hardware: só mostra tweaks universais + os do fabricante de CPU/GPU presente.
+        foreach (var secao in RequisitosHardware.FiltrarGrupos(_perfil).GroupBy(x => x.Grupo.Secao))
         {
             var linhas = new StackPanel();
-            foreach (var grupo in secao)
+            foreach (var gf in secao)
             {
-                var gv = MontarGrupo(grupo);
+                var gv = MontarGrupo(gf.Grupo, gf.Tweaks);
                 gv.Envoltorio.BorderThickness = new Thickness(0, linhas.Children.Count == 0 ? 0 : 1, 0, 0);
                 _grupos.Add(gv);
                 linhas.Children.Add(gv.Envoltorio);
@@ -315,9 +317,8 @@ public partial class AjustesView : UserControl
         };
     }
 
-    GrupoVisual MontarGrupo(GrupoAjustes grupo)
+    GrupoVisual MontarGrupo(GrupoAjustes grupo, IReadOnlyList<Tweak> tweaks)
     {
-        var tweaks = GruposAjustes.TweaksDe(grupo);
         var gv = new GrupoVisual { Grupo = grupo, Tweaks = tweaks };
 
         var left = new StackPanel { Margin = new Thickness(0, 0, 16, 0) };
@@ -1007,13 +1008,17 @@ public partial class AjustesView : UserControl
 
     void AtualizarContador()
     {
-        int total = CatalogoTweaks.Todos.Count;
-        int ativos = CatalogoTweaks.Todos.Count(_motor.Aplicado);
+        // Conta só o que se aplica a ESTE PC (perfil de hardware detectado).
+        int total = _grupos.Sum(g => g.Tweaks.Count);
+        int ativos = _grupos.Sum(g => g.Tweaks.Count(_motor.Aplicado));
         int totalGrupos = _grupos.Count;
         int gruposAtivos = _grupos.Count(g => g.Tweaks.All(t => _motor.Aplicado(t)));
         bool tudo = gruposAtivos == totalGrupos && totalGrupos > 0;
+        int ocultos = RequisitosHardware.Ocultos(_perfil);
         ResumoTxt.Text = (tudo ? "Otimizado · " : "") + $"{gruposAtivos} de {totalGrupos} grupos ativos";
         ResumoTxt.Foreground = tudo ? Success : Secondary;
-        Contador.Text = $"{ativos} de {total} ajustes aplicados · cada grupo liga ou desliga o conjunto · reversível e auditado · máquina (HKLM) pede admin";
+        Contador.Text = $"{ativos} de {total} ajustes aplicados · {_perfil.Resumo}" +
+            (ocultos > 0 ? $" · {ocultos} ajustes de outros hardwares ocultos" : "") +
+            " · reversível e auditado · máquina (HKLM) pede admin";
     }
 }

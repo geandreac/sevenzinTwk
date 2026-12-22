@@ -840,3 +840,18 @@ Recuperados do descompilado (helpers/COM/`sc.exe`/`schtasks`, fora do ledger de 
   "MSI/IRQ Features (original)" em `AjustesView` (Aplicar/Restaurar, confirmação, administrador).
 - Game Mode do original é um toggle sem lógica (auditado no descompilado); `Jogos.cs` já cobre o efeito real.
 - Testes: `OriginaisAvancadosTests` (7) → **396/396**; build 0/0.
+
+
+## §25. Adaptação ao hardware do PC (21/12/2026)
+
+- `PerfilHardware`: CPU Intel/AMD + todas as GPUs (NVIDIA/AMD/Intel) detectadas por registro/WMI/PCI/classe;
+  `Atual` em cache por processo; `GpuPrincipal` dedicada antes da iGPU.
+- `RequisitosHardware`: 59 tweaks de GPU AMD ocultos em PCs sem GPU AMD; 357 universais; grupos vazios somem.
+  `AjustesView` usa `FiltrarGrupos` e mostra `"perfil · N ajustes de outros hardwares ocultos"` no cabeçalho;
+  Intel+NVIDIA fica com 37 grupos/357 tweaks (oculta g-gpu-amd, g-app-fpsapp e g-sistema-amd-dvr inteiros e a parte
+  amdkmdap de g-sistema-dpc-amdkmd); com GPU AMD mostra os 40/416.
+- `GpuView`: NVIDIA e AMD independentes (mostra as duas se houver as duas), Overclock NVIDIA condicional, aviso
+  Intel; `InicioView`: prontidão usa `GpuPrincipal` (corrige notebook Intel + NVIDIA).
+- Sem invenção de valores: o original não tem tweaks literais exclusivos de CPU Intel/AMD nem de GPU Intel; a
+  arquitetura (`ComponenteHardware`) já aceita novos requisitos.
+- Testes: `HardwareAdaptacaoTests` (4) → **400/400**; build 0/0; doc [`adaptacao-hardware.md`](adaptacao-hardware.md).

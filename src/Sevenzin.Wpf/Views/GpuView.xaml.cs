@@ -113,9 +113,12 @@ public partial class GpuView : UserControl
 
         Lista.Children.Add(gridPrincipal);
 
-        // Overclock NVIDIA (nvidia-smi oficial)
-        Lista.Children.Add(Secao("Overclock (NVIDIA)"));
-        Lista.Children.Add(CartaoOverclock(_gpus, dados.smi, dados.tele));
+        // Overclock NVIDIA (nvidia-smi oficial) — só aparece em PCs com GPU NVIDIA.
+        if (_gpus.Any(g => g.Fabricante == FabricanteGpu.Nvidia))
+        {
+            Lista.Children.Add(Secao("Overclock (NVIDIA)"));
+            Lista.Children.Add(CartaoOverclock(_gpus, dados.smi, dados.tele));
+        }
 
         // Detalhes de cada adaptador + Modos de vídeo
         Lista.Children.Add(Secao("Adaptadores e modos de vídeo"));
@@ -147,11 +150,15 @@ public partial class GpuView : UserControl
 
         TxtModeloTopo.Text = principal.Adaptador;
         PontoStatusTopo.Fill = Success;
-        TxtSubstatusTopo.Text = nv is not null
-            ? "Detectada – ajustes NVIDIA liberados"
-            : amd is not null
-                ? "Detectada – ajustes AMD liberados"
-                : "Detectada – diagnóstico somente leitura";
+        TxtSubstatusTopo.Text = (nv is not null, amd is not null) switch
+        {
+            (true, true) => "Detectada – ajustes NVIDIA e AMD liberados",
+            (true, false) => "Detectada – ajustes NVIDIA liberados",
+            (false, true) => "Detectada – ajustes AMD liberados",
+            _ => gpus.Any(g => g.Fabricante == FabricanteGpu.Intel)
+                ? "Detectada – GPU Intel (ajustes do sistema gráfico)"
+                : "Detectada – diagnóstico somente leitura",
+        };
     }
 
     static TextBlock Secao(string t) => new() { Text = t, Style = SectionStyle, Margin = new Thickness(0, 2, 0, 10) };
@@ -214,6 +221,7 @@ public partial class GpuView : UserControl
         var sp = new StackPanel();
         bool temNvidia = gpus.Any(g => g.Fabricante == FabricanteGpu.Nvidia);
         bool temAmd = gpus.Any(g => g.Fabricante == FabricanteGpu.Amd);
+        bool temIntel = gpus.Any(g => g.Fabricante == FabricanteGpu.Intel);
 
         if (temNvidia)
         {
@@ -236,35 +244,29 @@ public partial class GpuView : UserControl
             // Linha Auto NVIDIA Debloat -> botão Abrir
             sp.Children.Add(LinhaAutoNvidiaDebloat(habilitado: true));
         }
-        else if (temAmd)
+        if (temAmd)
         {
-            var avisoLock = new Border
-            {
-                Background = Surface2,
-                BorderBrush = BorderStrong,
-                BorderThickness = new Thickness(1),
-                CornerRadius = new CornerRadius(8),
-                Padding = new Thickness(12, 9, 12, 9),
-                Margin = new Thickness(0, 0, 0, 10),
-                Child = new TextBlock
+            if (temNvidia)
+                sp.Children.Add(new TextBlock
                 {
-                    Text = "Somente as opções para AMD ficam disponíveis. Os controles da NVIDIA permanecem bloqueados.",
+                    Text = "Ajustes AMD — GPU AMD detectada junto com a NVIDIA:",
                     Foreground = Secondary,
                     FontSize = 12,
                     TextWrapping = TextWrapping.Wrap,
-                },
-            };
-            sp.Children.Add(avisoLock);
+                    Margin = new Thickness(0, 10, 0, 4),
+                });
 
             var gruposAmd = GpuDriverTweaks.CriarGruposAmd(_chavesAmd);
             for (int i = 0; i < gruposAmd.Count; i++)
                 sp.Children.Add(LinhaToggleGrupo(gruposAmd[i], gruposAmd[i].Descricao, mostrarDivisor: i < gruposAmd.Count - 1));
         }
-        else
+        if (!temNvidia && !temAmd)
         {
             sp.Children.Add(new TextBlock
             {
-                Text = "Nenhum adaptador NVIDIA ou AMD dedicado detectado para ajustes específicos de classe de driver.",
+                Text = temIntel
+                    ? "GPU Intel detectada: o original não traz ajustes de registro específicos de driver Intel; os ajustes do sistema gráfico abaixo valem para esta GPU."
+                    : "Nenhum adaptador NVIDIA, AMD ou Intel detectado para ajustes específicos de classe de driver.",
                 Foreground = Muted,
                 FontSize = 12,
                 TextWrapping = TextWrapping.Wrap,

@@ -40,6 +40,8 @@ volta. O SevenzinTwks trabalha ao contrário:
 - **Ajustes:** 416 otimizações reversíveis organizadas em **40 grupos** por tema (visual, desempenho, GPU, jogos,
   energia, áudio, privacidade, telemetria, segurança, sistema). Cada grupo liga e desliga o conjunto com um toque;
   os itens individuais ficam em "Ver ajustes", com prévia, backup e desfazer.
+  **Adaptado ao hardware:** detecta CPU e GPUs do PC e mostra só os ajustes aplicáveis (ex.: ajustes
+  de GPU AMD ficam ocultos em PCs Intel/NVIDIA; com GPU AMD aparecem todos).
 - **Honest 2.0 (avançado do original):** Serviços (49), Tarefas agendadas (71), Debloat de apps (44),
   Windows Defender completo (Seguro/Agressivo/Restaurar), USB Power, MSI/IRQ Features e 5 presets de Win32 priority — tudo embutido
   no app, com processos auxiliares ocultos, confirmação e restauração.

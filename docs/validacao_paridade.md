@@ -258,3 +258,11 @@ Ledger completo em [`ledger_original_honest.md`](ledger_original_honest.md).
   backup) + cartão em Ajustes; teste de filtros e formato de backup.
 - Game Mode do original: toggle sem lógica no descompilado; SevenzinTwks já aplica otimização real por jogo.
 - **`dotnet test` 396/396** · build 0/0.
+
+
+## 18. Adaptação ao hardware (21/12/2026)
+
+- `PerfilHardware` (CPU + GPUs) e `RequisitosHardware` (flags por componente; 59 tweaks GPU AMD ocultos sem GPU AMD)
+  filtrando `AjustesView` (`FiltrarGrupos`) e `GpuView`/`InicioView` por fabricante presente.
+- Perfis: Intel+NVIDIA/Intel/desconhecido → 37 grupos / 357 tweaks / 59 ocultos; com GPU AMD → 40 / 416 / 0.
+- `HardwareAdaptacaoTests` (4) → **400/400** · build 0/0 · ver [`adaptacao-hardware.md`](adaptacao-hardware.md).

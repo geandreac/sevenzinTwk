@@ -126,7 +126,8 @@ public partial class InicioView : UserControl
 
     async System.Threading.Tasks.Task IniciarAsync()
     {
-        var itens = await System.Threading.Tasks.Task.Run(Relatorio.Coletar);
+        PerfilHardware? perfil = null;
+        var itens = await System.Threading.Tasks.Task.Run(() => { perfil = PerfilHardware.Atual; return Relatorio.Coletar(); });
         string Val(string nome) => itens.FirstOrDefault(i => i.Nome == nome)?.Valor ?? "—";
 
         _cpu.Sub.Text = Val("Modelo");
@@ -140,7 +141,9 @@ public partial class InicioView : UserControl
 
         // Subtítulo com a edição real do Windows (ex.: "Windows 11 Pro 25H2") e a prontidão para jogos lida do sistema.
         _subtitulo.Text = (Val("Windows") != "—" ? Val("Windows") : "Windows") + " · Monitorando em tempo real";
-        _fabricante = DriverGpu.Detectar(Val("Adaptador"));
+        // GPU principal do perfil detectado (dedicada NVIDIA/AMD antes da Intel); fallback pelo inventário.
+        _fabricante = perfil?.GpuPrincipal ?? FabricanteGpu.Desconhecido;
+        if (_fabricante == FabricanteGpu.Desconhecido) _fabricante = DriverGpu.Detectar(Val("Adaptador"));
         _naBateria = SystemParameters.PowerLineStatus == PowerLineStatus.Offline;
         _cpuUso.Ler(); // 1ª amostra do GetSystemTimes: o próximo tick já tem intervalo para calcular o %
         _timer.Start();
